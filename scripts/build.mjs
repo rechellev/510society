@@ -40,7 +40,7 @@ export async function build({ root = new URL('..', import.meta.url).pathname, no
   const pub = (e) => ({ slug: e.slug, page: e.path, title: e.title, series: e.series.name, start: e.start, end: e.end, date: e.date, venue: e.whereShort, city: e.venue.city, url: e.url, ticket: e.ticket?.href || null, status: e.status.code, statusLabel: e.status.label, price: e.price.short, image: e.artwork.src, going: e.going, summary: e.summary, sponsors: e.sponsors });
   const h = store.host || {};
   await writeJSON(root + 'events.json', {
-    source: 'sweatpals', updated: store.updated, built: now.toISOString(),
+    source: 'sweatpals', updated: store.updated,
     stats: { events: h.eventsCount ?? model.past.length, rsvps: h.rsvps ?? model.past.reduce((n, e) => n + e.going, 0), members: h.members ?? null, activations: model.past.reduce((n, e) => n + e.sponsors.length, 0) },
     events: model.upcoming.map(pub), past: model.past.map(pub),
   });
