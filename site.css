@@ -1757,3 +1757,9 @@ html body .btn:focus-visible,html body .nav-links a:focus-visible{box-shadow:0 0
 .sec.light .filters button[aria-pressed="true"]{background:var(--blue-grad);color:var(--green);border-color:transparent}
 .sec.light .ev-card{color:#fff}
 .sec.light .empty{background:var(--green);color:#fff}
+/* slideshow controls: small icon buttons tucked in the corner */
+.slide-ctrl{gap:6px;bottom:20px;right:clamp(14px,3vw,40px);opacity:.85}
+.slide-ctrl:hover,.slide-ctrl:focus-within{opacity:1}
+.slide-ctrl .sc-btn{width:36px;height:36px;min-width:36px;min-height:36px;padding:0;font-size:13px;gap:0;border-color:rgba(255,255,255,.35)}
+.slide-ctrl .sc-ic{font-size:11px;letter-spacing:-1px}
+@media (max-width:700px){html body .hero{padding-bottom:96px!important}.slide-ctrl{bottom:44px;right:14px}}
