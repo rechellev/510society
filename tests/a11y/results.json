@@ -1,823 +1,11 @@
 {
  "base": "http://127.0.0.1:8510/",
- "ran": "2026-12-11T21:34:58.523Z",
- "axe": [
-  {
-   "label": "Home @1280px",
-   "url": "/index.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 95,
-     "nodes": [
-      ".nav-cta",
-      "button[data-slide-prev=\"\"] > span[aria-hidden=\"true\"]",
-      ".sc-ic"
-     ]
-    },
-    {
-     "id": "label-content-name-mismatch",
-     "help": "Elements must have their visible text as part of their accessible name",
-     "count": 2,
-     "nodes": [
-      "button[data-slide-prev=\"\"]",
-      "button[data-slide-next=\"\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Home @390px",
-   "url": "/index.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 120,
-     "nodes": [
-      ".burger > span[aria-hidden=\"true\"]",
-      "button[data-slide-prev=\"\"] > span[aria-hidden=\"true\"]",
-      ".sc-ic"
-     ]
-    },
-    {
-     "id": "label-content-name-mismatch",
-     "help": "Elements must have their visible text as part of their accessible name",
-     "count": 2,
-     "nodes": [
-      "button[data-slide-prev=\"\"]",
-      "button[data-slide-next=\"\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Events @1280px",
-   "url": "/events.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 121,
-     "nodes": [
-      ".nav-cta",
-      "button[data-slide-prev=\"\"] > span[aria-hidden=\"true\"]",
-      ".sc-ic"
-     ]
-    },
-    {
-     "id": "label-content-name-mismatch",
-     "help": "Elements must have their visible text as part of their accessible name",
-     "count": 2,
-     "nodes": [
-      "button[data-slide-prev=\"\"]",
-      "button[data-slide-next=\"\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Events @390px",
-   "url": "/events.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 100,
-     "nodes": [
-      ".burger > span[aria-hidden=\"true\"]",
-      "button[data-slide-prev=\"\"] > span[aria-hidden=\"true\"]",
-      ".sc-ic"
-     ]
-    },
-    {
-     "id": "label-content-name-mismatch",
-     "help": "Elements must have their visible text as part of their accessible name",
-     "count": 2,
-     "nodes": [
-      "button[data-slide-prev=\"\"]",
-      "button[data-slide-next=\"\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "About @1280px",
-   "url": "/about.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 93,
-     "nodes": [
-      ".nav-cta",
-      "button[data-slide-prev=\"\"] > span[aria-hidden=\"true\"]",
-      ".sc-ic"
-     ]
-    },
-    {
-     "id": "label-content-name-mismatch",
-     "help": "Elements must have their visible text as part of their accessible name",
-     "count": 4,
-     "nodes": [
-      "button[data-slide-prev=\"\"]",
-      "button[data-slide-next=\"\"]",
-      ".prev"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "About @390px",
-   "url": "/about.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 92,
-     "nodes": [
-      ".burger > span[aria-hidden=\"true\"]",
-      "button[data-slide-prev=\"\"] > span[aria-hidden=\"true\"]",
-      ".sc-ic"
-     ]
-    },
-    {
-     "id": "label-content-name-mismatch",
-     "help": "Elements must have their visible text as part of their accessible name",
-     "count": 2,
-     "nodes": [
-      "button[data-slide-prev=\"\"]",
-      "button[data-slide-next=\"\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Partner with 510 @1280px",
-   "url": "/partners.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 224,
-     "nodes": [
-      ".nav-cta",
-      "button[data-slide-prev=\"\"] > span[aria-hidden=\"true\"]",
-      ".sc-ic"
-     ]
-    },
-    {
-     "id": "label-content-name-mismatch",
-     "help": "Elements must have their visible text as part of their accessible name",
-     "count": 2,
-     "nodes": [
-      "button[data-slide-prev=\"\"]",
-      "button[data-slide-next=\"\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Partner with 510 @390px",
-   "url": "/partners.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 159,
-     "nodes": [
-      ".burger > span[aria-hidden=\"true\"]",
-      "button[data-slide-prev=\"\"] > span[aria-hidden=\"true\"]",
-      ".sc-ic"
-     ]
-    },
-    {
-     "id": "label-content-name-mismatch",
-     "help": "Elements must have their visible text as part of their accessible name",
-     "count": 2,
-     "nodes": [
-      "button[data-slide-prev=\"\"]",
-      "button[data-slide-next=\"\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "One-pager (HTML) @1280px",
-   "url": "/one-pager.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 59,
-     "nodes": [
-      ".nav-cta",
-      "li:nth-child(1) > a[href$=\"partners.html\"]",
-      "a[href$=\"one-pager.html\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "One-pager (HTML) @390px",
-   "url": "/one-pager.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 59,
-     "nodes": [
-      "span[aria-hidden=\"true\"]",
-      "li:nth-child(1) > a[href$=\"partners.html\"]",
-      "a[href$=\"one-pager.html\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Event page, upcoming (presale) @1280px",
-   "url": "/events/pilates-and-prosecco-january-2027/",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 55,
-     "nodes": [
-      ".nav-cta",
-      "li:nth-child(1) > a[href$=\"events.html\"]",
-      "ol > li:nth-child(2) > a[aria-current=\"page\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Event page, upcoming (presale) @390px",
-   "url": "/events/pilates-and-prosecco-january-2027/",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 55,
-     "nodes": [
-      ".burger > span[aria-hidden=\"true\"]",
-      "li:nth-child(1) > a[href$=\"events.html\"]",
-      "ol > li:nth-child(2) > a[aria-current=\"page\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Event page, upcoming (multi-day) @1280px",
-   "url": "/events/wellness-weekend-w-san-francisco-january-2027/",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 67,
-     "nodes": [
-      ".nav-cta",
-      "li:nth-child(1) > a[href$=\"events.html\"]",
-      "ol > li:nth-child(2) > a[aria-current=\"page\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Event page, upcoming (multi-day) @390px",
-   "url": "/events/wellness-weekend-w-san-francisco-january-2027/",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 65,
-     "nodes": [
-      ".burger > span[aria-hidden=\"true\"]",
-      "li:nth-child(1) > a[href$=\"events.html\"]",
-      "ol > li:nth-child(2) > a[aria-current=\"page\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Event page, past recap @1280px",
-   "url": "/events/pilates-and-prosecco-breast-cancer-celebration-october-2026/",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 70,
-     "nodes": [
-      ".nav-cta",
-      "li:nth-child(1) > a[href$=\"events.html\"]",
-      "ol > li:nth-child(2) > a[aria-current=\"page\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "Event page, past recap @390px",
-   "url": "/events/pilates-and-prosecco-breast-cancer-celebration-october-2026/",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 70,
-     "nodes": [
-      ".burger > span[aria-hidden=\"true\"]",
-      "li:nth-child(1) > a[href$=\"events.html\"]",
-      "ol > li:nth-child(2) > a[aria-current=\"page\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "State: mobile menu open",
-   "url": "/index.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 69,
-     "nodes": [
-      ".burger > span[aria-hidden=\"true\"]",
-      ".nav-cta",
-      "button[data-slide-prev=\"\"] > span[aria-hidden=\"true\"]"
-     ]
-    },
-    {
-     "id": "label-content-name-mismatch",
-     "help": "Elements must have their visible text as part of their accessible name",
-     "count": 2,
-     "nodes": [
-      "button[data-slide-prev=\"\"]",
-      "button[data-slide-next=\"\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "State: Events album open",
-   "url": "/events.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 82,
-     "nodes": [
-      "li:nth-child(1) > a[href=\"index.html\"]",
-      "a[aria-current=\"page\"]",
-      "li:nth-child(3) > a[href$=\"about.html\"]"
-     ]
-    },
-    {
-     "id": "label-content-name-mismatch",
-     "help": "Elements must have their visible text as part of their accessible name",
-     "count": 2,
-     "nodes": [
-      "button[data-slide-prev=\"\"]",
-      "button[data-slide-next=\"\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "State: Recap album open",
-   "url": "/events/pilates-and-prosecco-breast-cancer-celebration-october-2026/",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 76,
-     "nodes": [
-      "li:nth-child(1) > a[href=\"../../index.html\"]",
-      "a[aria-current=\"page\"][href$=\"events.html\"]",
-      "li:nth-child(3) > a[href$=\"about.html\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "State: partner inquiry form, invalid submit",
-   "url": "/partners.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 152,
-     "nodes": [
-      ".nav-cta",
-      "button[data-slide-prev=\"\"] > span[aria-hidden=\"true\"]",
-      ".sc-ic"
-     ]
-    },
-    {
-     "id": "label-content-name-mismatch",
-     "help": "Elements must have their visible text as part of their accessible name",
-     "count": 2,
-     "nodes": [
-      "button[data-slide-prev=\"\"]",
-      "button[data-slide-next=\"\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "State: mailing list form, invalid email",
-   "url": "/index.html",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 85,
-     "nodes": [
-      ".nav-cta",
-      "button[data-slide-prev=\"\"] > span[aria-hidden=\"true\"]",
-      ".sc-ic"
-     ]
-    },
-    {
-     "id": "label-content-name-mismatch",
-     "help": "Elements must have their visible text as part of their accessible name",
-     "count": 2,
-     "nodes": [
-      "button[data-slide-prev=\"\"]",
-      "button[data-slide-next=\"\"]"
-     ]
-    }
-   ]
-  },
-  {
-   "label": "State: event page with ticket bar showing",
-   "url": "/events/pilates-and-prosecco-january-2027/",
-   "violations": [],
-   "incomplete": [
-    {
-     "id": "color-contrast",
-     "help": "Elements must meet minimum color contrast ratio thresholds",
-     "count": 57,
-     "nodes": [
-      ".nav-cta",
-      "li:nth-child(1) > a[href$=\"events.html\"]",
-      "ol > li:nth-child(2) > a[aria-current=\"page\"]"
-     ]
-    }
-   ]
-  }
- ],
- "keyboard": [
-  {
-   "label": "Home",
-   "viewport": 1280,
-   "stops": 48,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "Home",
-   "viewport": 390,
-   "stops": 44,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "Events",
-   "viewport": 1280,
-   "stops": 71,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "Events",
-   "viewport": 390,
-   "stops": 68,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "About",
-   "viewport": 1280,
-   "stops": 33,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "About",
-   "viewport": 390,
-   "stops": 29,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "Partner with 510",
-   "viewport": 1280,
-   "stops": 55,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "Partner with 510",
-   "viewport": 390,
-   "stops": 52,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "One-pager (HTML)",
-   "viewport": 1280,
-   "stops": 23,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "One-pager (HTML)",
-   "viewport": 390,
-   "stops": 20,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "Event page, upcoming (presale)",
-   "viewport": 1280,
-   "stops": 46,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "Event page, upcoming (presale)",
-   "viewport": 390,
-   "stops": 43,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "Event page, upcoming (multi-day)",
-   "viewport": 1280,
-   "stops": 47,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "Event page, upcoming (multi-day)",
-   "viewport": 390,
-   "stops": 44,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "Event page, past recap",
-   "viewport": 1280,
-   "stops": 67,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  },
-  {
-   "label": "Event page, past recap",
-   "viewport": 390,
-   "stops": 64,
-   "firstStop": "A \"Skip to main content\"",
-   "problems": []
-  }
- ],
- "reflow": [
-  {
-   "label": "Home",
-   "scrollWidth": 320,
-   "bodyScroll": 327,
-   "W": 320,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "Events",
-   "scrollWidth": 320,
-   "bodyScroll": 320,
-   "W": 320,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "About",
-   "scrollWidth": 320,
-   "bodyScroll": 320,
-   "W": 320,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "Partner with 510",
-   "scrollWidth": 320,
-   "bodyScroll": 323,
-   "W": 320,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "One-pager (HTML)",
-   "scrollWidth": 320,
-   "bodyScroll": 320,
-   "W": 320,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "Event page, upcoming (presale)",
-   "scrollWidth": 320,
-   "bodyScroll": 320,
-   "W": 320,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "Event page, upcoming (multi-day)",
-   "scrollWidth": 320,
-   "bodyScroll": 320,
-   "W": 320,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "Event page, past recap",
-   "scrollWidth": 320,
-   "bodyScroll": 320,
-   "W": 320,
-   "cut": [],
-   "pass": true
-  }
- ],
- "zoom": [
-  {
-   "label": "Home",
-   "scrollWidth": 640,
-   "bodyScroll": 653,
-   "W": 640,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "Events",
-   "scrollWidth": 640,
-   "bodyScroll": 640,
-   "W": 640,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "About",
-   "scrollWidth": 640,
-   "bodyScroll": 640,
-   "W": 640,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "Partner with 510",
-   "scrollWidth": 640,
-   "bodyScroll": 640,
-   "W": 640,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "One-pager (HTML)",
-   "scrollWidth": 640,
-   "bodyScroll": 640,
-   "W": 640,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "Event page, upcoming (presale)",
-   "scrollWidth": 640,
-   "bodyScroll": 640,
-   "W": 640,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "Event page, upcoming (multi-day)",
-   "scrollWidth": 640,
-   "bodyScroll": 640,
-   "W": 640,
-   "cut": [],
-   "pass": true
-  },
-  {
-   "label": "Event page, past recap",
-   "scrollWidth": 640,
-   "bodyScroll": 640,
-   "W": 640,
-   "cut": [],
-   "pass": true
-  }
- ],
- "motion": [
-  {
-   "label": "Home",
-   "mode": "prefers-reduced-motion: reduce",
-   "pass": true,
-   "detail": {
-    "slideshowAdvanced": false,
-    "runningAnimations": 0,
-    "hiddenRevealBlocks": 0,
-    "flyerRailMoved": false
-   }
-  },
-  {
-   "label": "Home",
-   "mode": "\"Pause animations\" button",
-   "pass": true,
-   "detail": {
-    "loopingAnimationsStillRunning": 0,
-    "slideshowAdvanced": false,
-    "ariaPressed": "true"
-   }
-  },
-  {
-   "label": "Events",
-   "mode": "prefers-reduced-motion: reduce",
-   "pass": true,
-   "detail": {
-    "slideshowAdvanced": false,
-    "runningAnimations": 0,
-    "hiddenRevealBlocks": 0,
-    "flyerRailMoved": false
-   }
-  },
-  {
-   "label": "Events",
-   "mode": "\"Pause animations\" button",
-   "pass": true,
-   "detail": {
-    "loopingAnimationsStillRunning": 0,
-    "slideshowAdvanced": false,
-    "ariaPressed": "true"
-   }
-  },
-  {
-   "label": "About",
-   "mode": "prefers-reduced-motion: reduce",
-   "pass": true,
-   "detail": {
-    "slideshowAdvanced": false,
-    "runningAnimations": 0,
-    "hiddenRevealBlocks": 0,
-    "flyerRailMoved": false
-   }
-  },
-  {
-   "label": "About",
-   "mode": "\"Pause animations\" button",
-   "pass": true,
-   "detail": {
-    "loopingAnimationsStillRunning": 0,
-    "slideshowAdvanced": false,
-    "ariaPressed": "true"
-   }
-  },
-  {
-   "label": "Partner with 510",
-   "mode": "prefers-reduced-motion: reduce",
-   "pass": true,
-   "detail": {
-    "slideshowAdvanced": false,
-    "runningAnimations": 0,
-    "hiddenRevealBlocks": 0,
-    "flyerRailMoved": false
-   }
-  },
-  {
-   "label": "Partner with 510",
-   "mode": "\"Pause animations\" button",
-   "pass": true,
-   "detail": {
-    "loopingAnimationsStillRunning": 0,
-    "slideshowAdvanced": false,
-    "ariaPressed": "true"
-   }
-  }
- ],
+ "ran": "2026-12-11T21:54:55.458Z",
+ "axe": [],
+ "keyboard": [],
+ "reflow": [],
+ "zoom": [],
+ "motion": [],
  "contrast": [
   {
    "page": "Home",
@@ -935,7 +123,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 6.5,
+   "ratio": 6.46,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1034,7 +222,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 4.14,
+   "ratio": 4.09,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1045,7 +233,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 12.08,
+   "ratio": 12.05,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1056,7 +244,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 12.31,
+   "ratio": 12.28,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1067,7 +255,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 8.3,
+   "ratio": 8.28,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1078,7 +266,7 @@
    "slide": 3,
    "element": "P.lede",
    "text": "Rally, flow, and pour on",
-   "ratio": 11.58,
+   "ratio": 11.57,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1122,7 +310,7 @@
    "slide": 4,
    "element": "P.eyebrow",
    "text": "Bay Area Social Club · E",
-   "ratio": 8.69,
+   "ratio": 8.88,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1133,7 +321,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 7.27,
+   "ratio": 7.39,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1144,7 +332,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 12.69,
+   "ratio": 12.64,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1155,7 +343,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 12.68,
+   "ratio": 12.75,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1353,7 +541,18 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 9.92,
+   "ratio": 9.97,
+   "required": 3,
+   "pass": true,
+   "against": "95th percentile background pixel"
+  },
+  {
+   "page": "Home",
+   "viewport": 390,
+   "slide": 2,
+   "element": "H1.display.h1.hero-hed",
+   "text": "Where Wellnessmeets Liba",
+   "ratio": 12.39,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1375,18 +574,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 12.31,
-   "required": 3,
-   "pass": true,
-   "against": "95th percentile background pixel"
-  },
-  {
-   "page": "Home",
-   "viewport": 390,
-   "slide": 2,
-   "element": "H1.display.h1.hero-hed",
-   "text": "Where Wellnessmeets Liba",
-   "ratio": 10.72,
+   "ratio": 10.74,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1419,7 +607,7 @@
    "slide": 2,
    "element": "A.tlink",
    "text": "Join the list",
-   "ratio": 10,
+   "ratio": 10.04,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1441,7 +629,7 @@
    "slide": 3,
    "element": "P.eyebrow",
    "text": "Bay Area Social Club · E",
-   "ratio": 6.84,
+   "ratio": 6.81,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1463,7 +651,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 10.23,
+   "ratio": 10.4,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1496,7 +684,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 11.05,
+   "ratio": 11.04,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1518,7 +706,7 @@
    "slide": 3,
    "element": "P.lede",
    "text": "Rally, flow, and pour on",
-   "ratio": 10.37,
+   "ratio": 10.33,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1562,7 +750,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 9.2,
+   "ratio": 9.18,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1573,7 +761,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 9.5,
+   "ratio": 9.46,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1606,7 +794,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Where Wellnessmeets Liba",
-   "ratio": 9.73,
+   "ratio": 9.76,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1793,7 +981,7 @@
    "slide": 3,
    "element": "P.eyebrow",
    "text": "The 510 calendar",
-   "ratio": 10.15,
+   "ratio": 10.13,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1804,7 +992,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Courts, cocktails& new f",
-   "ratio": 3.4,
+   "ratio": 3.38,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1881,7 +1069,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Courts, cocktails& new f",
-   "ratio": 11.81,
+   "ratio": 11.82,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1892,7 +1080,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Courts, cocktails& new f",
-   "ratio": 9.76,
+   "ratio": 9.78,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -1903,7 +1091,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Courts, cocktails& new f",
-   "ratio": 9.73,
+   "ratio": 9.75,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2035,7 +1223,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed",
    "text": "Courts, cocktails& new f",
-   "ratio": 12.07,
+   "ratio": 12.08,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2057,7 +1245,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed",
    "text": "Courts, cocktails& new f",
-   "ratio": 13.35,
+   "ratio": 13.43,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2112,7 +1300,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Courts, cocktails& new f",
-   "ratio": 9.47,
+   "ratio": 9.53,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2123,7 +1311,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Courts, cocktails& new f",
-   "ratio": 11.13,
+   "ratio": 11.09,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2134,7 +1322,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Courts, cocktails& new f",
-   "ratio": 12.84,
+   "ratio": 12.85,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2167,7 +1355,7 @@
    "slide": 3,
    "element": "P.lede",
    "text": "Grab a ticket, bring a f",
-   "ratio": 12.07,
+   "ratio": 12.08,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2178,7 +1366,7 @@
    "slide": 3,
    "element": "P.lede",
    "text": "Grab a ticket, bring a f",
-   "ratio": 12.7,
+   "ratio": 12.76,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2200,7 +1388,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Courts, cocktails& new f",
-   "ratio": 9.55,
+   "ratio": 9.58,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2222,7 +1410,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Courts, cocktails& new f",
-   "ratio": 12.23,
+   "ratio": 12.21,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2244,7 +1432,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Courts, cocktails& new f",
-   "ratio": 12.02,
+   "ratio": 12.01,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2365,7 +1553,7 @@
    "slide": 2,
    "element": "P.eyebrow",
    "text": "About 510 Society",
-   "ratio": 8.41,
+   "ratio": 8.44,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2376,7 +1564,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 5.84,
+   "ratio": 5.92,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2387,7 +1575,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 11.12,
+   "ratio": 11.14,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2398,7 +1586,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 10.03,
+   "ratio": 10.07,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2409,7 +1597,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 9.88,
+   "ratio": 9.84,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2497,7 +1685,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 10.09,
+   "ratio": 10.11,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2552,7 +1740,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 6.56,
+   "ratio": 6.57,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2574,7 +1762,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 8.3,
+   "ratio": 8.32,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2585,7 +1773,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 8.31,
+   "ratio": 8.36,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2596,7 +1784,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 13.64,
+   "ratio": 13.5,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2750,7 +1938,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 11.1,
+   "ratio": 11.09,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2761,7 +1949,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 10.89,
+   "ratio": 10.77,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2794,7 +1982,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 13.71,
+   "ratio": 13.72,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2838,7 +2026,7 @@
    "slide": 2,
    "element": "P.lede",
    "text": "A Bay Area social club f",
-   "ratio": 12.61,
+   "ratio": 12.52,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2871,7 +2059,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 9.64,
+   "ratio": 9.66,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2882,7 +2070,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 12.32,
+   "ratio": 12.4,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2893,7 +2081,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 12.94,
+   "ratio": 12.95,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2904,7 +2092,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 12.91,
+   "ratio": 12.92,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2926,7 +2114,7 @@
    "slide": 3,
    "element": "P.lede",
    "text": "A Bay Area social club f",
-   "ratio": 13.11,
+   "ratio": 13.18,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2959,7 +2147,7 @@
    "slide": 4,
    "element": "P.eyebrow",
    "text": "About 510 Society",
-   "ratio": 11.61,
+   "ratio": 11.6,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2970,7 +2158,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 9.7,
+   "ratio": 9.68,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -2981,7 +2169,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed",
    "text": "Wellness first.Cheers im",
-   "ratio": 9.64,
+   "ratio": 9.63,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -3300,7 +2488,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 8.06,
+   "ratio": 8.03,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -3421,7 +2609,7 @@
    "slide": 2,
    "element": "SPAN.",
    "text": "Events planned for 2027",
-   "ratio": 13.63,
+   "ratio": 13.71,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -3443,7 +2631,7 @@
    "slide": 2,
    "element": "A.tlink",
    "text": "Read the one-pager",
-   "ratio": 13.88,
+   "ratio": 13.76,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -3476,7 +2664,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 9.14,
+   "ratio": 9.17,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -3498,7 +2686,7 @@
    "slide": 3,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 9.79,
+   "ratio": 9.78,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -3663,7 +2851,7 @@
    "slide": 4,
    "element": "P.eyebrow",
    "text": "Partner with 510 · 2027 ",
-   "ratio": 8.94,
+   "ratio": 8.96,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -3674,7 +2862,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 8.18,
+   "ratio": 8.16,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -3685,7 +2873,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 11.85,
+   "ratio": 11.7,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -3707,7 +2895,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 8.85,
+   "ratio": 8.82,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -3839,7 +3027,7 @@
    "slide": 4,
    "element": "A.tlink",
    "text": "Read the one-pager",
-   "ratio": 13.81,
+   "ratio": 13.8,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4092,7 +3280,7 @@
    "slide": 2,
    "element": "P.eyebrow",
    "text": "Partner with 510 · 2027 ",
-   "ratio": 8.77,
+   "ratio": 8.88,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4114,7 +3302,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 9.29,
+   "ratio": 9.28,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4125,7 +3313,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 8.9,
+   "ratio": 8.92,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4136,7 +3324,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 9.87,
+   "ratio": 9.94,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4147,7 +3335,7 @@
    "slide": 2,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 9.85,
+   "ratio": 9.86,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4158,7 +3346,7 @@
    "slide": 2,
    "element": "P.lede",
    "text": "510 is where Bay Area ta",
-   "ratio": 8.25,
+   "ratio": 8.28,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4180,7 +3368,7 @@
    "slide": 2,
    "element": "P.lede",
    "text": "510 is where Bay Area ta",
-   "ratio": 8.91,
+   "ratio": 8.97,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4554,7 +3742,7 @@
    "slide": 4,
    "element": "P.eyebrow",
    "text": "Partner with 510 · 2027 ",
-   "ratio": 5.88,
+   "ratio": 5.91,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4565,7 +3753,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 9.7,
+   "ratio": 9.64,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4576,7 +3764,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 11.9,
+   "ratio": 11.85,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4587,7 +3775,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 11.53,
+   "ratio": 11.5,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4609,7 +3797,7 @@
    "slide": 4,
    "element": "H1.display.h1.hero-hed.hh-long",
    "text": "Bring your brandinto the",
-   "ratio": 11.33,
+   "ratio": 11.44,
    "required": 3,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4620,7 +3808,7 @@
    "slide": 4,
    "element": "P.lede",
    "text": "510 is where Bay Area ta",
-   "ratio": 9.3,
+   "ratio": 9.28,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4631,7 +3819,7 @@
    "slide": 4,
    "element": "P.lede",
    "text": "510 is where Bay Area ta",
-   "ratio": 9.67,
+   "ratio": 9.68,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -4642,7 +3830,7 @@
    "slide": 4,
    "element": "P.lede",
    "text": "510 is where Bay Area ta",
-   "ratio": 10.03,
+   "ratio": 10.05,
    "required": 4.5,
    "pass": true,
    "against": "95th percentile background pixel"
@@ -6141,98 +5329,8 @@
    "state": "focus",
    "textRatio": 12.88,
    "pass": true,
-   "focusIndicatorRatio": 15.48
+   "focusIndicatorRatio": 12.88
   }
  ],
- "flows": [
-  {
-   "flow": "Mobile menu by keyboard (Home @390px)",
-   "pass": true,
-   "detail": {
-    "focusedIsBurger": true,
-    "expanded": "true",
-    "menuVisible": true,
-    "closedAfterEsc": "false",
-    "focusReturned": true
-   }
-  },
-  {
-   "flow": "Events album: open, arrow keys, Escape (events.html)",
-   "pass": true,
-   "detail": {
-    "isOpen": true,
-    "focusInside": true,
-    "captionChanged": true,
-    "imageAlt": "Guests in pink facing the stage as instructors lead Pilates",
-    "focusTrapped": true,
-    "closedOnEsc": true,
-    "focusReturnedToOpener": true
-   }
-  },
-  {
-   "flow": "Recap album: open, arrow keys, Escape (events/pilates-and-prosecco-breast-cancer-celebration-october-2026/)",
-   "pass": true,
-   "detail": {
-    "isOpen": true,
-    "focusInside": true,
-    "captionChanged": true,
-    "imageAlt": "Guests in pink facing the stage as instructors lead Pilates",
-    "focusTrapped": true,
-    "closedOnEsc": true,
-    "focusReturnedToOpener": true
-   }
-  },
-  {
-   "flow": "Partner inquiry: submit empty form",
-   "pass": true,
-   "detail": {
-    "errorSummaryReceivesFocus": true,
-    "summary": "There are 4 problems with this formChoose who you are reaching out as.Enter your name.Enter your company or brand.Enter ",
-    "invalidFields": [
-     "pf-type",
-     "pf-name",
-     "pf-org",
-     "pf-email"
-    ],
-    "eachErrorTiedToField": true,
-    "summaryLinkFocuses": "pf-type"
-   }
-  },
-  {
-   "flow": "Partner inquiry: successful send (network stubbed)",
-   "pass": true,
-   "detail": {
-    "role": "status",
-    "live": "polite",
-    "text": "Thank you. Your inquiry is in, and we’ll reply within a few days."
-   }
-  },
-  {
-   "flow": "Mailing list: invalid email, then a failed send",
-   "pass": true,
-   "detail": {
-    "fieldError": "Enter an email address like name@example.com.",
-    "focus": "form-errors",
-    "failureMessage": "That didn’t go through. Send it by email instead."
-   }
-  },
-  {
-   "flow": "Events filter buttons",
-   "pass": true,
-   "detail": {
-    "pressed": "true",
-    "announced": "0 events shown"
-   }
-  },
-  {
-   "flow": "Event FAQ accordion (Enter and Space) + ticket bar",
-   "pass": true,
-   "detail": {
-    "questions": 4,
-    "openedWithEnter": true,
-    "closedWithSpace": true,
-    "ticketBarAfterHero": true
-   }
-  }
- ]
+ "flows": []
 }

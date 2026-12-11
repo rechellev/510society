@@ -209,7 +209,7 @@ export function eventPage(ev, ctx) {
   // About / experience
   const aboutBody = ev.descriptionHtml || `<p>The full lineup for this date is on its way to SweatPals and will appear here automatically. Here is what a ${esc(ev.series.name)} usually looks like:</p><p>${esc(ev.series.blurb)}</p>`;
   sec('about', past ? 'How it went' : 'What to expect', `<div class="evp-two"><div>%H%<div class="prose">${past && ev.recap?.summary ? `<p>${esc(ev.recap.summary)}</p>` : aboutBody}</div></div>
-  <aside class="evp-series" style="--sc:${ev.series.color}" aria-label="About ${esc(ev.series.name)}"><img src="${b}${ev.series.ball}" alt="" width="64" height="64"><p class="eyebrow">The series</p><p class="evp-series-n">${esc(ev.series.name)}</p><p>${esc(ev.series.blurb)}</p><a class="tlink" href="${b}events.html">More 510 events</a></aside></div>`);
+  <aside class="evp-series" style="--sc:${ev.series.color}" aria-label="About ${esc(ev.series.name)}"><img src="${b}${ev.series.ball}" alt="" width="64" height="64"><p class="eyebrow">The series</p><p class="evp-series-n">${esc(ev.series.name)}</p><p>${esc(ev.series.blurb)}</p><a class="tlink" href="${b}events.html">More 510 events</a></aside></div>`, 'light');
 
   // Recap (past)
   if (past) {
@@ -248,7 +248,7 @@ export function eventPage(ev, ctx) {
       <p>Need an accommodation, a quiet spot, a seat or a support person? Email <a href="mailto:${config.accommodationsEmail}?subject=${encodeURIComponent('Accommodation request: ' + ev.title + ', ' + ev.when.short)}">${config.accommodationsEmail}</a> and tell us what would help.</p>
     </div></div>`, 'light');
 
-  if (ev.faq.length) sec('faq', 'Before you book', `%H%<div class="faq">${ev.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a"><p>${f.email ? esc(f.a).replace(esc(f.email), `<a href="mailto:${f.email}">${f.email}</a>`) : esc(f.a)}</p></div></details>`).join('')}</div>`, 'light');
+  if (ev.faq.length) sec('faq', 'Before you book', `%H%<div class="faq">${ev.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a"><p>${f.email ? esc(f.a).replace(esc(f.email), `<a href="mailto:${f.email}">${f.email}</a>`) : esc(f.a)}</p></div></details>`).join('')}</div>`);
 
   // Partner pitch on every edition
   sec('partner', 'Bring your brand to this event', `<div class="evp-two">%H%<div><p class="lede">Put your product in guests’ hands at ${esc(ev.series.name)}. Sampling, a bar, the mats, the goodie bags: we design the moment around your brand and send the recap after.</p><div class="hero-btns"><a class="btn btn-green" href="${b}partners.html?event=${encodeURIComponent(ev.title + ', ' + ev.when.short)}#connect">Start a partner inquiry <span class="arr" aria-hidden="true">→</span></a><a class="tlink" href="${b}partners.html">See the 2027 season</a></div></div></div>`, 'blue');

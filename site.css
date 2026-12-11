@@ -1751,3 +1751,9 @@ html body .btn:focus-visible,html body .nav-links a:focus-visible{box-shadow:0 0
 .evp-sec.light .facts-list div{border-color:rgba(20,56,43,.18)}
 .evp-sec.light .facts-list dt{color:#3d4a45}
 .evp-sec.light .facts-list dd{color:var(--ink)}
+.evp-sec.light .prose,.evp-sec.light .evp-series p{color:var(--ink)}
+.evp-sec.light .evp-series-n{color:var(--ink)}
+.sec.light .filters button{color:var(--ink);border-color:rgba(20,56,43,.25);background:#fff}
+.sec.light .filters button[aria-pressed="true"]{background:var(--blue-grad);color:var(--green);border-color:transparent}
+.sec.light .ev-card{color:#fff}
+.sec.light .empty{background:var(--green);color:#fff}
