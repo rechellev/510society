@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:8a2b3071-eae1-4aca-aa4d-c4e98b82ed60@510society
+DTSTAMP:20261126T130758Z
+DTSTART:20260725T180000Z
+DTEND:20260725T220000Z
+SUMMARY:Country Club Day Party · 510 Society
+LOCATION:High 5ive Rooftop Venue\, 25th Street\, Oakland\, California
+DESCRIPTION:Tickets: https://sweatpals.com/event/country-club-day-party-23/2026-07-25\nDetails: https://rechellev.github.io/510society/events/country-club-day-party-july-2026/
+URL:https://rechellev.github.io/510society/events/country-club-day-party-july-2026/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

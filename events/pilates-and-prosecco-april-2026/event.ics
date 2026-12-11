@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:7cd166f5-2f30-4512-8103-12130b18e275@510society
+DTSTAMP:20261120T130744Z
+DTSTART:20260418T170000Z
+DTEND:20260418T203000Z
+SUMMARY:Pilates & Prosecco · 510 Society
+LOCATION:2342 Valdez Street\, Oakland\, California
+DESCRIPTION:Tickets: https://sweatpals.com/event/pilates-prosecco-a7/2026-04-18\nDetails: https://rechellev.github.io/510society/events/pilates-and-prosecco-april-2026/
+URL:https://rechellev.github.io/510society/events/pilates-and-prosecco-april-2026/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

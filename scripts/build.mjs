@@ -1,0 +1,69 @@
+// Build the 510 Society site from data/.
+//
+//   node scripts/build.mjs
+//
+// Reads:  data/sweatpals.json (sync output), data/events/<slug>.json (510 team), data/slugs.json,
+//         data/partner-notes.json, data/photo-alt.json, data/roadmap-2027.json, data/config.json
+// Writes: events/<slug>/index.html + event.ics for every edition, events.json (for page scripts),
+//         data/slugs.json (stable URLs, never shrinks), and the marked regions in
+//         index.html, events.html, about.html, partners.html (<!-- build:name --> ... <!-- /build:name -->).
+// Everything outside the marked regions of the hand-written pages is left alone.
+import { readdir, readFile, writeFile, rm } from 'node:fs/promises';
+import { readJSON, writeJSON, writeText, exists } from './lib/util.mjs';
+import { buildModel } from './lib/model.mjs';
+import { eventPage, withdrawnPage, icsFile, homeUpcoming, eventsUpcoming, archive, roadmapHtml, formatsSection, navHtml, footerHtml, listSignup } from './lib/render.mjs';
+
+export async function build({ root = new URL('..', import.meta.url).pathname, now = new Date(process.env.BUILD_NOW || Date.now()), log = console.log } = {}) {
+  const config = await readJSON(root + 'data/config.json', {});
+  const store = await readJSON(root + 'data/sweatpals.json', { events: {} });
+  const slugs = await readJSON(root + 'data/slugs.json', {});
+  const notes = await readJSON(root + 'data/partner-notes.json', {});
+  const alts = await readJSON(root + 'data/photo-alt.json', {});
+  const roadmap = await readJSON(root + 'data/roadmap-2027.json', { properties: [], items: [] });
+  const team = {};
+  if (await exists(root + 'data/events/')) for (const f of (await readdir(root + 'data/events/')).filter((f) => f.endsWith('.json'))) team[f.replace(/\.json$/, '')] = await readJSON(root + 'data/events/' + f, {});
+  delete notes._about;
+
+  const model = buildModel({ store, team, slugs, notes, alts, config, now });
+
+  // 1. One page per edition. URLs never change once assigned (data/slugs.json).
+  for (const ev of model.events) {
+    const dir = `${root}events/${ev.slug}/`;
+    if (!ev.public) { await writeText(dir + 'index.html', withdrawnPage(ev.slug, { config })); await rm(dir + 'event.ics', { force: true }); continue; }
+    await writeText(dir + 'index.html', eventPage(ev, { config, now, alts, model }));
+    await writeText(dir + 'event.ics', icsFile(ev, config));
+  }
+  await writeText(root + 'events/index.html', `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Events · 510 Society</title><meta http-equiv="refresh" content="0; url=../events.html"><link rel="canonical" href="${config.siteUrl}events.html"></head><body><main><p><a href="../events.html">See all 510 Society events</a></p></main></body></html>\n`);
+  await writeJSON(root + 'data/slugs.json', Object.fromEntries(Object.entries(model.registry).sort()));
+
+  // 2. events.json for the page scripts (Partner page live data, client-side expiry).
+  const pub = (e) => ({ slug: e.slug, page: e.path, title: e.title, series: e.series.name, start: e.start, end: e.end, date: e.date, venue: e.whereShort, city: e.venue.city, url: e.url, ticket: e.ticket?.href || null, status: e.status.code, statusLabel: e.status.label, price: e.price.short, image: e.artwork.src, going: e.going, summary: e.summary, sponsors: e.sponsors });
+  const h = store.host || {};
+  await writeJSON(root + 'events.json', {
+    source: 'sweatpals', updated: store.updated, built: now.toISOString(),
+    stats: { events: h.eventsCount ?? model.past.length, rsvps: h.rsvps ?? model.past.reduce((n, e) => n + e.going, 0), members: h.members ?? null, activations: model.past.reduce((n, e) => n + e.sponsors.length, 0) },
+    events: model.upcoming.map(pub), past: model.past.map(pub),
+  });
+
+  // 3. Generated regions inside the hand-written pages.
+  const regions = {
+    'index.html': { nav: navHtml('', 'home'), footer: footerHtml('', config), 'home-upcoming': homeUpcoming(model, '', config), formats: formatsSection(roadmap), 'list-signup': listSignup({ config, source: 'Home', id: 'list' }) },
+    'events.html': { nav: navHtml('', 'events'), footer: footerHtml('', config), 'events-upcoming': eventsUpcoming(model, '', config), 'events-archive': archive(model, ''), 'photo-alt': `<script type="application/json" id="photo-alt">${JSON.stringify(alts)}</script>`, 'list-signup': listSignup({ config, source: 'Events', id: 'list' }) },
+    'about.html': { nav: navHtml('', 'about'), footer: footerHtml('', config), 'list-signup': listSignup({ config, source: 'About', id: 'list' }) },
+    'partners.html': { nav: navHtml('', 'partners'), footer: footerHtml('', config), roadmap: roadmapHtml(roadmap), formats: formatsSection(roadmap), 'list-signup': listSignup({ config, source: 'Partners', id: 'list', heading: 'Not a brand? Join the guest list', lede: 'Come see it for yourself. Presales and new dates go to the list first.' }) },
+    'one-pager.html': { nav: navHtml('', 'partners'), footer: footerHtml('', config) },
+  };
+  for (const [file, parts] of Object.entries(regions)) {
+    if (!(await exists(root + file))) continue;
+    let html = await readFile(root + file, 'utf8');
+    for (const [name, content] of Object.entries(parts)) {
+      const re = new RegExp(`(<!-- build:${name} -->)[\\s\\S]*?(<!-- /build:${name} -->)`);
+      if (re.test(html)) html = html.replace(re, (_, a, b) => `${a}\n${content}\n${b}`);
+    }
+    await writeFile(root + file, html);
+  }
+  log(`Built ${model.events.filter((e) => e.public).length} event pages (${model.upcoming.length} upcoming, ${model.past.length} past, ${model.withdrawn.length} withdrawn).`);
+  return model;
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) build().catch((e) => { console.error(e); process.exit(1); });

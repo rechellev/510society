@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:5bab10a6-6fcf-481f-bc05-12da17555019@510society
+DTSTAMP:20261122T132031Z
+DTSTART:20260222T200000Z
+DTEND:20260223T020000Z
+SUMMARY:Henny & Tenny · 510 Society
+LOCATION:2010 Franklin St\, Oakland\, CA 94612
+DESCRIPTION:Tickets: https://sweatpals.com/event/henny-tenny/2026-02-22\nDetails: https://rechellev.github.io/510society/events/henny-and-tenny-february-2026/
+URL:https://rechellev.github.io/510society/events/henny-and-tenny-february-2026/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

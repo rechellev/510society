@@ -1,0 +1,9 @@
+{
+  "_about": "Site settings for the SweatPals sync and the build. publicPrivacyIds lists SweatPals privacy settings that mean 'public'; editions with any other privacy setting stay off the site.",
+  "sweatpalsHost": "510society_",
+  "publicPrivacyIds": ["48c3ebc3-4668-4bc9-85fc-598e54b4ce7b"],
+  "siteUrl": "https://rechellev.github.io/510society/",
+  "accommodationsEmail": "510societyy@gmail.com",
+  "joinUrl": "https://sweatpals.com/host/510society_",
+  "checkoutEmbedDefault": false
+}

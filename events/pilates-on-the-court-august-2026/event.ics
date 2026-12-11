@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:27434747-2f8b-48d6-b379-cba5d6284611@510society
+DTSTAMP:20261123T130058Z
+DTSTART:20260823T200000Z
+DTEND:20260823T230000Z
+SUMMARY:Pilates on the Court · 510 Society
+LOCATION:The Hub Sports Club - Alameda\, West Tower Avenue\, Alameda\, California
+DESCRIPTION:Tickets: https://sweatpals.com/event/pilates-on-the-court-32301/2026-08-23\nDetails: https://rechellev.github.io/510society/events/pilates-on-the-court-august-2026/
+URL:https://rechellev.github.io/510society/events/pilates-on-the-court-august-2026/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

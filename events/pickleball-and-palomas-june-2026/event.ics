@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:d61694ae-9fd5-4152-a678-856921890702@510society
+DTSTAMP:20261206T130150Z
+DTSTART:20260606T170000Z
+DTEND:20260606T200000Z
+SUMMARY:Pickleball & Palomas · 510 Society
+LOCATION:800 West Tower Avenue\, Alameda\, California
+DESCRIPTION:Tickets: https://sweatpals.com/event/pickleball-palomas-24/2026-06-06\nDetails: https://rechellev.github.io/510society/events/pickleball-and-palomas-june-2026/
+URL:https://rechellev.github.io/510society/events/pickleball-and-palomas-june-2026/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

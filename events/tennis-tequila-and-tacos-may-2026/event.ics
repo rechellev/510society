@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:f3180923-eac1-4af7-9a00-47f2d74e6b7d@510society
+DTSTAMP:20261203T130144Z
+DTSTART:20260502T170000Z
+DTEND:20260502T230000Z
+SUMMARY:Tennis\, Tequila\, and Tacos · 510 Society
+LOCATION:Washington Park Tennis\, 8th Street\, Alameda\, California
+DESCRIPTION:Tickets: https://sweatpals.com/event/tennis-tequila-and-tacos/2026-05-02\nDetails: https://rechellev.github.io/510society/events/tennis-tequila-and-tacos-may-2026/
+URL:https://rechellev.github.io/510society/events/tennis-tequila-and-tacos-may-2026/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

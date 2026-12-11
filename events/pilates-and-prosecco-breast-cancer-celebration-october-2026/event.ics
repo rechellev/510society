@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:b870b14f-271f-48ad-9441-d59d5b9f4d2c@510society
+DTSTAMP:20261124T130051Z
+DTSTART:20261024T190000Z
+DTEND:20261024T220000Z
+SUMMARY:Pilates & Prosecco: Breast Cancer Celebration · 510 Society
+LOCATION:2342 Valdez Street\, Oakland\, California
+DESCRIPTION:Tickets: https://sweatpals.com/event/pilates-prosecco-breast-cancer-celebration/2026-10-24\nDetails: https://rechellev.github.io/510society/events/pilates-and-prosecco-breast-cancer-celebration-october-2026/
+URL:https://rechellev.github.io/510society/events/pilates-and-prosecco-breast-cancer-celebration-october-2026/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

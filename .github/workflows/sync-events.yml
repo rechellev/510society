@@ -1,0 +1,41 @@
+name: Sync events from SweatPals
+
+# Publishing or editing an event on SweatPals reaches the site on the next run (hourly).
+# A push that changes data/ or the page templates also rebuilds right away.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["data/events/**", "data/roadmap-2027.json", "data/config.json", "data/photo-alt.json", "scripts/**", "index.html", "events.html", "about.html", "partners.html", "one-pager.html"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-events
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read SweatPals (public pages only, no key needed)
+        run: node scripts/sync-events.mjs
+      - name: Build pages
+        run: node scripts/build.mjs
+      - name: Check the publishing lifecycle still works
+        run: node --test tests/lifecycle.test.mjs
+      - name: Commit changes
+        run: |
+          git config user.name "510 site bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data events events.json index.html events.html about.html partners.html one-pager.html *.webp
+          if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+          git commit -m "Sync events from SweatPals"
+          git push

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:b0220d57-dc27-4390-9658-9e3bcd4ab46f@510society
+DTSTAMP:20261113T130208Z
+DTSTART:20260913T190000Z
+DTEND:20260913T230051Z
+SUMMARY:Tennis & Tequila · 510 Society
+LOCATION:200 Packet Landing Rd\, Alameda\, CA 94502
+DESCRIPTION:Tickets: https://sweatpals.com/event/tennnis-tequila/2026-09-13\nDetails: https://rechellev.github.io/510society/events/tennis-and-tequila-september-2026/
+URL:https://rechellev.github.io/510society/events/tennis-and-tequila-september-2026/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
