@@ -1,0 +1,1501 @@
+{
+  "_about": "Written by scripts/sync-events.mjs from public SweatPals data. Do not edit by hand: put your changes in data/events/<slug>.json instead.",
+  "host": {
+    "id": "eb74dd15-6c51-4878-af51-2467c65e86d9",
+    "username": "510society_",
+    "name": "510 Society",
+    "members": 1282,
+    "eventsCount": 18,
+    "rsvps": 1705
+  },
+  "events": {
+    "sp:5bab10a6-6fcf-481f-bc05-12da17555019": {
+      "key": "sp:5bab10a6-6fcf-481f-bc05-12da17555019",
+      "source": "api",
+      "id": "5bab10a6-6fcf-481f-bc05-12da17555019",
+      "alias": "henny-tenny",
+      "kind": "EVENT",
+      "date": "2026-02-22",
+      "url": "https://sweatpals.com/event/henny-tenny/2026-02-22",
+      "title": "HENNY & TENNY",
+      "start": "2026-02-22T20:00:00.000Z",
+      "end": "2026-02-23T02:00:00.000Z",
+      "tz": "America/Los_Angeles",
+      "venue": {
+        "name": "",
+        "address": "2010 Franklin St, Oakland, CA 94612",
+        "city": "Oakland",
+        "announced": true,
+        "raw": "2010 Franklin St, Oakland, CA 94612, USA",
+        "lat": 37.80909,
+        "lng": -122.266643
+      },
+      "imageId": "9b52c7e7-347e-4e34-97e7-8f990f2149f1",
+      "imageAlt": "",
+      "gallery": [
+        "04fbad81-45b3-440f-8b1e-fc63589a8010",
+        "0391a2a7-8dc6-4ef6-9354-d8f5cefcaa81",
+        "e0aa4383-5cc9-4c2c-98f0-85693df69e4f",
+        "583cfac7-bb69-4061-982b-2308126301c3",
+        "2a9b700e-4e0a-43a7-b876-ea49001b1f7a",
+        "584811a0-effb-4fe1-904f-b1739697889e"
+      ],
+      "description": "5:10 Society x Hennessy Presents: Henny & Tenny\n—————\nWe’re taking over Black Joy Parade with the ultimate tennis-meets-culture activation.\n\nHenny & Tenny is where sport, music, community, and Hennessy collide.\n\nPull up, play, sip, and celebrate Black Joy with us.\n\n⸻\n\n🔥 WHAT’S INCLUDED\n\n🎾 USTA NorCal Red Ball Tennis\n– Fully built-out mini tennis courts\n– Free play (racquets included)\n– All skill levels welcome\n\n🎁 (4) Wilson Racquet Giveaway Opportunity\nUSTA Nor. Cal Swag\n\n🎧 Live DJs\n@Flygerian | 12PM – 3PM\n@shabazz | 3PM – 6PM\n\n🥃 Signature Cocktails\n– Henny-Rita\n– Hennessy Strawberry Lemonade\n\n⸻\nIMPORTANT INFO\n\n📅 February 22\n📍 Black Joy Parade\n⏰ Activation Open: 12PM – 6PM\n(Parade runs 12PM – approx. 2:30PM)\n\n⚠ 21+ only to enter the Henny & Tenny activation\nValid ID required and will be checked at entry!",
+      "subheader": "",
+      "fitness": "Tennis",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 177,
+      "capacity": null,
+      "isPaid": false,
+      "salesStart": null,
+      "presaleList": false,
+      "waitlist": false,
+      "refundPolicy": "no-refunds",
+      "tiers": [],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-11-22T13:20:31.398Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:7cd166f5-2f30-4512-8103-12130b18e275": {
+      "key": "sp:7cd166f5-2f30-4512-8103-12130b18e275",
+      "source": "api",
+      "id": "7cd166f5-2f30-4512-8103-12130b18e275",
+      "alias": "pilates-prosecco-a7",
+      "kind": "EVENT",
+      "date": "2026-04-18",
+      "url": "https://sweatpals.com/event/pilates-prosecco-a7/2026-04-18",
+      "title": "PILATES & PROSECCO",
+      "start": "2026-04-18T17:00:00.000Z",
+      "end": "2026-04-18T20:30:00.000Z",
+      "tz": "America/Los_Angeles",
+      "venue": {
+        "name": "",
+        "address": "2342 Valdez Street, Oakland, California",
+        "city": "Oakland",
+        "announced": true,
+        "raw": "2342 Valdez Street, Oakland, California",
+        "lat": 37.8127978,
+        "lng": -122.2638109
+      },
+      "imageId": "b6df906b-9458-433f-a563-96cdbaf6db56",
+      "imageAlt": "",
+      "gallery": [
+        "979d70f6-b4e6-40c1-a17e-061e69d31e95",
+        "554f5491-4aee-4bec-87f1-48b908cde065"
+      ],
+      "description": "💙 510 Society presents: ***Pilates & Prosecco*** 💙\n\n⸻\n\n✨ About this Event\n\nOur most visually intentional experience to date — a “50 Shades of Blue” Pilates & Prosecco affair.\n\nExpect an immersive environment filled with floral & balloon installations, curated photo moments, and access to a hand picked “***Wellness Lounge***” featuring The Wellness Affair and local community vendors.\n\n⸻\n\n💙 **About 510 Society**\n\nAfter the energy’s of Tennis & Tequila and Henny & Tenny, we’re bringing the community into a more intentional, elevated experience.\n\nAt 510 Society, we create wellness-meets-libation events where balance is the foundation — movement first, celebration immediately after!\n\n⸻\n\n🎽 **Dress Code**\n\nAll shades of blue 💙\n(Baby blue, royal blue, navy, slate)\n\n21+ Event\n\n⸻\n\n✨ **Experience Lineup** ✨:\n\n🧘🏽♀ RnB Mat Pilates session\n\n🛍 [The Wellness Affair](https://www.instagram.com/the_wellness_affair/) is bringing together experiences spanning wellness, beauty, and personal care featuring:\n• Piercing station\n• Lymphatic drainage\n\n🥂 [Coco Noir](https://www.coconoirwine.com) — prosecco + mocktail tastings\n💧 [Drink Thicc](https://www.instagram.com/drinkthicc/) — official hydration partner\n🌮 [Todos Cantina](https://todosbuenos.com) — post-workout bites\n🍵 Luxury Pours & Boards — matcha + charcuterie cups\n📸 Floral & photo installations throughout the space\n\n✨🧀🍇🥖✨ Beautiful Charcuterie from [ZaZa Cuisine](https://www.instagram.com/zaza.cuisine_?igsh=NTc4MTIwNjQ2YQ%3D%3D)\n\n⸻\n\n✨  ***510 Society Wellness Lounge FT. Community Vendors*** ✨\n•[Vitalmoss](https://www.instagram.com/vitalmossshop/?hl=en) — Bringing Sea moss gels & Mossade beverage samples\n•[Inner Essence Health](https://www.instagram.com/inneressencehealth_/) — Offering vitamin b12 injections\n•[Denoir Cosmetics](https://www.instagram.com/denoircosmetics/) — Showcasing vegan & cruelty-free lipsticks\n•[Neys Petals & Linx](https://www.instagram.com/neyspetalsnlinx?igsh=NTc4MTIwNjQ2YQ%3D%3D) - Offering a full bloom bar for the girlss + Permanent Jewelry\n\n•[East.Bay Sports Massage](https://www.eastbaysportsmassage.com)- offering targeted recovery massages such as leg flushes and CBD treatments to help ease muscle tension\n\n⸻\n\n**📍 Important Info**\n\n🚗 Parking: Street parking available or nearby garage📍 260 23rd St, Oakland, CA 94612 (1-min walk)\n💵 Est. $5–$20 flat rate (varies by day)\n\n⸻\n\n📩 Contact us for questions 🫶🏽\n\nDM us @510society\\_\nor email [510societyy@gmail.com](mailto:510societyy@gmail.com)",
+      "subheader": "",
+      "fitness": "Pilates",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 228,
+      "capacity": 233,
+      "isPaid": true,
+      "salesStart": "2026-03-22T19:00:00.000Z",
+      "presaleList": false,
+      "waitlist": true,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "VIP Ticket",
+          "description": "VIP Ticket Includes:\n• Early entry with premium matcha tastings and charcuterie bites\n• Access to a Mat Pilates class & Wellness Lounge experience Ft. The Wellness Affair + local community vendors\n• Prosecco tasting (mocktails available)\n• Blue on theme yoga mat provided for use during the event\n• Curated take-home goodie bag featuring 510 Society swag, sponsored gems, and additional surprises\n• Post-workout bites from Todos Cantina\n• Post-workout hydration shots from DrinkThicc",
+          "price": 7500,
+          "currency": "USD",
+          "maxTickets": 33,
+          "offers": [
+            {
+              "name": "VIP Ticket Ticket- Early Bird",
+              "price": 4500,
+              "start": "2026-03-22T07:01:00.000Z",
+              "end": "2026-03-23T06:45:00.000Z"
+            }
+          ]
+        },
+        {
+          "name": "General Admission Ticket",
+          "description": "Standard Ticket Includes:\n• Access to a 1-hour mat Pilates class & Wellness Lounge experience Ft. The Wellness Affair vendors + local community vendors\n• Prosecco tasting (mocktails available)\n• Post workout bites from Todos Cantina\n• Post-workout hydration shots from DrinkThicc\n\nPlease Note: Standard Ticket holders must bring their own yoga mat. Charcuterie & matcha are available for purchase during the Wellness Lounge hour & unfortunately VIP goodie bag are not included with this ticket.",
+          "price": 4500,
+          "currency": "USD",
+          "maxTickets": 174,
+          "offers": [
+            {
+              "name": "General Admission Ticket- Early Bird",
+              "price": 3000,
+              "start": "2026-03-22T07:01:00.000Z",
+              "end": "2026-03-23T06:45:00.000Z"
+            }
+          ]
+        },
+        {
+          "name": "VIP @allieyamaguchi",
+          "description": "1 ticket opened for Allie <3 @allieyamaguchi",
+          "price": 4500,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": [
+            {
+              "name": "",
+              "price": 0,
+              "start": "2026-03-23T19:00:00.000Z",
+              "end": "2026-03-24T19:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "name": "VIP Influencer Ticket ",
+          "description": "1 ticket opened for Clara @Clara3guzman <3",
+          "price": 0,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        },
+        {
+          "name": "Vip Influencer Ticket",
+          "description": "1 ticket opened for 510 Society Ambassador @mahogaanny",
+          "price": 0,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        },
+        {
+          "name": "VIP ticket for @ashanti",
+          "description": "1 ticket opened for @ashantizzle",
+          "price": 5000,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        },
+        {
+          "name": "Vip ticket for @kaylamzaa",
+          "description": "1 ticket opened for @kaylamzaa",
+          "price": 0,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        },
+        {
+          "name": "General Admission- Photographer Pass",
+          "description": "",
+          "price": 0,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        },
+        {
+          "name": "Vip ticket for @selfcarebykaysha",
+          "description": "1 ticket opened for @selfcarebykaysha",
+          "price": 0,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        },
+        {
+          "name": "Vip ticket for @courtneylyneaa",
+          "description": "1 ticket opened for @courtneylyneaa",
+          "price": 0,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        },
+        {
+          "name": "VIP ticket opened for Shahada ",
+          "description": "VIP ticket opened for Shahada",
+          "price": 4500,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        },
+        {
+          "name": "Test ticket for texting",
+          "description": "testing to see how the adding a customer works",
+          "price": 0,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        },
+        {
+          "name": "VIP Ticket- Shelby Michels",
+          "description": "Ticket opened for Shelby Michels via @chel.lice",
+          "price": 5000,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "VIP Tickets opened for Elizabeth Brown",
+          "description": "2 tickets opened for @litterallylizzieb",
+          "price": 6500,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        },
+        {
+          "name": "Vip Ticket opened for @liddyx",
+          "description": "Vip Ticket opened for @liddyx",
+          "price": 5500,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "Vip ticket for Sam & Jasmine",
+          "description": "2 Vip Ticket opened for Sam & Jasmine",
+          "price": 0,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [
+        {
+          "name": "The Wellness Affair",
+          "what": "",
+          "url": "https://www.instagram.com/the_wellness_affair?igsh=NTc4MTIwNjQ2YQ=="
+        },
+        {
+          "name": "Coco Noir Wine Bar",
+          "what": "",
+          "url": "https://www.coconoirwine.com"
+        },
+        {
+          "name": "Todos Cantina",
+          "what": "",
+          "url": "https://todosbuenos.com"
+        },
+        {
+          "name": "Medina Events",
+          "what": "",
+          "url": "https://www.instagram.com/medinapartyevents?igsh=NTc4MTIwNjQ2YQ%3D%3D"
+        },
+        {
+          "name": "The Love Stop Flowers",
+          "what": "",
+          "url": "https://www.instagram.com/thelovestopflowers/"
+        },
+        {
+          "name": "Drink Thick",
+          "what": "",
+          "url": "https://www.instagram.com/drinkthicc/"
+        },
+        {
+          "name": "Triple B Balloons",
+          "what": "",
+          "url": "https://www.instagram.com/triple.b.balloons/"
+        },
+        {
+          "name": "ZaZa Cuisine",
+          "what": "",
+          "url": "https://www.instagram.com/zaza.cuisine_?igsh=NTc4MTIwNjQ2YQ%3D%3D"
+        }
+      ],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-11-20T13:07:44.264Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:f3180923-eac1-4af7-9a00-47f2d74e6b7d": {
+      "key": "sp:f3180923-eac1-4af7-9a00-47f2d74e6b7d",
+      "source": "api",
+      "id": "f3180923-eac1-4af7-9a00-47f2d74e6b7d",
+      "alias": "tennis-tequila-and-tacos",
+      "kind": "EVENT",
+      "date": "2026-05-02",
+      "url": "https://sweatpals.com/event/tennis-tequila-and-tacos/2026-05-02",
+      "title": "Tennis, Tequila, and Tacos",
+      "start": "2026-05-02T17:00:00.000Z",
+      "end": "2026-05-02T23:00:00.000Z",
+      "tz": "America/Los_Angeles",
+      "venue": {
+        "name": "Washington Park Tennis",
+        "address": "8th Street, Alameda, California",
+        "city": "Alameda",
+        "announced": true,
+        "raw": "Washington Park Tennis, 8th Street, Alameda, California",
+        "lat": 37.768599,
+        "lng": -122.2739066
+      },
+      "imageId": "18497570-0d64-43db-91a9-f5f1a7b1eed7",
+      "imageAlt": "",
+      "gallery": [
+        "4be54986-1a9d-4460-bf63-120ae2867a3a",
+        "677a70e9-f3b8-4503-a1cc-e03d109dadc7",
+        "9c27e8c3-5771-4093-9e14-f91950dd4757",
+        "47d580d3-6f6b-4b63-813c-25e2bd01f705",
+        "f04c3a23-1c1a-4652-afdf-1919d7961e43"
+      ],
+      "description": "🎾🍹 **Tennis, Tequila & Tacos by 510 Society** 💙✨\n\nWhether you found us at Pilates & Prosecco, [Henny & Tenny](https://www.instagram.com/reels/DVKucVjEY7l/ \"Henny & Tenny\"),  [Trap Yoga](https://www.instagram.com/reels/DVg_lJpkkt9/ \"Trap Yoga\"), or you’ve been rocking with us since the original [Tennis & Tequila](https://www.tiktok.com/@510societyy/video/7629142523943980318?_r=1&_t=ZP-95ZYi5Dal1K \"Tennis & Tequila\") days… welcome back 😌\n\nThis is a **free-flow on and off court experience** where you move at your own pace, rotate through activities, and spend the day vibing with the community.\n\n⸻\n\n# **🎾 Tennis Event Format**&#x20;\n\nTennis court sessions are open **between 10:30AM – 1:30 PM**\nNo assigned groups....Just show up and flow through the experience!!!\n\n### 🎟 How It Works:\n\n✅ Check in + receive your wristband\n✅ Jump into any of the (4) rotating court experiences\n✅ Sessions run every 30 minutes (first come, first served)\n✅After each session, rotate courts or head to the \"Courtside Kickback\" grass area for food, drinks, and music\n\n⸻\n\n## 🎾 On-Court Sessions\n\n⏰ *Rotating every 30 minutes (10:30 AM – 1:30 PM)*\n\n🎯 **Tennis Games**\nFun, social, and a little competitive 😏\nFeaturing our new court game: *Beer Pong Tennis* 🍻🎾\n\n🎾 **Tennis Fundamentals**\n**(2)** courts of high-energy tennis drills with our 510 Society coaches — come ready to move and learn 🔥\n\n🧘🏽♀ **Pilates on the Court**\nIntroducing Mat Pilates rotation on the court with yoga mats to stretch, tone, and reset.\n\n\\_\\_\\_\\_\\_\\_\n\n🌿 **Courtside Kickback (Open until 4:00 PM)**\n\nCourts full? Need a drink? Need a breather? Ready for tacos? Say less 😌✨\n\nStep into the **Courtside Kickback**—a laid-back waterfront park experience just steps from the courts, designed for you to unwind between (and after) sessions.\n\n### Featuring:\n\n🎶 DJ @djzaybae\n🌮 Taco stand\n🍹 Bartender\n📸 Photo moments\n🧺 Blankets & Umbrella vibes\n🧢 DIY visor station @[theelidlounge](https://www.instagram.com/theelidlounge?igsh=NTc4MTIwNjQ2YQ%3D%3D)\n🌸 DIY flower bloom bar @[blossomwithkayla\\_](https://www.instagram.com/blossomwithkayla_?igsh=NTc4MTIwNjQ2YQ==)\n\n\\_\\_\\_\\_\\_\\_\n\n💬 Questions?\n\nDM @[510society\\_](https://www.instagram.com/510society_?igsh=NTc4MTIwNjQ2YQ%3D%3D\\&utm_source=qr) or email [510societyy@gmail.com]() 💙\n\n***This is a CO-ED event. Men are welcomed***",
+      "subheader": "",
+      "fitness": "Pilates",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 183,
+      "capacity": null,
+      "isPaid": true,
+      "salesStart": null,
+      "presaleList": false,
+      "waitlist": true,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "VIP Experience ",
+          "description": "Includes (2) tacos 🌮, complimentary welcome shot, VIP check in, PLUS full access to Tennis court rotations & entry to the \"Courtside Kickback\" . Enjoy music, games, bartender, DIY visor station, flower bloom bar, and community vibes throughout the day.",
+          "price": 5900,
+          "currency": "USD",
+          "maxTickets": 35,
+          "offers": []
+        },
+        {
+          "name": "General Admission",
+          "description": "Includes full access to Tennis court rotations PLUS entry to the \"Courtside Kickback\" park area—featuring music, games, bartender, DIY visor station, flower bloom bar, and all-day community vibes 🌿. (Additional food and drinks available for purchase on-site)",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 68,
+          "offers": []
+        },
+        {
+          "name": "Courtside Kickback Access Ticket (No Tennis)",
+          "description": "Enjoy all-day access to the \"Courtside Kickback\"—a laid-back, waterfront park picnic vibe featuring DJs 🎶, bartender 🍹, tacos 🌮, lawn games, photo moments 📸,  DIY visor station 🧢, and a flower bloom bar 🌸. (Food and drinks available for purchase on-site)",
+          "price": 2500,
+          "currency": "USD",
+          "maxTickets": 100,
+          "offers": []
+        },
+        {
+          "name": "Tequila Pouch Add-On 🍹",
+          "description": "Our pre-crafted tequila pouches are perfectly mixed, ice-cold, and ready for you in the Courtside Kickback—just grab, sip, and vibe 💙✨",
+          "price": 2000,
+          "currency": "USD",
+          "maxTickets": 80,
+          "offers": []
+        },
+        {
+          "name": "Vip Ticket @thatjessiib",
+          "description": "Vip Ticket for @thatjessiib cousin",
+          "price": 5900,
+          "currency": "USD",
+          "maxTickets": null,
+          "offers": []
+        },
+        {
+          "name": "General Admission-@backoutsideirl",
+          "description": "GA ticket opened for @backoutsideirl",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "General Admission @fineassbay_",
+          "description": "",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "General Admission @queenmula3 #1",
+          "description": "",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "General Admission @queenmula3 #2",
+          "description": "",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "General Admission- Steph 1",
+          "description": "",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "General Admission- Steph2",
+          "description": "",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "General Admission- Steph3",
+          "description": "",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "General Admission- Yakub1",
+          "description": "",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "General Admission- Yakub2",
+          "description": "",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "General Admission- Yakub3",
+          "description": "",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "General Admission- Yakub4",
+          "description": "",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "VIP- Yakub 1",
+          "description": "",
+          "price": 5900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "VIP- Yakub 2",
+          "description": "",
+          "price": 5900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "VIP- Rechelle1",
+          "description": "",
+          "price": 5900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "VIP- Rechelle2",
+          "description": "",
+          "price": 5900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "VIP- Rechelle3",
+          "description": "",
+          "price": 5900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        },
+        {
+          "name": "General Admission- @pytavery",
+          "description": "",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [
+        {
+          "name": "Dobel Tequila",
+          "what": "We are proudly sponsored by \"Dobel Tequila\". The official Tequila vendor of the US Open (The Super Bowl of Tennis)",
+          "url": "https://proximospirits.com"
+        }
+      ],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-12-03T13:01:44.968Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:d61694ae-9fd5-4152-a678-856921890702": {
+      "key": "sp:d61694ae-9fd5-4152-a678-856921890702",
+      "source": "api",
+      "id": "d61694ae-9fd5-4152-a678-856921890702",
+      "alias": "pickleball-palomas-24",
+      "kind": "EVENT",
+      "date": "2026-06-06",
+      "url": "https://sweatpals.com/event/pickleball-palomas-24/2026-06-06",
+      "title": "Pickleball & Palomas",
+      "start": "2026-06-06T17:00:00.000Z",
+      "end": "2026-06-06T20:00:00.000Z",
+      "tz": "America/Los_Angeles",
+      "venue": {
+        "name": "",
+        "address": "800 West Tower Avenue, Alameda, California",
+        "city": "Alameda",
+        "announced": true,
+        "raw": "800 West Tower Avenue, Alameda, California",
+        "lat": 37.7822347,
+        "lng": -122.3011515
+      },
+      "imageId": "dfde34d4-75fa-4108-a3e6-ef3e5da00a61",
+      "imageAlt": "",
+      "gallery": [],
+      "description": "We’re taking it from the tennis courts to a full pickleball takeover.\n7 outdoor courts. One huge day party. All energy.\n\nStarting summer the right way with open play pickleball (all levels welcome), DJ sets, Paloma slushies, tacos, and a full outdoor court session from 10AM–1PM ☀\n\nKeep the cute country club court fits coming!!&#x20;\n\nTheme: Summer colors, pops of orange, yellow, blue — if it’s been sitting in the back of the closet waiting for summer, this is the day to bring it out. ***Men***, this is your sign to break out the shorts and sleeveless shirts too. Let’s play some pickleball.\n\n🍊 Spiked + virgin Paloma slushies\n🏓 7 outdoor pickleball courts + tournament-style play for advanced players\n🌮 Tacos on deck\n🎶 Live DJ spinning all day\n📸 You already know photo moments are mandatory at a 510 Society events\n🚗 Free easy parking on site\n🚿 Bathrooms + showers available on site\n\n21+ Event",
+      "subheader": "",
+      "fitness": "Pickleball",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 81,
+      "capacity": 130,
+      "isPaid": true,
+      "salesStart": null,
+      "presaleList": false,
+      "waitlist": false,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "\"Dink\" Around Ticket",
+          "description": "For the people coming for the music, tacos, cute fits, casual games, and good vibes 🍹🏓☀ DJ sets, open play, and a whole outdoor vibe waiting for you. (Equipment included/Drinks sold separately)",
+          "price": 2000,
+          "currency": "USD",
+          "maxTickets": 50,
+          "offers": []
+        },
+        {
+          "name": "Mocktail Paloma Ticket",
+          "description": "🌴 Mocktails Ticket This ticket includes entry to the outdoor pickleball courts, parking on site, (1) virgin Paloma slushy, and pickleball equipment (paddle + ball). Tacos will be available for purchase on site.",
+          "price": 3000,
+          "currency": "USD",
+          "maxTickets": 20,
+          "offers": [
+            {
+              "name": "Early Bird",
+              "price": 2500,
+              "start": "2026-05-24T07:05:00.000Z",
+              "end": "2026-05-25T06:59:00.000Z"
+            }
+          ]
+        },
+        {
+          "name": "Spiked Paloma Ticket",
+          "description": "🌴 Spiked Paloma Ticket includes entry to the outdoor pickleball courts, parking on site, (1) alcohol Paloma slushy, and pickleball equipment (paddle + ball). Tacos will be available for purchase on site.",
+          "price": 3500,
+          "currency": "USD",
+          "maxTickets": 45,
+          "offers": [
+            {
+              "name": "Selling Fast",
+              "price": 3500,
+              "start": "2026-05-28T17:09:00.000Z",
+              "end": "2026-05-29T17:05:00.000Z"
+            }
+          ]
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-12-06T13:01:50.120Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:53d86f73-03bb-411d-a388-3078cb173d20": {
+      "key": "sp:53d86f73-03bb-411d-a388-3078cb173d20",
+      "source": "api",
+      "id": "53d86f73-03bb-411d-a388-3078cb173d20",
+      "alias": "tennis-tees-dc886",
+      "kind": "EVENT",
+      "date": "2026-06-13",
+      "url": "https://sweatpals.com/event/tennis-tees-dc886/2026-06-13",
+      "title": "TENNIS & TEES ",
+      "start": "2026-06-13T18:00:00.000Z",
+      "end": "2026-06-13T21:00:00.000Z",
+      "tz": "America/Los_Angeles",
+      "venue": {
+        "name": "",
+        "address": "1600 Williams St, San Leandro, CA 94577",
+        "city": "San Leandro",
+        "announced": true,
+        "raw": "1600 Williams St, San Leandro, CA 94577, USA",
+        "lat": 37.7154224,
+        "lng": -122.1713358
+      },
+      "imageId": "20ea8f70-a0bc-4c01-abd3-799fde3d88ef",
+      "imageAlt": "",
+      "gallery": [],
+      "description": "The crossover we’ve all been waiting for. 🎾⛳💚🩷\n\nTennis & Tees\n\nJoin[ 510 Society](https://www.instagram.com/510society_/) and [West Coast Golf Babes](https://www.instagram.com/westcoastgolfbabes/?hl=en) for the ultimate crossover event where tennis meets golf !!\n\nWe’re bringing together two amazing communities for a country club-inspired afternoon filled with friendly competition, movement, great energy, and plenty of photo moments!\n\n📍 Cherry Grove Park, San Leandro\n🕚 11:00 AM – 2:00 PM\n\nWhat’s Included:\n🎾 Tennis games, challenges & court activations\n⛳Golf games, chipping activations & Full Swing hitting station\n🧢 DIY Visor Decorating Station @[thelidlounge](https://www.instagram.com/theelidlounge/)\n🎧 Music by DJ @rell\n🍹 Mimosas & signature slushies by @[bayexperienceco](https://www.instagram.com/thebayexperienceco/)\n🌮 Tacos available on site\n📸 Photo moments & content opportunities\n💚 Community, connection & movement\n\nWhether you’re here for the golf, the tennis, the cocktails, or the cute outfit, there’s a place for you at Tennis & Tees.\n\n✨ Dress Code: Country Club Chic\nThink pleated skirts, polos, tennis dresses, elevated athleisure, sneakers, visors, and all the green & pink vibes. 💚🩷\n\nCome for the games. Stay for the vibes. Leave with a camera roll full of content and new friendships!",
+      "subheader": "",
+      "fitness": "Golf",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 62,
+      "capacity": 100,
+      "isPaid": true,
+      "salesStart": null,
+      "presaleList": false,
+      "waitlist": false,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "General Admission",
+          "description": "Your ticket includes full access to Tennis & Tees programming:\n\n\t•\tTennis rotations all event long\n\t•\tGolf activations all event long\n\t•\tAll tennis and golf equipment provided\n\nFood and drinks (tacos, mimosas, and signature slushies) will be available for purchase on site.",
+          "price": 3000,
+          "currency": "USD",
+          "maxTickets": null,
+          "offers": []
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-11-11T13:00:43.116Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:b732469d-66e8-4edd-b3ff-80c643ced388": {
+      "key": "sp:b732469d-66e8-4edd-b3ff-80c643ced388",
+      "source": "api",
+      "id": "b732469d-66e8-4edd-b3ff-80c643ced388",
+      "alias": "pilates-prosecco-pt-2",
+      "kind": "EVENT",
+      "date": "2026-07-12",
+      "url": "https://sweatpals.com/event/pilates-prosecco-pt-2/2026-07-12",
+      "title": "Pilates & Prosecco: On the Green",
+      "start": "2026-07-12T20:00:00.000Z",
+      "end": "2026-07-12T22:00:00.000Z",
+      "tz": "America/Los_Angeles",
+      "venue": {
+        "name": "",
+        "address": "2040 Main St, Alameda, CA 94501",
+        "city": "Alameda",
+        "announced": true,
+        "raw": "2040 Main St, Alameda, CA 94501, USA",
+        "lat": 37.7787215,
+        "lng": -122.2919709
+      },
+      "imageId": "7b77123f-d7f1-4dd8-80db-81d22f4844a2",
+      "imageAlt": "",
+      "gallery": [],
+      "description": "&#x20;🥂 PILATES & PROSECCO: Grass Edition 💙\n\nThe event that brought together 200+ women in blue is back! ([Round 1 Recap](https://www.instagram.com/reel/DZ86-zeSrLe/))\n\nAfter selling out our first Pilates & Prosecco and creating one of our favorite 510 Society memories to date, we knew we had to run it back.\n\nThis time we're taking over the green for a Sunday afternoon of movement, sunshine, community, and a little Prosecco. Join returning instructor  [@soulbody.collective](https://www.instagram.com/soulbody.collective/)  for a beginner-friendly mat Pilates class before spending the rest of the afternoon shopping, sipping, connecting, and enjoying our biggest Wellness Market yet.\n\nFeaturing:\n🍵 Matcha tastings\n🧃 Cold-pressed juice shooters & wellness shots\n🌸 Flower bouquets\n✨ Makeup, skincare & beauty brands\n💎 Tooth gems\n💉 B12 wellness services\n💡 Red light therapy\n🕯 Home & body fragrances\n🛍 Boutique shopping\n🎀 DIY visor/hat bar\n🍰 Dessert tastings\n📸 Curated photo moments\n\nWhether you come solo or with your group chat, expect music, photo moments, and a field full of women choosing themselves for a few hours.\n\nDress Code: BLUE 💙\n\nAny shade. Any style. Any workout set that makes you feel good.\n\nGrab your girls and meet us on the green for an afternoon where wellness meets community... with a little libations.\n\n*21+ Event Strictly Enforced*",
+      "subheader": "",
+      "fitness": "Pilates",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 203,
+      "capacity": 202,
+      "isPaid": true,
+      "salesStart": null,
+      "presaleList": false,
+      "waitlist": false,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "💙 VIP Experience + Take Home Yoga Mat ",
+          "description": "VIP Ticket Includes: A complimentary glass of Prosecco, 45- minute mat Pilates class, reserved VIP mat placement PLUS take home your yoga mat, 510 Society towel, mini flower bouquet, curated VIP goody bag, exclusive vendor samples, cold-pressed juice/ matcha tasting, makeup and skincare samples, dessert tastings, complimentary red light therapy, selfie stick, and other wellness-inspired surprises. Plus, enjoy photo activations and our curated \"Wellness Market\" featuring 10+ local wellness, beauty, and lifestyle vendors.",
+          "price": 6500,
+          "currency": "USD",
+          "maxTickets": 25,
+          "offers": [
+            {
+              "name": "Early Bird",
+              "price": 6000,
+              "start": "2026-06-24T18:35:00.000Z",
+              "end": "2026-06-25T06:25:00.000Z"
+            }
+          ]
+        },
+        {
+          "name": "💙 VIP Experience",
+          "description": "VIP Ticket Includes: A complimentary glass of Prosecco, 45- minute mat Pilates class, reserved VIP mat placement with a Pilates mat provided for use during class (mat is not included to take home), 510 Society towel, mini flower bouquet, curated VIP goody bag, exclusive vendor samples, cold-pressed juice/matcha tastings, makeup and skincare samples, dessert tastings, complimentary red light therapy, selfie stick, and other wellness-inspired surprises. Plus, enjoy photo activations, and access to our curated \"Wellness Market\" featuring 10+ local wellness, beauty, and lifestyle vendors.",
+          "price": 5500,
+          "currency": "USD",
+          "maxTickets": 25,
+          "offers": [
+            {
+              "name": "Early Bird",
+              "price": 5000,
+              "start": "2026-06-24T18:35:00.000Z",
+              "end": "2026-06-25T06:25:00.000Z"
+            }
+          ]
+        },
+        {
+          "name": "💙 General Admission Ticket",
+          "description": "GA Ticket Includes: A complimentary glass of Prosecco, 510 Society towel, wellness shot, and a 45-minute mat Pilates class. Plus, enjoy access to our curated \"Wellness Market\" featuring 10+ local wellness, beauty, and lifestyle vendors including tastings, juice samples, skincare and beauty brands, complimentary red light therapy, and photo moments.",
+          "price": 4000,
+          "currency": "USD",
+          "maxTickets": 100,
+          "offers": [
+            {
+              "name": "Early Bird",
+              "price": 3500,
+              "start": "2026-06-24T18:35:00.000Z",
+              "end": "2026-06-25T06:25:00.000Z"
+            }
+          ]
+        },
+        {
+          "name": "General Admission (Tier 2)",
+          "description": "GA Ticket Includes: A complimentary glass of Prosecco, 510 Society towel, wellness shot, and a 45-minute mat Pilates class. Plus, enjoy access to our curated \"Wellness Market\" featuring 10+ local wellness, beauty, and lifestyle vendors including tastings, juice samples, skincare and beauty brands, complimentary red light therapy, and photo moments.",
+          "price": 4500,
+          "currency": "USD",
+          "maxTickets": 50,
+          "offers": []
+        },
+        {
+          "name": "General Admission @Tati",
+          "description": "",
+          "price": 4500,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-11-13T13:01:01.792Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:8a2b3071-eae1-4aca-aa4d-c4e98b82ed60": {
+      "key": "sp:8a2b3071-eae1-4aca-aa4d-c4e98b82ed60",
+      "source": "api",
+      "id": "8a2b3071-eae1-4aca-aa4d-c4e98b82ed60",
+      "alias": "country-club-day-party-23",
+      "kind": "EVENT",
+      "date": "2026-07-25",
+      "url": "https://sweatpals.com/event/country-club-day-party-23/2026-07-25",
+      "title": "Country Club Day Party",
+      "start": "2026-07-25T18:00:00.000Z",
+      "end": "2026-07-25T22:00:00.000Z",
+      "tz": "America/Los_Angeles",
+      "venue": {
+        "name": "",
+        "address": "High 5ive Rooftop Venue, 25th Street, Oakland, California",
+        "city": "Oakland",
+        "announced": true,
+        "raw": "High 5ive Rooftop Venue, 25th Street, Oakland, California",
+        "lat": 37.814055,
+        "lng": -122.2662464
+      },
+      "imageId": "349b5f3e-eb8a-4c30-866c-c0db561fbdc1",
+      "imageAlt": "",
+      "gallery": [
+        "3513ebc7-dc11-4d2a-8f77-b8641be06e02",
+        "43cef937-fb8b-4184-8b4f-d62f75af72ba",
+        "80a5a92b-b0c8-4e80-b0d7-9afcdc4edf01",
+        "8d5cd8fe-fb49-429c-bff9-1db2a84034dd"
+      ],
+      "description": "510 Society 🤝 Over the Top\n\nThe courts are closed… but the rooftop is open. 🎾🥂\n\nJoin us for rooftop views, curated cocktails, and old money country club energy. ￼\n\nWe’re taking the signature country club aesthetic from Tennis & Tequila and bringing it to the rooftop for an afternoon inspired by Wimbledon, the U.S. Open, and timeless old money country club style.\n\nNo drills. No sweating out your makeup. No keeping score.\n\nJust rooftop views, DJ sets, drink specials, curated photo moments, and the best-dressed crowd in the Bay.\n\nDress Code: Country Club attire\n\nThink tennis dresses, pleated skirts, crisp linen, polos, sweaters over your shoulders… This is the day to dress up and FULLY embrace the theme.\n\n📍 High5ive Rooftop | 437 25th St.\n🗓 Saturday, July 25\n⏰ 11:00 AM–3:00 PM\n\nWe’ll see you on the rooftop. 🥂\n\n*This is a 21+ event*",
+      "subheader": "",
+      "fitness": "",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 140,
+      "capacity": 150,
+      "isPaid": true,
+      "salesStart": null,
+      "presaleList": false,
+      "waitlist": false,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "General Admission",
+          "description": "",
+          "price": 3500,
+          "currency": "USD",
+          "maxTickets": 150,
+          "offers": [
+            {
+              "name": "Limited Time",
+              "price": 2000,
+              "start": "2026-07-10T17:30:00.000Z",
+              "end": "2026-07-22T17:30:00.000Z"
+            }
+          ]
+        },
+        {
+          "name": "ADU",
+          "description": "",
+          "price": 7500,
+          "currency": "USD",
+          "maxTickets": 1,
+          "offers": []
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-11-26T13:07:58.795Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:27434747-2f8b-48d6-b379-cba5d6284611": {
+      "key": "sp:27434747-2f8b-48d6-b379-cba5d6284611",
+      "source": "api",
+      "id": "27434747-2f8b-48d6-b379-cba5d6284611",
+      "alias": "pilates-on-the-court-32301",
+      "kind": "EVENT",
+      "date": "2026-08-23",
+      "url": "https://sweatpals.com/event/pilates-on-the-court-32301/2026-08-23",
+      "title": "Pilates on the Court",
+      "start": "2026-08-23T20:00:00.000Z",
+      "end": "2026-08-23T23:00:00.000Z",
+      "tz": "America/Los_Angeles",
+      "venue": {
+        "name": "The Hub Sports Club - Alameda",
+        "address": "West Tower Avenue, Alameda, California",
+        "city": "Alameda",
+        "announced": true,
+        "raw": "The Hub Sports Club - Alameda, West Tower Avenue, Alameda, California",
+        "lat": 37.7817718,
+        "lng": -122.3010067
+      },
+      "imageId": "5a22bdc5-d1a1-4c95-b985-bfed3fb62ed1",
+      "imageAlt": "",
+      "gallery": [
+        "893b01a2-6ca3-4084-b7f4-fd7ac43beefd",
+        "1b7f5365-a4bd-4667-ab3b-279820202637",
+        "8bfd729a-de03-4331-8c4e-5b60a29f7a3b",
+        "6650ee41-7000-4111-a7a4-71305c35f8f4",
+        "96c2d188-a298-4580-93c5-551082a77e77",
+        "4361aa46-ae00-4bc0-9934-0fb718eb55d9",
+        "55f93471-1f03-4534-a8f4-67744afaea82"
+      ],
+      "description": "# **🧘🏽♀ PILATES ON THE COURT 🏓✨**\n\n**7 courts. Pilates. Pickleball. Recovery. Wellness. One afternoon.**\n\n We are taking over **SEVEN pickleball courts** and transforming the entire space into a wellness playground. 💫\n\nFrom **1–4 PM**, spend the afternoon moving between courts featuring Pilates, recovery, pickleball, DIY experiences, wellness tastings, photo moments + more.&#x20;\n\n***Sooo whats in store?***\n\n### **🧘🏽♀ PILATES COURT**\n\nMultiple **Mat Pilates sessions** throughout the afternoon with [Soul Body Collective](https://www.instagram.com/soulbody.collective/) — so whether you arrive at 1 PM or a little later, there are 3 court sessions from 1-4PM&#x20;\n\n **💆🏽♀ RECOVERY + MOBILITY COURT**\n\nRecover between sessions with **complimentary chair massages** + guided hip mobility and stretch sessions with [AfroFit Tribe ](https://www.instagram.com/afrofit_tribe/)designed to release tension and open up those hipss!\n\n **🎨 DIY COURT**\n\nA little creativity between the movement. ✨ Customize your own **tote bag + bag charm** or create your own **10mL signature perfume oil** from a range of 20+ fragrances.\n\n*DIY experiences are included with select tickets + available for purchase on-site.*\n\n **🏓 PICKLEBALL COURTS**\n\nGrab a paddle and get on the court! **Open pickleball play + equipment provided** throughout the afternoon. No experience necessary. Just get out there and dink around!\n\n **📸 PHOTO COURT**\n\nYou will NEVER attend a 510 Society event and we dont come correct with the photo moments. Dedicated photo + content moments throughout the event.\n\n **🍵 COURTSIDE MARKETPLACE**\n\nStep off the courts and explore **matcha, sea moss + cold-pressed juice tastings**, shopping, wellness vendors + additional activations.\n\nAnd come hungry — **fresh tacos will be available on-site for purchase.** 🌮\n\nAugust in the Bay Area gets HOT, so we’ll also have a \"**Courtside Hydration + Refreshment Station\"** with water + Red Bull throughout the afternoon. 💦\n\n**This isn’t your typical Pilates class.**&#x20;\n\nMove. Stretch. Recover. Play. Create. Shop. Eat. Take the pictures. Meet somebody new. Then jump right back in. 🫶🏽\n\n*This is a 20+ event*",
+      "subheader": "",
+      "fitness": "Pilates",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 96,
+      "capacity": 117,
+      "isPaid": true,
+      "salesStart": null,
+      "presaleList": false,
+      "waitlist": true,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "Court Pass",
+          "description": "Your ticket includes: Pilates Court session, hip mobility/stretch sessions, access to Recovery Court + complimentary chair massages, open pickleball play + equipment, samples along Wellness Row including matcha, sea moss + cold-pressed juice tastings, Courtside Hydration Station + Red Bull. *Food + additional vendor services available for purchase.",
+          "price": 3500,
+          "currency": "USD",
+          "maxTickets": 55,
+          "offers": [
+            {
+              "name": "SELLING FAST",
+              "price": 3000,
+              "start": "2026-08-18T19:00:00.000Z",
+              "end": "2026-08-20T19:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "name": "Court Pass + Custom DIY Tote Bag & Charm",
+          "description": "Everything in the Court Pass PLUS a take-home Custom Tote + Charm experience. Choose your tote color, select your design/decal + finish it off with your choice of bag charm — customized by you, right on the court. Also includes Pilates, Recovery Court, pickleball, Wellness Row samples + Courtside Hydration Station. *Food + additional vendor services available for purchase.",
+          "price": 4500,
+          "currency": "USD",
+          "maxTickets": 31,
+          "offers": []
+        },
+        {
+          "name": "Court Pass + Custom DIY Signature Scent",
+          "description": "Everything in The Court Pass PLUS a Create-Your-Own Perfume Oil experience. Browse 20+ fragrances, choose up to four scent notes, fill out your custom blend card + create your own signature 10mL roll-on perfume oil to take home.  Also includes Pilates Court session, Recovery Court + complimentary chair massages, hip mobility/stretch sessions, open pickleball play + equipment, Wellness Row samples + Courtside Hydration Station.  *Food + additional vendor services available for purchase.",
+          "price": 4500,
+          "currency": "USD",
+          "maxTickets": 31,
+          "offers": []
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-11-23T13:00:58.403Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:b0220d57-dc27-4390-9658-9e3bcd4ab46f": {
+      "key": "sp:b0220d57-dc27-4390-9658-9e3bcd4ab46f",
+      "source": "api",
+      "id": "b0220d57-dc27-4390-9658-9e3bcd4ab46f",
+      "alias": "tennnis-tequila",
+      "kind": "EVENT",
+      "date": "2026-09-13",
+      "url": "https://sweatpals.com/event/tennnis-tequila/2026-09-13",
+      "title": "Tennis & Tequila",
+      "start": "2026-09-13T19:00:00.000Z",
+      "end": "2026-09-13T23:00:51.000Z",
+      "tz": "US/Pacific",
+      "venue": {
+        "name": "",
+        "address": "200 Packet Landing Rd, Alameda, CA 94502",
+        "city": "Alameda",
+        "announced": true,
+        "raw": "200 Packet Landing Rd, Alameda, CA 94502, USA",
+        "lat": 37.7476691,
+        "lng": -122.2399031
+      },
+      "imageId": "5fc88714-cbc2-436e-9df5-fc4e870885d2",
+      "imageAlt": "",
+      "gallery": [
+        "7c38d405-d273-4b0e-9b2b-a9e0aeaef3dc",
+        "5507dedb-d76f-46bf-836e-52a0cd7465fd",
+        "1dd96351-2903-4dbe-a9dd-860ef213c51c",
+        "e3cd964b-0417-412e-9eaa-a62049d31d25"
+      ],
+      "description": "🎾🥃 TENNIS & TEQUILA IS BACK!!\n\nJoin 510 Society for our biggest Tennis & Tequila yet! From 4 courts to 8 COURTS!!! We are taking over a country club location bringing a day party to the courts!\n\nExpect 8 courts of rotating tennis activities and games, Pilates on the court, a full bar, DJ, photo moments, food, and vendors!\n\n\\*\\* REAL REVIEWS - [HERE](https://www.instagram.com/reel/DX7-YURTNC9/?igsi=amJhMGUwb2NlOXk0),[HERE](https://www.instagram.com/reel/DX5kLuxSVaD/?igsi=MXc3aW5uMG9jMmJsYg==),[HERE](https://www.instagram.com/reel/DX-J5yOyQ2a/?igsi=MXVjdjFhY2ptYm42MA==), [HERE](https://www.instagram.com/reel/DX-J5yOyQ2a/?igsi=MXVjdjFhY2ptYm42MA==), [HERE](https://www.instagram.com/reel/DX9p5tCCvkG/?igsi=MTJwbm9oeHRtcmdvaQ==) \\*\\*\n\n🎾 COURT EXPERIENCES- rotating every 30 minutes!\n\nCourt 1 — Tennis Fundamentals\nPerfect for beginners looking to learn or sharpen the basics.\n\nCourt 2 — Beer Pong Tennis\nA 510 Society favorite with a tennis twist. Come ready to compete.\n\nCourt 3 & 4— Tennis Drills\nWork on your forehand and backhand game through rotating tennis drills.\n\nCourt 5 — Advanced Court\nDesigned for players around the 3.0–4.0 level looking for a more competitive experience, includes team games like king/queen of the court\n\nCourt 6 — Pilates on the Court\nTake a break from the racket and get your body moving with a mat pilates experience on court.\n\nCourt 7 & 8 — Courtside Kickback&#x20;\nYour ultimate tennis day party zone. We are bringing out a full bar, DJ, Vendors, photo moments, food and more!!\n\n⸻\n\n🥃 TENNIS & TEQUILA\n\nDobel Tequila, the official tequila sponsor of the U.S. Open, is joining us for the experience.\n\nAnd yes — there will be a full bar on the courts serving drinks throughout the event.\n\nOur signature event cocktail: [The Ace Paloma](https://www.instagram.com/reel/DcRyUWYhIAN/?igsi=NTc4MTIwNjQ2YQ==) 🍹🎾\n\n⸻\n\n🚗 KNOW BEFORE YOU PULL UP\n\n***<u>Parking</u>***: Street parking only. Rideshare is heavily advised.\n\n***<u>Food</u>***: Food will be available for purchase and included in some tickets.&#x20;\n\n***<u>Tennis</u>***: Court participation is subject to court capacity. The Advanced Court is intended for approximately 3.0–4.0 level players only!\n\n21+ strictly enforced.",
+      "subheader": "",
+      "fitness": "",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 156,
+      "capacity": 157,
+      "isPaid": true,
+      "salesStart": null,
+      "presaleList": false,
+      "waitlist": true,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "Courtside Kickback Ticket",
+          "description": "Includes: Access to the “Courtside Kickback”courts & (2) tacos.\n\nPlease note: This ticket does NOT include participation in tennis or Pilates courts. A full bar & additional tacos are available for purchase.",
+          "price": 2500,
+          "currency": "USD",
+          "maxTickets": 18,
+          "offers": []
+        },
+        {
+          "name": "Tennis & Tequila GA",
+          "description": "Full access 8 tennis courts feat. rotating courts of tennis drills, tennis games, Pilates on the court AND access to the “Courtside Kickback” courts feat. a DJ, full bar, food, and vendors!",
+          "price": 3900,
+          "currency": "USD",
+          "maxTickets": 93,
+          "offers": []
+        },
+        {
+          "name": "Tennis & Tequila VIP",
+          "description": "Full access to 8 tennis courts feat. tennis drills, tennis games, Pilates on the court AND access to the “Courtside Kickback” courts ft. a DJ, full bar PLUS your choice of a 510 Society towel, visor/cap, or tote bag.",
+          "price": 5900,
+          "currency": "USD",
+          "maxTickets": 46,
+          "offers": []
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-11-13T13:02:08.422Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:e5189395-13e5-495c-9ae7-2dc22ab79e31": {
+      "key": "sp:e5189395-13e5-495c-9ae7-2dc22ab79e31",
+      "source": "api",
+      "id": "e5189395-13e5-495c-9ae7-2dc22ab79e31",
+      "alias": "trap-yoga-30b8",
+      "kind": "EVENT",
+      "date": "2026-10-10",
+      "url": "https://sweatpals.com/event/trap-yoga-30b8/2026-10-10",
+      "title": "Trap Yoga",
+      "start": "2026-10-10T18:00:00.000Z",
+      "end": "2026-10-10T21:30:23.000Z",
+      "tz": "US/Pacific",
+      "venue": {
+        "name": "",
+        "address": "2342 Valdez St, Oakland, CA 94612",
+        "city": "Oakland",
+        "announced": true,
+        "raw": "2342 Valdez St, Oakland, CA 94612, USA",
+        "lat": 37.8127978,
+        "lng": -122.2638109
+      },
+      "imageId": "45939358-d7bb-4d64-bd17-c40cde81e127",
+      "imageAlt": "",
+      "gallery": [
+        "4a506080-3c46-4040-b11f-71939862d528",
+        "9b28fd98-41d2-4f59-a834-94ac2bd1af4d",
+        "68b34908-566f-41ea-9b2f-c634817d5379",
+        "e72e149b-01a8-4feb-8ff2-5ac592952c25",
+        "c0132c3d-3d0e-475c-bc9e-14195e87ce84",
+        "970555bf-c6a5-4d6f-951c-c1bb8edea228",
+        "f5a71fe4-264f-4035-8850-9a03cbb3380a",
+        "547ab40a-3763-4d92-9cc7-fc0aac904a6c",
+        "cfd1acc7-e4e4-4067-a931-fa304f100460",
+        "9f1d1fe6-ad4a-4ccf-b731-d614d6b90df2"
+      ],
+      "description": "Join [BayFit Co](https://www.bayfitco.com/). + [510 Society](https://www.instagram.com/510society_/) for round two of Trap Yoga — our twist on the typical yoga workout.\n\nWe’re starting with a 35-minute full-body workout led by [Friends Who Love Fitness](https://www.instagram.com/friendsthatlovefitness/), followed by a 30-minute recovery yoga session focused on opening the hips, stretching the body, and recovering from the work you just put in.\n\nAnd because we’re not just here to work out:\n\n🎶 DJ Rell on the deck slapping nothing but TRAP bangers\n⚡ Red Bull + water hydration station\n🛍 Curated community vendor market\n💙 Shades of blue dress code\n🎟 VIP + GA ticket options available\n\nDress code: SHADES OF BLUE 💙\nCome in your favorite shade of blue and bring the energy.\n\nCome Trap with us!!",
+      "subheader": "",
+      "fitness": "Yoga",
+      "host": "bayfitco",
+      "hostName": "Bay Fit Collective",
+      "going": 130,
+      "capacity": 133,
+      "isPaid": true,
+      "salesStart": "2026-09-23T07:00:00.000Z",
+      "presaleList": true,
+      "waitlist": true,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "GA- Early Bird",
+          "description": "Includes: Two workout sessions, Access to the community vendor market, Red Bull hydration station, General seating (MAT NOT INCLUDED- MUST BRING MAT FOR CLASS)",
+          "price": 2500,
+          "currency": "USD",
+          "maxTickets": 15,
+          "offers": []
+        },
+        {
+          "name": "VIP- Early Bird",
+          "description": "Includes: Two workout sessions, Take-home yoga mat, Curated goody bag, First three-row seating, Access to the community vendor market",
+          "price": 3500,
+          "currency": "USD",
+          "maxTickets": 7,
+          "offers": []
+        },
+        {
+          "name": "GA- Tier 2",
+          "description": "Includes: Two workout sessions, Access to the community vendor market, Red Bull hydration station, General seating (MAT NOT INCLUDED- MUST BRING MAT FOR CLASS)",
+          "price": 3500,
+          "currency": "USD",
+          "maxTickets": 20,
+          "offers": []
+        },
+        {
+          "name": "VIP- Tier 2",
+          "description": "Includes: Two workout sessions, Take-home yoga mat, Curated goody bag, First three-row seating, Access to the community vendor market",
+          "price": 4500,
+          "currency": "USD",
+          "maxTickets": 14,
+          "offers": []
+        },
+        {
+          "name": "GA- Tier 3",
+          "description": "Includes: Two workout sessions, Access to the community vendor market, Red Bull hydration station, General seating (MAT NOT INCLUDED- MUST BRING MAT FOR CLASS)",
+          "price": 4000,
+          "currency": "USD",
+          "maxTickets": 75,
+          "offers": []
+        },
+        {
+          "name": "VIP- Tier 3",
+          "description": "Includes: Two workout sessions, Take-home yoga mat, Curated goody bag, First three-row seating, Access to the community vendor market",
+          "price": 5000,
+          "currency": "USD",
+          "maxTickets": 2,
+          "offers": []
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-11-11T13:04:03.229Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:b870b14f-271f-48ad-9441-d59d5b9f4d2c": {
+      "key": "sp:b870b14f-271f-48ad-9441-d59d5b9f4d2c",
+      "source": "api",
+      "id": "b870b14f-271f-48ad-9441-d59d5b9f4d2c",
+      "alias": "pilates-prosecco-breast-cancer-celebration",
+      "kind": "EVENT",
+      "date": "2026-10-24",
+      "url": "https://sweatpals.com/event/pilates-prosecco-breast-cancer-celebration/2026-10-24",
+      "title": "Pilates & Prosecco: Breast Cancer Celebration",
+      "start": "2026-10-24T19:00:00.000Z",
+      "end": "2026-10-24T22:00:00.000Z",
+      "tz": "America/Los_Angeles",
+      "venue": {
+        "name": "",
+        "address": "2342 Valdez Street, Oakland, California",
+        "city": "Oakland",
+        "announced": true,
+        "raw": "2342 Valdez Street, Oakland, California",
+        "lat": 37.8127978,
+        "lng": -122.2638109
+      },
+      "imageId": "0aa20c88-9c96-4de8-9f85-f04bb9e1bfb9",
+      "imageAlt": "",
+      "gallery": [
+        "2ac33e40-d56a-4082-9868-ccf19d23ee97",
+        "48837194-9dfc-4974-8260-0b5dd54958c9",
+        "8d0b37f3-1a5a-480c-8e81-8c214742fd3c"
+      ],
+      "description": "Join us for the **FINAL Pilates & Prosecco of the year — and our BIGGEST one yet!** 🎀\n\nWe’re teaming up with[ **Black Girl Cancer Club** ](https://bgcc.club/)to bring you a full day of movement, awareness, community, wellness, and ALL things pink as we highlight Breast Cancer Awareness month.\n\nExpect with all tickets a 45-minute mat Pilates class,  live DJ, Prosecco glass sponsored by [51 & Tel](https://51andtel.com/), as well as 10+ amazing Bay Area community vendors featuring everything from **matcha, churros, tooth gems, flower bar, mini pancakes, cold-pressed juices, acai bowls, charcuterie cups, sea moss, and more!**\n\nDuring the event sign up for a FREE mammogram appointment with  [Clinic by the Bay](https://www.clinicbythebay.org/), no insurance required.\n\nAnd if you know 510 Society, you already know the **decor ALWAYS eats,** we NEVER skim on the decor budget and this one will be no different! Expect plenty of photo-worthy moments, a \"Ring for Champagne\" wall, pink decor everywhere, and an experience you’ll want to capture.\n\nCome move, sip, shop, connect, and celebrate choosing yourself with us! 🎀🥂✨\n\n*21+ event*&#x20;",
+      "subheader": "",
+      "fitness": "Food",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 149,
+      "capacity": 149,
+      "isPaid": true,
+      "salesStart": null,
+      "presaleList": false,
+      "waitlist": false,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "VIP",
+          "description": "VIP includes: Pink take-home yoga mat, Prosecco glass, pink towel, photo booth access, free mammogram sign-ups, 45-min Pilates class & 2 swag bags! Stay Good Good bag with waterbottle + VIP bag with lip gloss, socks, flowers, selfie stick, BGCC bandana & more!",
+          "price": 7500,
+          "currency": "USD",
+          "maxTickets": 46,
+          "offers": [
+            {
+              "name": "24 HR. FLASH SALE",
+              "price": 5000,
+              "start": "2026-10-07T03:30:00.000Z",
+              "end": "2026-10-07T04:30:00.000Z"
+            },
+            {
+              "name": "Early Bird",
+              "price": 6000,
+              "start": "2026-10-07T04:30:00.000Z",
+              "end": "2026-10-10T06:30:00.000Z"
+            }
+          ]
+        },
+        {
+          "name": "General Admission",
+          "description": "Your ticket includes: (1) Pink take-home yoga mat, a glass of Prosecco, pink towel, Stay Good Good tote bag, photo booth access, free mammogram sign-ups, tons of content photo moments, and a 45-minute mat Pilates workout!",
+          "price": 5200,
+          "currency": "USD",
+          "maxTickets": 83,
+          "offers": [
+            {
+              "name": "24 HR. FLASH SALE",
+              "price": 3000,
+              "start": "2026-10-07T03:30:00.000Z",
+              "end": "2026-10-07T05:15:00.000Z"
+            },
+            {
+              "name": "Early Bird",
+              "price": 4500,
+              "start": "2026-10-07T05:15:00.000Z",
+              "end": "2026-10-11T05:15:00.000Z"
+            }
+          ]
+        },
+        {
+          "name": "General Admission (Group Rate)",
+          "description": "Buy 1 GA ticket get the 2nd one for 1/2 off. Each ticket includes: (1) Pink take-home yoga mat, a glass of Prosecco, pink towel, Stay Good Good tote bag, photo booth access, free mammogram sign-ups, tons of content photo moments, and a 45-minute mat Pilates workout!",
+          "price": 3700,
+          "currency": "USD",
+          "maxTickets": 20,
+          "offers": []
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [
+        {
+          "name": "Matcha & Mortgages",
+          "what": "Matcha & Mortgages! 🍵🏡 Join Realtor Jennifer Gayden and Loan Officer Christina Lozano for a FREE first-time homebuyer workshop! Sip matcha, explore financing options & learn how to buy in the Bay Area!\n\n📍 Kinfolx, Oakland\n📅 Nov 7 | 12:30–2 PM",
+          "url": "https://www.eventbrite.com/e/matcha-mortgages-first-time-homebuyer-workshop-tickets-2001990430269?aff=oddtdtcreator&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAU-p_xleHRuA2FlbQIxMQBwZG9mAmZkaWQWUQZMA7S-T9SXIHbeoCFxiyWVFbQyc3NydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp4oKwS-moblKkFrOU_mwgyuWGleSEQlXJZ2F36EIbRxABH6mOCmT6cAVH70I_aem_yPeZLkYj2_g-b3P7OA61Kw"
+        },
+        {
+          "name": "51 & Tel",
+          "what": "PROSECCO POURS SPONSORED BY 51 & TEL!\nAn Oakland bar where women can feel safe, celebrated, and free to be themselves! 💕 A safe space for ALL the baddies!\nWe’re so excited to have 51 & Tel sponsoring complimentary Prosecco pours for all attendees!",
+          "url": "https://51andtel.com/"
+        },
+        {
+          "name": "Jossys Touch",
+          "what": "🎀 PINK MATS SPONSORED BY JOSSY’S TOUCH! 💗\n\nA San Rafael beauty studio specializing in lash extensions, waxing, and brow services! Helping women enhance their natural beauty and feel confident every day! 💕",
+          "url": "https://www.instagram.com/jossystouch?rpxt=NTc4MTIwNjQ2YQ=="
+        },
+        {
+          "name": "TMA",
+          "what": "🎀 VIP SOCKS SPONSORED BY TMA! 💗\n\nTrust. Move. Align. ✨ A brand rooted in confidence, intentional movement, and showing up for yourself! We’re excited to have TMA sponsoring socks for our VIP attendees at Pilates & Prosecco! 🧘🏽♀💕",
+          "url": "https://www.instagram.com/bytma_?rpxt=NTc4MTIwNjQ2YQ=="
+        },
+        {
+          "name": "Purely Pressed Juice",
+          "what": "🎀 PINK GINGER SHOTS FOR OUR VIP BADDIES! 💗\n\nMade to support you from the inside out! These wellness shots are the perfect way to kick-start your Pilates workout, giving your body a refreshing boost before you hit the mat! ✨💕",
+          "url": "https://www.instagram.com/purelypressedjuice_?xtok=NTc4MTIwNjQ2YQ=="
+        },
+        {
+          "name": "Beauty By Tredayy",
+          "what": "💋 VIP LIP GLOSS! 💗\n\nA little extra shine for our VIP baddies! Because looking good and feeling good go hand in hand. The perfect beauty essential to keep your lips glossy and your confidence glowing! 🎀✨",
+          "url": "https://www.instagram.com/shopbeautybytredayy?exln=NTc4MTIwNjQ2YQ=="
+        },
+        {
+          "name": "Clinic On The Bay",
+          "what": "🎀 FREE MAMMOGRAM SIGN-UPS! 💗\n\nOffering free mammogram sign-ups regardless of insurance status because every woman deserves access to breast health resources and the opportunity to prioritize her health. Early detection matters!",
+          "url": "https://www.clinicbythebay.org/"
+        },
+        {
+          "name": "Dior Her Skin",
+          "what": "🎀 VIP FANS SPONSORED BY DIOR HER SKIN! 💗\n\nA Bay Area Brazilian wax specialist offering full-body waxing and vajacials in a private, judgment-free studio! Specializing in personalized care that understands and celebrates melanin-rich skin. 💕✨",
+          "url": "https://www.instagram.com/diorherskin?vrfl=NTc4MTIwNjQ2YQ=="
+        }
+      ],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-11-24T13:00:51.714Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:eb48cab1-be69-4143-a1c0-a11b8d7abd70": {
+      "key": "sp:eb48cab1-be69-4143-a1c0-a11b8d7abd70",
+      "source": "api",
+      "id": "eb48cab1-be69-4143-a1c0-a11b8d7abd70",
+      "alias": "canvas-cabernet",
+      "kind": "EVENT",
+      "date": "2026-11-07",
+      "url": "https://sweatpals.com/event/canvas-cabernet/2026-11-07",
+      "title": "Canvas & Cabernet",
+      "start": "2026-11-08T02:00:00.000Z",
+      "end": "2026-11-08T04:00:25.000Z",
+      "tz": "US/Pacific",
+      "venue": {
+        "name": "",
+        "address": "2342 Valdez Street, Oakland, California",
+        "city": "Oakland",
+        "announced": true,
+        "raw": "2342 Valdez Street, Oakland, California",
+        "lat": 37.8127978,
+        "lng": -122.2638109
+      },
+      "imageId": "06c12008-4f36-4132-b669-690c835c22d4",
+      "imageAlt": "",
+      "gallery": [
+        "1f117d33-6a8d-4d0a-8b26-5fd41a3cda9e",
+        "91ba4bfc-7837-4c65-b452-9a793aba6f69"
+      ],
+      "description": "This time, we’re trading the workout mats for paintbrushes and wine glasses. Same 510 Society energy, just a different kind of experience! 🍷✨\n\nJoin 510 Society x [Vibes to Vines](https://www.instagram.com/vibestovines/) for our version of a Sip & Paint! Somewhere between an ATL-styled vibe (live DJ, good music & social moments) and a demure typical Sip & Paint with the girls (elevated decor, table scape vibe)\n\nWe’re bringing together the perfect mix of creativity, good company, music, and PLENTY of wine! Whether you’re coming with your girls or pulling up solo, expect an evening filled with laughter, connection, and unforgettable vibes.\n\n🍷 Wine flowing all night — because we NEVER skimp on the libations! AND take home your own custom engraved wine glass by [etchedbybeam](https://www.instagram.com/etchedbybean/?hl=en) !\n\n🍽 Light Bites\n\n🎨 Sip & Paint Experience — unleash your creativity while sipping your favorite wine.\n\nExplore House of Ego’s fragrance bar. Each guest will receive a complimentary 1–2 mL fragrance sample, with custom take-home bottles available for purchase at the event. [thehouseofego](https://www.instagram.com/thehouseofego/)\n\n🎶 Live DJ & Social Moments — because this isn’t your average Sip & Paint!\n\n🍂 DRESS CODE: FALL COLORS\nThink olive greens, chocolate browns, burnt orange, and burgundy. Come dressed in your favorite fall-inspired look!",
+      "subheader": "",
+      "fitness": "Food",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 60,
+      "capacity": 61,
+      "isPaid": true,
+      "salesStart": null,
+      "presaleList": false,
+      "waitlist": true,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "All Access Pass",
+          "description": "Your ticket includes a welcome glass of Cabernet & three additional wine pours, custom wine glass engraved with your initials, light bites, complete paint set with canvas and all necessary materials, photo booth access and more !",
+          "price": 5000,
+          "currency": "USD",
+          "maxTickets": 57,
+          "offers": []
+        },
+        {
+          "name": "Friends Pass",
+          "description": "",
+          "price": 5000,
+          "currency": "USD",
+          "maxTickets": 4,
+          "offers": []
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-12-05T13:03:47.830Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:a1d3bcb4-e0a8-49b0-9457-4e94d2540c24": {
+      "key": "sp:a1d3bcb4-e0a8-49b0-9457-4e94d2540c24",
+      "source": "api",
+      "id": "a1d3bcb4-e0a8-49b0-9457-4e94d2540c24",
+      "alias": "pilates-prosecco-1e",
+      "kind": "EVENT",
+      "date": "2027-01-09",
+      "url": "https://sweatpals.com/event/pilates-prosecco-1e/2027-01-09",
+      "title": "Pilates & Prosecco",
+      "start": "2027-01-09T19:00:00.000Z",
+      "end": "2027-01-09T23:00:00.000Z",
+      "tz": "America/Los_Angeles",
+      "venue": {
+        "name": "",
+        "address": "",
+        "city": "Oakland",
+        "announced": false,
+        "raw": "Oakland, CA",
+        "lat": 37.8043514,
+        "lng": -122.2711639
+      },
+      "imageId": "d002c342-d894-4c70-9ca2-bc6f9bc807f6",
+      "imageAlt": "",
+      "gallery": [],
+      "description": "",
+      "subheader": "",
+      "fitness": "Pilates",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 1,
+      "capacity": null,
+      "isPaid": true,
+      "salesStart": "2026-12-18T18:00:00.000Z",
+      "presaleList": true,
+      "waitlist": false,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "General Admission",
+          "description": "",
+          "price": 4000,
+          "currency": "USD",
+          "maxTickets": null,
+          "offers": [
+            {
+              "name": "24-Hour Flash Sale",
+              "price": 2999,
+              "start": "2026-12-18T18:00:00.000Z",
+              "end": "2026-12-19T18:00:00.000Z"
+            },
+            {
+              "name": "Early Bird",
+              "price": 3500,
+              "start": "2026-12-19T18:00:00.000Z",
+              "end": "2026-12-25T18:00:00.000Z"
+            },
+            {
+              "name": "Limited Spots Remaining",
+              "price": 4500,
+              "start": "2027-01-01T18:00:00.000Z",
+              "end": "2027-01-09T18:00:00.000Z"
+            }
+          ]
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": "available",
+      "updatedAt": "2026-12-11T04:56:53.098Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    },
+    "sp:a6817b40-6bff-4ec9-aeeb-a2628e00a764": {
+      "key": "sp:a6817b40-6bff-4ec9-aeeb-a2628e00a764",
+      "source": "api",
+      "id": "a6817b40-6bff-4ec9-aeeb-a2628e00a764",
+      "alias": "w-wellness-weekend",
+      "kind": "RETREAT",
+      "date": "2027-01-22",
+      "url": "https://sweatpals.com/retreat/w-wellness-weekend/2027-01-22",
+      "title": "Wellness Weekend @ W San Francisco",
+      "start": "2027-01-23T02:00:00.000Z",
+      "end": "2027-01-25T02:00:00.000Z",
+      "tz": "America/Los_Angeles",
+      "venue": {
+        "name": "W San Francisco",
+        "address": "3rd Street, San Francisco, CA",
+        "city": "San Francisco",
+        "announced": true,
+        "raw": "W San Francisco, 3rd Street, San Francisco, CA",
+        "lat": 37.7854161,
+        "lng": -122.4002069
+      },
+      "imageId": "0771f5a8-1119-4126-b5ea-773cfb7ae481",
+      "imageAlt": "",
+      "gallery": [
+        "12c4c0a1-0e06-4b96-b364-0168608f6377",
+        "03132f0e-0032-48c5-9ccf-4d41966740fe"
+      ],
+      "description": "Wellness Weekend with W\n\nPresented by Over The Top, 510 Society and W San Francisco\n\nThree days to move, recover and connect at W San Francisco, January 22 to 24.\n\nTickets go live the week of Christmas.\n\nWHAT TO EXPECT\n\nMorning run club and group fitness classes\n\nThe Blend: Coffee & R\\&B\n\nPilates & Prosecco\n\nRecovery and reset treatments\n\nDance classes and socials\n\nA local wellness market\n\nWeekend, Saturday and Sunday passes available.\n\nProgram subject to change.",
+      "subheader": "",
+      "fitness": "Pilates",
+      "host": "overthetopxp",
+      "hostName": "Over The Top Experiences",
+      "going": 2,
+      "capacity": null,
+      "isPaid": true,
+      "salesStart": "2026-12-21T18:00:00.000Z",
+      "presaleList": true,
+      "waitlist": false,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "General Admission",
+          "description": "",
+          "price": 0,
+          "currency": "USD",
+          "maxTickets": null,
+          "offers": []
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [],
+      "publishingState": "published",
+      "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
+      "eventStatus": "scheduled",
+      "availability": "available",
+      "updatedAt": "2026-12-08T04:01:29.688Z",
+      "firstSeen": "2026-12-11T19:50:59.824Z",
+      "state": "listed"
+    }
+  },
+  "updated": "2026-12-11T19:50:59.824Z"
+}

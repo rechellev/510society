@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:eb48cab1-be69-4143-a1c0-a11b8d7abd70@510society
+DTSTAMP:20261205T130347Z
+DTSTART:20261108T020000Z
+DTEND:20261108T040025Z
+SUMMARY:Canvas & Cabernet · 510 Society
+LOCATION:2342 Valdez Street\, Oakland\, California
+DESCRIPTION:Tickets: https://sweatpals.com/event/canvas-cabernet/2026-11-07\nDetails: https://rechellev.github.io/510society/events/canvas-and-cabernet-november-2026/
+URL:https://rechellev.github.io/510society/events/canvas-and-cabernet-november-2026/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

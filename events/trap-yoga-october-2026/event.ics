@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:e5189395-13e5-495c-9ae7-2dc22ab79e31@510society
+DTSTAMP:20261111T130403Z
+DTSTART:20261010T180000Z
+DTEND:20261010T213023Z
+SUMMARY:Trap Yoga · 510 Society
+LOCATION:2342 Valdez St\, Oakland\, CA 94612
+DESCRIPTION:Tickets: https://sweatpals.com/event/trap-yoga-30b8/2026-10-10\nDetails: https://rechellev.github.io/510society/events/trap-yoga-october-2026/
+URL:https://rechellev.github.io/510society/events/trap-yoga-october-2026/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

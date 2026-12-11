@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:b732469d-66e8-4edd-b3ff-80c643ced388@510society
+DTSTAMP:20261113T130101Z
+DTSTART:20260712T200000Z
+DTEND:20260712T220000Z
+SUMMARY:Pilates & Prosecco: On the Green · 510 Society
+LOCATION:2040 Main St\, Alameda\, CA 94501
+DESCRIPTION:Tickets: https://sweatpals.com/event/pilates-prosecco-pt-2/2026-07-12\nDetails: https://rechellev.github.io/510society/events/pilates-and-prosecco-on-the-green-july-2026/
+URL:https://rechellev.github.io/510society/events/pilates-and-prosecco-on-the-green-july-2026/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

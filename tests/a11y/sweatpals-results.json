@@ -1,0 +1,292 @@
+[
+ {
+  "url": "https://sweatpals.com/event/pilates-prosecco-1e/2027-01-09",
+  "width": 1280,
+  "title": "Join Pilates & Prosecco by 510 Society",
+  "lang": "en",
+  "violations": [],
+  "firstTabStops": [
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   },
+   {
+    "t": "A",
+    "n": "",
+    "ring": true
+   },
+   {
+    "t": "A",
+    "n": "Oakland, CAView map",
+    "ring": true
+   },
+   {
+    "t": "BUTTON",
+    "n": "Notify me",
+    "ring": true
+   },
+   {
+    "t": "A",
+    "n": "View 510 Society profile",
+    "ring": true
+   },
+   {
+    "t": "A",
+    "n": "Terms & Conditions",
+    "ring": true
+   },
+   {
+    "t": "A",
+    "n": "Privacy Policy",
+    "ring": true
+   },
+   {
+    "t": "A",
+    "n": "For Business",
+    "ring": true
+   },
+   {
+    "t": "BUTTON",
+    "n": "Create your Experience",
+    "ring": true
+   },
+   {
+    "t": "BUTTON",
+    "n": "Discover Experiences",
+    "ring": true
+   },
+   {
+    "t": "BODY",
+    "n": "<img height=\"1\" width=\"1\" style=\"display",
+    "ring": false
+   },
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   }
+  ],
+  "noVisibleFocus": 3
+ },
+ {
+  "url": "https://sweatpals.com/event/pilates-prosecco-1e/2027-01-09",
+  "width": 390,
+  "title": "Join Pilates & Prosecco by 510 Society",
+  "lang": "en",
+  "violations": [
+   {
+    "id": "button-name",
+    "impact": "critical",
+    "help": "Buttons must have discernible text",
+    "count": 1,
+    "sample": [
+     ".swtp-mui-style-2ut67x"
+    ]
+   }
+  ],
+  "firstTabStops": [
+   {
+    "t": "BUTTON",
+    "n": "",
+    "ring": false
+   },
+   {
+    "t": "A",
+    "n": "",
+    "ring": true
+   },
+   {
+    "t": "A",
+    "n": "Oakland, CAView map",
+    "ring": true
+   },
+   {
+    "t": "BUTTON",
+    "n": "Notify me",
+    "ring": true
+   },
+   {
+    "t": "A",
+    "n": "View 510 Society profile",
+    "ring": true
+   },
+   {
+    "t": "BODY",
+    "n": "<img height=\"1\" width=\"1\" style=\"display",
+    "ring": false
+   },
+   {
+    "t": "BUTTON",
+    "n": "",
+    "ring": false
+   },
+   {
+    "t": "A",
+    "n": "",
+    "ring": true
+   },
+   {
+    "t": "A",
+    "n": "Oakland, CAView map",
+    "ring": true
+   },
+   {
+    "t": "BUTTON",
+    "n": "Notify me",
+    "ring": true
+   },
+   {
+    "t": "A",
+    "n": "View 510 Society profile",
+    "ring": true
+   },
+   {
+    "t": "BODY",
+    "n": "<img height=\"1\" width=\"1\" style=\"display",
+    "ring": false
+   }
+  ],
+  "noVisibleFocus": 12
+ },
+ {
+  "url": "https://sweatpals.com/event/pilates-prosecco-1e/2027-01-09/checkout",
+  "width": 1280,
+  "title": "Sweatpals - Find What Moves You",
+  "lang": "en",
+  "violations": [],
+  "firstTabStops": [
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   },
+   {
+    "t": "BODY",
+    "n": "<img height=\"1\" width=\"1\" style=\"display",
+    "ring": false
+   },
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   },
+   {
+    "t": "BODY",
+    "n": "<img height=\"1\" width=\"1\" style=\"display",
+    "ring": false
+   },
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   },
+   {
+    "t": "BODY",
+    "n": "<img height=\"1\" width=\"1\" style=\"display",
+    "ring": false
+   },
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   },
+   {
+    "t": "BODY",
+    "n": "<img height=\"1\" width=\"1\" style=\"display",
+    "ring": false
+   },
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   },
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   },
+   {
+    "t": "BODY",
+    "n": "<img height=\"1\" width=\"1\" style=\"display",
+    "ring": false
+   },
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   }
+  ],
+  "noVisibleFocus": 18
+ },
+ {
+  "url": "https://sweatpals.com/event/pilates-prosecco-1e/2027-01-09/checkout",
+  "width": 390,
+  "title": "Sweatpals - Find What Moves You",
+  "lang": "en",
+  "violations": [],
+  "firstTabStops": [
+   {
+    "t": "BUTTON",
+    "n": "back button",
+    "ring": true
+   },
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   },
+   {
+    "t": "BODY",
+    "n": "<img height=\"1\" width=\"1\" style=\"display",
+    "ring": false
+   },
+   {
+    "t": "BUTTON",
+    "n": "back button",
+    "ring": true
+   },
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   },
+   {
+    "t": "BODY",
+    "n": "<img height=\"1\" width=\"1\" style=\"display",
+    "ring": false
+   },
+   {
+    "t": "BUTTON",
+    "n": "back button",
+    "ring": true
+   },
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   },
+   {
+    "t": "BODY",
+    "n": "<img height=\"1\" width=\"1\" style=\"display",
+    "ring": false
+   },
+   {
+    "t": "BUTTON",
+    "n": "back button",
+    "ring": true
+   },
+   {
+    "t": "BUTTON",
+    "n": "Login",
+    "ring": true
+   },
+   {
+    "t": "BODY",
+    "n": "<img height=\"1\" width=\"1\" style=\"display",
+    "ring": false
+   }
+  ],
+  "noVisibleFocus": 12
+ }
+]

@@ -1,0 +1,16 @@
+{
+  "_about": "510 team file for this edition. The SweatPals sync never writes here. Anything you add (artwork, schedule, lineup, FAQ, access, tier details) shows on the event page and survives every sync.",
+  "sweatpals": "https://sweatpals.com/event/pilates-prosecco-1e/2027-01-09",
+  "tagline": "Bay Area Tour: Oakland",
+  "artwork": {
+    "alt": "Pilates and Prosecco Bay Area Tour flyer: a woman in navy activewear stretching on blue Pilates mats beside a glass of Prosecco. Tour stops listed: Oakland, San Francisco, Tahoe, San Jose and more."
+  },
+  "about": "",
+  "schedule": [],
+  "lineup": [],
+  "faq": [],
+  "access": null,
+  "checkout": {
+    "embed": false
+  }
+}

@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:a6817b40-6bff-4ec9-aeeb-a2628e00a764@510society
+DTSTAMP:20261208T040129Z
+DTSTART:20270123T020000Z
+DTEND:20270125T020000Z
+SUMMARY:Wellness Weekend at W San Francisco · 510 Society
+LOCATION:W San Francisco\, 3rd Street\, San Francisco\, CA
+DESCRIPTION:Tickets: https://sweatpals.com/retreat/w-wellness-weekend/2027-01-22\nDetails: https://rechellev.github.io/510society/events/wellness-weekend-w-san-francisco-january-2027/
+URL:https://rechellev.github.io/510society/events/wellness-weekend-w-san-francisco-january-2027/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
