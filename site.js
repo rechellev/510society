@@ -262,6 +262,24 @@
     addEventListener('resize', fit); document.fonts?.ready.then(fit); fit();
   }
 
+
+  /* signature events: on phones each card opens and closes like the desktop accordion */
+  const fx = $('.fx');
+  if (fx) {
+    const cards = $$('.fxp', fx);
+    cards.forEach((c, i) => {
+      const name = $('h3', c)?.textContent.trim() || 'event';
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'fx-toggle'; b.setAttribute('aria-expanded', 'false');
+      b.innerHTML = `<span class="sr-only">${esc(name)} details</span>`;
+      c.prepend(b); c.removeAttribute('tabindex');
+      b.addEventListener('click', () => { const open = !c.classList.contains('open'); cards.forEach((x) => { x.classList.remove('open'); $('.fx-toggle', x).setAttribute('aria-expanded', 'false'); }); if (open) { c.classList.add('open'); b.setAttribute('aria-expanded', 'true'); } });
+    });
+    const mqFx = matchMedia('(max-width:760px)');
+    const syncFx = () => cards.forEach((c) => { $('.fx-toggle', c).hidden = !mqFx.matches; if (!mqFx.matches) c.setAttribute('tabindex', '0'); else c.removeAttribute('tabindex'); });
+    mqFx.addEventListener?.('change', syncFx); syncFx();
+    if (mqFx.matches && cards[0]) $('.fx-toggle', cards[0]).click();
+  }
+
   const yr = $('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
   applyMotion();
 })();
