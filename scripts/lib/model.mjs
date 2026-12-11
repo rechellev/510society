@@ -5,14 +5,13 @@ import { parseLink } from './sweatpals.mjs';
 // Event properties, matched to the 510 Society 2027 board in the Studio (rechellev/social, src/yearseed.js).
 // Colors are the Studio's. `cat` drives the Events page filter.
 export const SERIES = [
-  { re: /henny|tenny|black joy|510 day|culture/i, name: 'Culture nights', color: '#D9574A', ball: 'b-henny.png', photo: 'x-henny-ball.jpg', cat: 'Culture', blurb: 'Henny + Tenny, Black Joy Parade weekend and 510 Day. Tennis, music and culture, rooted in Black joy.' },
-  { re: /pickle/i, name: 'Pickleball + Palomas', color: '#E3913A', ball: 'b-pickle.png', photo: 'pickle-pink-rail.jpg', cat: 'Racquet', blurb: 'Pickleball for every level, a Paloma bar, and a vendor market. Easy to pick up, impossible to leave.' },
-  { re: /canvas|cabernet|paint/i, name: 'Canvas + Cabernet', color: '#7B3FF2', ball: 'b-tennis.png', photo: 'g-canvas.jpg', cat: 'Socials', blurb: 'Mats swapped for paintbrushes and wine glasses. A sip-and-paint with a DJ and 510 energy.' },
-  { re: /ebony/i, name: 'Ebony Fit', color: '#7CC4F0', ball: 'b-yoga.png', photo: 'h-ty-mats.jpg', cat: 'Movement', blurb: 'A weekend built around movement and community.' },
+  { re: /henny|tenny|black joy|510 day|culture/i, name: 'Henny & Tenny', color: '#D92F26', ball: 'b-henny.png', photo: 'x-henny-ball.jpg', cat: 'Culture', blurb: "Tennis, music, and culture, timed to Oakland's Black Joy Parade and Juneteenth." },
+  { re: /pickle/i, name: 'Pickle & Palomas', color: '#E3913A', ball: 'b-pickle.png', photo: 'pickle-pink-rail.jpg', cat: 'Racquet', blurb: 'Pickleball for every level, a Paloma bar, and a vendor market. Easy to pick up, impossible to leave.' },
+  { re: /canvas|cabernet|paint/i, name: 'Canvas & Cabernet', color: '#7B3FF2', ball: 'b-tennis.png', photo: 'g-canvas.jpg', cat: 'Socials', blurb: 'Mats swapped for paintbrushes and wine glasses. A sip-and-paint with a DJ and 510 energy.' },
   { re: /santa|holiday/i, name: 'Holiday', color: '#D8CFD6', ball: 'b-tennis.png', photo: 'g-marquee.jpg', cat: 'Socials', blurb: 'Holiday socials to close out the year.' },
-  { re: /pilates|prosecco|wellness/i, name: 'Pilates + Prosecco', color: '#E05A9C', ball: 'b-pilates.png', photo: 'pilates-room.jpg', cat: 'Movement', blurb: 'Mat Pilates with a live DJ, then bubbles and conversation. Our most shared format, and it fills up fast.' },
-  { re: /tennis|courtside|tees|us open/i, name: 'Tennis + Tequila', color: '#7CC36E', ball: 'b-tennis.png', photo: 'tennis-friends.jpg', cat: 'Racquet', blurb: 'Rotating court games for every level, a full bar, a DJ, and the best-dressed crowd in the Bay.' },
-  { re: /yoga/i, name: 'Collabs', color: '#61C5F4', ball: 'b-yoga.png', photo: 'ty-overhead.jpg', cat: 'Movement', blurb: 'Collaborations with friends of the club, like Trap Yoga with Bay Fit Co.' },
+  { re: /pilates|prosecco|wellness/i, name: 'Pilates & Prosecco', color: '#F28DB2', ball: 'b-pilates.png', photo: 'pilates-room.jpg', cat: 'Movement', blurb: 'Mat Pilates with a live DJ, then bubbles and conversation. Our most shared format, and it fills up fast.' },
+  { re: /tennis|courtside|tees|us open/i, name: 'Tennis & Tequila', color: '#2F8F5B', ball: 'b-tennis.png', photo: 'tennis-friends.jpg', cat: 'Racquet', blurb: 'Rotating court games for every level, a full bar, a DJ, and the best-dressed crowd in the Bay.' },
+  { re: /yoga/i, name: 'Trap Yoga', color: '#61C5F4', ball: 'b-yoga.png', photo: 'ty-overhead.jpg', cat: 'Movement', blurb: 'Real flow set to trap and R&B with Bay Fit Co., then a social so you can meet the mat next to you.' },
   { re: /./, name: '510 Originals', color: '#E2B26E', ball: 'b-tennis.png', photo: 'g-marquee.jpg', cat: 'Socials', blurb: 'Sweat first, sip second. Every 510 event is beginner friendly and made for meeting new people.' },
 ];
 export const seriesOf = (title) => SERIES.find((s) => s.re.test(title || ''));

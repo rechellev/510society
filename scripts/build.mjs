@@ -47,10 +47,10 @@ export async function build({ root = new URL('..', import.meta.url).pathname, no
 
   // 3. Generated regions inside the hand-written pages.
   const regions = {
-    'index.html': { nav: navHtml('', 'home'), footer: footerHtml('', config), 'home-upcoming': homeUpcoming(model, '', config), formats: formatsSection(roadmap), 'list-signup': listSignup({ config, source: 'Home', id: 'list' }) },
+    'index.html': { nav: navHtml('', 'home'), footer: footerHtml('', config), 'home-upcoming': homeUpcoming(model, '', config), 'list-signup': listSignup({ config, source: 'Home', id: 'list' }) },
     'events.html': { nav: navHtml('', 'events'), footer: footerHtml('', config), 'events-upcoming': eventsUpcoming(model, '', config), 'events-archive': archive(model, ''), 'photo-alt': `<script type="application/json" id="photo-alt">${JSON.stringify(alts)}</script>`, 'list-signup': listSignup({ config, source: 'Events', id: 'list' }) },
     'about.html': { nav: navHtml('', 'about'), footer: footerHtml('', config), 'list-signup': listSignup({ config, source: 'About', id: 'list' }) },
-    'partners.html': { nav: navHtml('', 'partners'), footer: footerHtml('', config), roadmap: roadmapHtml(roadmap), formats: formatsSection(roadmap), 'list-signup': listSignup({ config, source: 'Partners', id: 'list', heading: 'Not a brand? Join the guest list', lede: 'Come see it for yourself. Presales and new dates go to the list first.' }) },
+    'partners.html': { nav: navHtml('', 'partners'), footer: footerHtml('', config), roadmap: roadmapHtml(roadmap), 'list-signup': listSignup({ config, source: 'Partners', id: 'list', heading: 'Not a brand? Join the guest list', lede: 'Come see it for yourself. Presales and new dates go to the list first.' }) },
     'one-pager.html': { nav: navHtml('', 'partners'), footer: footerHtml('', config) },
   };
   for (const [file, parts] of Object.entries(regions)) {

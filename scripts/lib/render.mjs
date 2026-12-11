@@ -49,7 +49,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}<meta property="og:
 <link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" type="image/png" href="${b}favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..800;1,100,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="${b}site.css">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('510-motion')==='off')document.documentElement.classList.add('motion-off')}catch(e){}</script>
 <script data-goatcounter="https://510society.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -57,7 +57,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 
 // ---------- email capture ----------
 export const listSignup = ({ id = 'list', heading = 'Get on the list', lede = 'New dates, presales and recaps go to the list first. They sell out fast.', b = '', config, source = '', hLevel = 2, light = false }) => {
-  const props = SERIES.filter((s) => !['Collabs', '510 Originals'].includes(s.name));
+  const props = SERIES.filter((s) => !['Holiday', '510 Originals'].includes(s.name));
   return `<form class="signup${light ? ' signup-light' : ''}" data-form="list" data-to="${esc(config.accommodationsEmail)}" action="https://formsubmit.co/${esc(config.accommodationsEmail)}" method="POST" novalidate aria-labelledby="${id}-h">
   <h${hLevel} class="signup-h" id="${id}-h">${esc(heading)}</h${hLevel}>
   <p class="signup-lede">${esc(lede)}</p>
@@ -115,8 +115,8 @@ const emptyUpcoming = (b, config) => `<div class="empty glass"><p class="tag"><i
 
 export const homeUpcoming = (model, b, config) => {
   const [next, ...rest] = model.upcoming;
-  if (!next) return `<section class="sec up-next" aria-labelledby="upnext-h"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Up next</p><h2 class="display h2" id="upnext-h">Your next <em>Saturday</em></h2></div><a class="tlink" href="events.html">Full calendar</a></div>${emptyUpcoming(b, config)}</div></section>`;
-  return `<section class="sec up-next" aria-labelledby="upnext-h" data-upcoming>
+  if (!next) return `<section class="sec light up-next" aria-labelledby="upnext-h"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Up next</p><h2 class="display h2" id="upnext-h">Your next <em>Saturday</em></h2></div><a class="tlink" href="events.html">Full calendar</a></div>${emptyUpcoming(b, config)}</div></section>`;
+  return `<section class="sec light up-next" aria-labelledby="upnext-h" data-upcoming>
   <div class="wrap">
     <div class="sec-head"><div><p class="eyebrow">Up next</p><h2 class="display h2" id="upnext-h">Your next <em>Saturday</em></h2></div><a class="tlink" href="events.html">Full calendar</a></div>
     <div data-next-slot>${feature(next, b)}</div>
@@ -248,7 +248,7 @@ export function eventPage(ev, ctx) {
       <p>Need an accommodation, a quiet spot, a seat or a support person? Email <a href="mailto:${config.accommodationsEmail}?subject=${encodeURIComponent('Accommodation request: ' + ev.title + ', ' + ev.when.short)}">${config.accommodationsEmail}</a> and tell us what would help.</p>
     </div></div>`, 'light');
 
-  if (ev.faq.length) sec('faq', 'Before you book', `%H%<div class="faq">${ev.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a"><p>${f.email ? esc(f.a).replace(esc(f.email), `<a href="mailto:${f.email}">${f.email}</a>`) : esc(f.a)}</p></div></details>`).join('')}</div>`);
+  if (ev.faq.length) sec('faq', 'Before you book', `%H%<div class="faq">${ev.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a"><p>${f.email ? esc(f.a).replace(esc(f.email), `<a href="mailto:${f.email}">${f.email}</a>`) : esc(f.a)}</p></div></details>`).join('')}</div>`, 'light');
 
   // Partner pitch on every edition
   sec('partner', 'Bring your brand to this event', `<div class="evp-two">%H%<div><p class="lede">Put your product in guests’ hands at ${esc(ev.series.name)}. Sampling, a bar, the mats, the goodie bags: we design the moment around your brand and send the recap after.</p><div class="hero-btns"><a class="btn btn-green" href="${b}partners.html?event=${encodeURIComponent(ev.title + ', ' + ev.when.short)}#connect">Start a partner inquiry <span class="arr" aria-hidden="true">→</span></a><a class="tlink" href="${b}partners.html">See the 2027 season</a></div></div></div>`, 'blue');

@@ -5,7 +5,7 @@
  "note": "Dates marked Planned are subject to change. Confirmed dates are on sale or announced.",
  "properties": [
   {
-   "name": "Pilates + Prosecco",
+   "name": "Pilates & Prosecco",
    "color": "#E05A9C",
    "about": "Mat Pilates with a live DJ, then bubbles and conversation. Our most shared format, and it fills up fast."
   },
@@ -15,12 +15,12 @@
    "about": "Henny + Tenny, Black Joy Parade weekend and 510 Day. Tennis, music and culture, rooted in Black joy."
   },
   {
-   "name": "Pickleball + Palomas",
+   "name": "Pickle & Palomas",
    "color": "#E3913A",
    "about": "Pickleball for every level, a Paloma bar, and a vendor market. Easy to pick up, impossible to leave."
   },
   {
-   "name": "Tennis + Tequila",
+   "name": "Tennis & Tequila",
    "color": "#7CC36E",
    "about": "Rotating court games for every level, a full bar, a DJ, and the best-dressed crowd in the Bay."
   },
@@ -30,7 +30,7 @@
    "about": "Ebony Fit Weekend: a weekend built around movement and community."
   },
   {
-   "name": "Canvas + Cabernet",
+   "name": "Canvas & Cabernet",
    "color": "#7B3FF2",
    "about": "Mats swapped for paintbrushes and wine glasses. A sip-and-paint with a DJ and 510 energy."
   },
@@ -42,9 +42,9 @@
  ],
  "items": [
   {
-   "title": "Pilates + Prosecco",
+   "title": "Pilates & Prosecco",
    "edition": "Pour Into Yourself: The Dry Edition",
-   "property": "Pilates + Prosecco",
+   "property": "Pilates & Prosecco",
    "month": 1,
    "date": "2027-01-09",
    "end": null,
@@ -55,9 +55,9 @@
    "kind": ""
   },
   {
-   "title": "Pilates + Prosecco",
+   "title": "Pilates & Prosecco",
    "edition": "Wellness Weekend, W San Francisco",
-   "property": "Pilates + Prosecco",
+   "property": "Pilates & Prosecco",
    "month": 1,
    "date": "2027-01-24",
    "end": null,
@@ -68,9 +68,9 @@
    "kind": ""
   },
   {
-   "title": "Pilates + Prosecco",
+   "title": "Pilates & Prosecco",
    "edition": "Tahoe",
-   "property": "Pilates + Prosecco",
+   "property": "Pilates & Prosecco",
    "month": 2,
    "date": "2027-02-18",
    "end": "2027-02-21",
@@ -81,7 +81,7 @@
    "kind": ""
   },
   {
-   "title": "Henny + Tenny",
+   "title": "Henny & Tenny",
    "edition": "",
    "property": "Culture nights",
    "month": 2,
@@ -107,9 +107,9 @@
    "kind": ""
   },
   {
-   "title": "Canvas + Cabernet",
+   "title": "Canvas & Cabernet",
    "edition": "Singles Edition",
-   "property": "Canvas + Cabernet",
+   "property": "Canvas & Cabernet",
    "month": 3,
    "date": null,
    "end": null,
@@ -120,9 +120,9 @@
    "kind": ""
   },
   {
-   "title": "Pilates + Prosecco",
+   "title": "Pilates & Prosecco",
    "edition": "Women's History",
-   "property": "Pilates + Prosecco",
+   "property": "Pilates & Prosecco",
    "month": 3,
    "date": "2027-03-06",
    "end": null,
@@ -133,9 +133,9 @@
    "kind": ""
   },
   {
-   "title": "Pickleball + Palomas",
+   "title": "Pickle & Palomas",
    "edition": "National Pickleball Month",
-   "property": "Pickleball + Palomas",
+   "property": "Pickle & Palomas",
    "month": 4,
    "date": "2027-04-17",
    "end": null,
@@ -148,7 +148,7 @@
   {
    "title": "Pilates on the Court",
    "edition": "",
-   "property": "Pilates + Prosecco",
+   "property": "Pilates & Prosecco",
    "month": 4,
    "date": "2027-04-17",
    "end": null,
@@ -159,9 +159,9 @@
    "kind": ""
   },
   {
-   "title": "Pilates + Prosecco",
+   "title": "Pilates & Prosecco",
    "edition": "National Pilates Day",
-   "property": "Pilates + Prosecco",
+   "property": "Pilates & Prosecco",
    "month": 5,
    "date": "2027-05-01",
    "end": null,
@@ -198,9 +198,9 @@
    "kind": ""
   },
   {
-   "title": "Tennis + Tequila",
+   "title": "Tennis & Tequila",
    "edition": "",
-   "property": "Tennis + Tequila",
+   "property": "Tennis & Tequila",
    "month": 5,
    "date": "2027-05-23",
    "end": null,
@@ -211,9 +211,9 @@
    "kind": ""
   },
   {
-   "title": "Tennis + Tequila",
+   "title": "Tennis & Tequila",
    "edition": "Sacramento, Juneteenth",
-   "property": "Tennis + Tequila",
+   "property": "Tennis & Tequila",
    "month": 6,
    "date": "2027-06-19",
    "end": null,
@@ -224,9 +224,9 @@
    "kind": ""
   },
   {
-   "title": "Tennis + Tequila",
+   "title": "Tennis & Tequila",
    "edition": "San Jose",
-   "property": "Tennis + Tequila",
+   "property": "Tennis & Tequila",
    "month": 7,
    "date": "2027-07-24",
    "end": null,
@@ -239,7 +239,7 @@
   {
    "title": "US Open",
    "edition": "Watch party",
-   "property": "Tennis + Tequila",
+   "property": "Tennis & Tequila",
    "month": 8,
    "date": null,
    "end": null,
@@ -252,7 +252,7 @@
   {
    "title": "Tennis clinics",
    "edition": "All of August",
-   "property": "Tennis + Tequila",
+   "property": "Tennis & Tequila",
    "month": 8,
    "date": null,
    "end": null,
@@ -263,9 +263,9 @@
    "kind": "series"
   },
   {
-   "title": "Tennis + Tequila",
+   "title": "Tennis & Tequila",
    "edition": "San Francisco",
-   "property": "Tennis + Tequila",
+   "property": "Tennis & Tequila",
    "month": 8,
    "date": null,
    "end": null,
@@ -276,9 +276,9 @@
    "kind": ""
   },
   {
-   "title": "Pickleball + Palomas",
+   "title": "Pickle & Palomas",
    "edition": "",
-   "property": "Pickleball + Palomas",
+   "property": "Pickle & Palomas",
    "month": 8,
    "date": "2027-08-08",
    "end": null,
@@ -289,9 +289,9 @@
    "kind": ""
   },
   {
-   "title": "Tennis + Tequila",
+   "title": "Tennis & Tequila",
    "edition": "Final Edition, Alameda",
-   "property": "Tennis + Tequila",
+   "property": "Tennis & Tequila",
    "month": 9,
    "date": null,
    "end": null,
@@ -302,9 +302,9 @@
    "kind": ""
   },
   {
-   "title": "Pilates + Prosecco",
+   "title": "Pilates & Prosecco",
    "edition": "Breast Cancer Edition",
-   "property": "Pilates + Prosecco",
+   "property": "Pilates & Prosecco",
    "month": 10,
    "date": null,
    "end": null,
