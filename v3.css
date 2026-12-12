@@ -395,7 +395,7 @@ body.home-club .display em,body.home-club .c-display em,body.club .c-display em,
 
 /* logomania print: the 510 step-and-repeat, faint and fading in and out, only behind picture-led sections */
 .home-club .fx-sec,.home-club .band,.home-club .gal-sec,.home-club .c-past,.home-club .c-slides{position:relative;isolation:isolate}
-.home-club .fx-sec::before,.home-club .band::before,.home-club .gal-sec::before,.home-club .c-past::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('logomania.png') center/900px auto repeat;opacity:.06;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
+.home-club .fx-sec::before,.home-club .band::before,.home-club .gal-sec::before,.home-club .c-past::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('logomania.png') center/1400px auto repeat;opacity:.06;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
 .home-club .band::before{opacity:.05}
-@media (max-width:760px){.home-club .fx-sec::before,.home-club .band::before,.home-club .gal-sec::before,.home-club .c-past::before{background-size:560px auto}}
+@media (max-width:760px){.home-club .fx-sec::before,.home-club .band::before,.home-club .gal-sec::before,.home-club .c-past::before{background-size:900px auto}}
 body.home-club section.gal-sec .gal-head h2.display em.acc{background-image:var(--hl-g)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
