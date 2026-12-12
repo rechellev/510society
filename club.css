@@ -284,21 +284,6 @@ body.club main{background:var(--c-ivory)}
 .e-pitch .c-lede{color:rgba(255,255,255,.9)}
 .e-pitch .c-link{color:#fff}
 .e-list{padding:clamp(64px,7vw,104px) 0}
-body.club .signup{background:var(--c-paper)!important;color:var(--c-ink)!important;border:1px solid var(--c-rule)!important;border-radius:0!important;max-width:880px}
-body.club .signup .signup-h{font-family:var(--display);font-style:italic;color:var(--c-ink)}
-body.club .signup .signup-lede,body.club .signup .fine,body.club .signup .req,body.club .signup .opt{color:var(--c-muted)!important}
-body.club .signup .field label,body.club .signup .field legend{color:var(--c-ink)!important}
-body.club .signup input:not([type=checkbox]){background:#fff!important;color:var(--c-ink)!important;border:1.5px solid var(--c-rule-strong)!important;border-radius:8px!important}
-body.club .signup .chk{border-color:var(--c-rule)!important;color:var(--c-ink)!important;border-radius:999px!important}
-body.club .signup .btn{background:var(--c-club)!important;color:#fff!important;box-shadow:none!important}
-body.club .signup .tlink{color:var(--c-ink)!important}
-body.club .signup .field-err{color:#A1281B!important}
-body.club .signup [aria-invalid="true"]{border-color:#A1281B!important;background:#FFF4F2!important}
-body.club .signup .form-errors{border-color:#A1281B!important;background:#FFF4F2!important;color:var(--c-ink)!important}
-body.club .signup .form-errors a{color:var(--c-ink)!important}
-body.club .signup .form-msg.ok{color:var(--c-tennis)!important}
-body.club .signup .form-msg.err{color:#A1281B!important}
-body.club .signup :focus-visible{--focus:#1B1B19;--focus-ring:#fff}
 
 /* recap photos on past editions */
 .e-photos{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,220px),1fr));gap:10px}

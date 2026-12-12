@@ -178,6 +178,21 @@
   }
 
 
+
+  /* ---------- slides (manifesto + receipts) ---------- */
+  $$('[data-slides]').forEach((box) => {
+    const track = $('[data-slides-track]', box), slides = $$('.c-slide', track), dots = $$('[data-slide-to]', box);
+    const prev = $('[data-slide-prev]', box), next = $('[data-slide-next]', box);
+    const idx = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+    const behavior = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+    const go = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: behavior() }); };
+    const sync = () => { const i = idx(); dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i))); prev.disabled = i === 0; next.disabled = i === slides.length - 1; slides.forEach((sl, k) => { sl.inert = k !== i; }); };
+    prev.addEventListener('click', () => go(idx() - 1)); next.addEventListener('click', () => go(idx() + 1));
+    dots.forEach((d) => d.addEventListener('click', () => go(+d.dataset.slideTo)));
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
+    let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 80); }, { passive: true });
+    addEventListener('resize', () => go(idx())); sync();
+  });
   /* ---------- upcoming rail (horizontal scroll with buttons) ---------- */
   $$('[data-rail]').forEach((rail) => {
     const sec = rail.closest('section'), ctrl = sec && $('[data-rail-ctrl]', sec);

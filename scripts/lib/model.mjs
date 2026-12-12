@@ -136,7 +136,7 @@ const summarize = (txt, n = 200) => {
   return cut.slice(0, Math.max(cut.lastIndexOf('. ') + 1, cut.lastIndexOf(' '))).trim() + (cut.lastIndexOf('. ') > 60 ? '' : '…');
 };
 
-export function buildModel({ store, team, slugs, notes, alts, config, now }) {
+export function buildModel({ store, team, slugs, notes, alts, config, now, flyerColors = {} }) {
   const registry = { ...slugs };
   const records = Object.values(store.events || {});
   const used = new Set(Object.values(registry));
@@ -184,7 +184,7 @@ export function buildModel({ store, team, slugs, notes, alts, config, now }) {
       heroPhoto: t.heroPhoto || series.photo,
       campaign: {
         image: t.campaign?.image || null, alt: t.campaign?.alt || '', position: t.campaign?.position || '50% 50%',
-        ...readable(t.campaign?.color || series.color, t.campaign?.ink), text: t.campaign?.text || series.text || textOn(t.campaign?.color || series.color), tint: t.campaign?.tint ?? false,
+        ...readable(t.campaign?.color || (rec.imageId && flyerColors[`${rec.imageId}.webp`]) || series.color, t.campaign?.ink), text: t.campaign?.text || textOn(t.campaign?.color || (rec.imageId && flyerColors[`${rec.imageId}.webp`]) || series.color), tint: t.campaign?.tint ?? false,
         band: t.campaign?.band || null, crops: (t.campaign?.crops || []).map((src) => (typeof src === 'string' ? { src, alt: alts[src] || '' } : src)), cropsNote: t.campaign?.cropsNote || '',
       },
       descriptionHtml: t.about ? textToHtml(t.about) : textToHtml(rec.description),

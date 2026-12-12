@@ -183,7 +183,7 @@ for (const [label, path] of ROUTES) {
     const r = await page.evaluate(() => {
       const W = document.documentElement.clientWidth, cut = [];
       for (const el of document.querySelectorAll('main *, .site-header *, footer *')) {
-        const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || el.closest('[aria-hidden="true"],.marquee,.band,.brick,.logo-mq,.spx-rail,.album-rail,.tlh-track,.rm-table-wrap,.c-rail,.table-scroll,.lb-strip,.sr-only,.fx')) continue;
+        const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || el.closest('[aria-hidden="true"],.marquee,.band,.brick,.logo-mq,.spx-rail,.album-rail,.tlh-track,.rm-table-wrap,.c-rail,.c-slides-track,.table-scroll,.lb-strip,.sr-only,.fx')) continue;
         const rc = el.getBoundingClientRect(); if (!rc.width || !el.childNodes.length) continue;
         const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
         if (hasText && (rc.right > W + 2 || rc.left < -2)) cut.push(`${el.tagName}.${[...el.classList].join('.')} "${el.textContent.trim().slice(0, 30)}"`);

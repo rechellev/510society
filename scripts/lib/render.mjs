@@ -218,6 +218,20 @@ const tierClub = (ev, tier, now) => {
   </div>`;
 };
 
+
+// Home: past editions as a sideways rail, each opening its recap page.
+export const homePast = (model, b) => {
+  const past = [...model.past].sort((x, y) => new Date(y.start) - new Date(x.start)).slice(0, 10);
+  if (!past.length) return '';
+  const img = (e) => (e.recap?.photos?.[0]?.src) || e.heroPhoto || e.artwork.src;
+  return `<section class="c-past" aria-labelledby="past-h" data-rail-wrap>
+  <div class="c-wrap"><header class="c-sec-head"><h2 class="c-display c-h2" id="past-h">Past <em class="hl-p">events</em></h2><div class="c-head-end"><a class="c-link" href="${b}events.html#archive">See all</a><div class="c-rail-ctrl" data-rail-ctrl hidden><button type="button" class="c-rail-btn" data-rail-prev aria-controls="past-rail"><span aria-hidden="true">←</span><span class="sr-only">Earlier events</span></button><button type="button" class="c-rail-btn" data-rail-next aria-controls="past-rail"><span aria-hidden="true">→</span><span class="sr-only">More past events</span></button></div></div></header></div>
+  <div class="c-rail" id="past-rail" data-rail tabindex="0" role="region" aria-label="Past events. Scroll sideways to see more.">
+    <ol class="c-rail-list">${past.map((e) => `<li class="c-card c-past-card" style="--ec:${e.campaign.color}"><a class="c-past-link" href="${b}${e.path}"><img src="${b}${esc(img(e))}" alt="" loading="lazy"><span class="c-past-body"><span class="c-past-series">${esc(e.series.name)}</span><span class="c-past-title">${esc(e.title)}</span><span class="c-past-date">${esc(e.when.date)}</span></span></a></li>`).join('')}</ol>
+  </div>
+</section>`;
+};
+
 export function eventPage(ev, ctx) {
   const { config, now, b = '../../' } = ctx;
   const canonical = `${config.siteUrl}${ev.path}`;
@@ -261,7 +275,7 @@ export function eventPage(ev, ctx) {
       ${t && !past ? `<p class="e-note">Tickets are sold securely on SweatPals. ${ev.url ? `<a class="c-link" href="${esc(ev.url)}" target="_blank" rel="noopener">Continue on SweatPals<span class="sr-only"> (opens in a new tab)</span></a>` : ''}</p>` : ''}
     </div>`;
   const hero = typeHero
-    ? `<header class="e-hero is-type" style="--ec:${c.color};--eink:${c.ink};--et:${c.text}" aria-labelledby="evp-title">${panel}${flyer ? `<div class="e-hero-flyer"><figure><img src="${b}${esc(flyer.src)}" alt="${esc(flyer.alt)}" width="540" height="675"></figure></div>` : ''}</header>`
+    ? `<header class="e-hero is-type" style="--ec:${c.color};--eink:${c.ink};--et:${c.text}" aria-labelledby="evp-title">${flyer ? `<div class="e-hero-bg" style="background-image:url('${b}${esc(flyer.src)}')" aria-hidden="true"></div>` : ''}${panel}${flyer ? `<div class="e-hero-flyer"><figure><img src="${b}${esc(flyer.src)}" alt="${esc(flyer.alt)}" width="540" height="675"></figure></div>` : ''}</header>`
     : `<header class="e-hero" style="--ec:${c.color};--eink:${c.ink};--et:${c.text}" aria-labelledby="evp-title"><div class="e-hero-img${c.tint ? ' is-tint' : ''}"><img src="${b}${esc(c.image)}" alt="${esc(c.alt)}" style="object-position:${esc(c.position)}" fetchpriority="high"></div>${panel}</header>`;
 
   const S = [];
@@ -272,6 +286,18 @@ export function eventPage(ev, ctx) {
     <aside class="e-series" aria-label="About ${esc(ev.series.name)}"><p class="c-kicker">The series</p><p class="e-series-n">${esc(ev.series.name)}</p><p>${esc(ev.series.blurb)}</p><a class="c-link" href="${b}events.html">More 510 events</a></aside>
   </div></section>`);
 
+  // More photos: a sideways gallery from past editions of the same series (upcoming pages only).
+  if (!past && ctx.model) {
+    const collect = (same) => { const seen = new Set(); const out = [];
+      for (const pe of [...ctx.model.past].sort((x, y) => new Date(y.start) - new Date(x.start))) {
+        if (same && pe.series.name !== ev.series.name) continue;
+        for (const ph of (pe.recap?.photos || []).slice(0, same ? 99 : 2)) if (!seen.has(ph.src) && ph.alt) { seen.add(ph.src); out.push(ph); }
+      }
+      return out; };
+    let pics = collect(true); const own = pics.length >= 3; if (!own) pics = collect(false);
+    const galName = own ? ev.series.name : '510';
+    if (pics.length >= 3) S.push(`<section class="e-gallery" aria-labelledby="gal-h"><div class="c-wrap"><h2 class="c-display c-h2" id="gal-h">Past ${esc(galName)} <em class="hl-b">moments</em></h2></div><div class="c-rail" data-rail tabindex="0" role="region" aria-label="Photos from past ${esc(galName)} events. Scroll sideways to see more."><ul class="c-rail-list">${pics.slice(0, 12).map((ph) => `<li class="e-gal-item"><img src="${b}${esc(ph.src)}" alt="${esc(ph.alt)}" loading="lazy"></li>`).join('')}</ul></div></section>`);
+  }
   if (c.band) S.push(`<figure class="e-band${c.tint ? ' is-tint' : ''}" style="--ec:${c.color}"><img src="${b}${esc(c.band)}" alt="${esc(ctx.alts?.[c.band] || '')}" loading="lazy"></figure>`);
 
   if (past) {
@@ -310,7 +336,7 @@ export function eventPage(ev, ctx) {
 
   const a = ev.access;
   S.push(`<section class="e-sec" id="venue" aria-labelledby="venue-h"><div class="c-wrap e-split">
-    <div><div class="e-sec-head"><h2 class="c-display c-h2" id="venue-h">Venue and <em>access</em></h2></div>
+    <div><div class="e-sec-head"><h2 class="c-display c-h2" id="venue-h">Venue and <em class="hl-b">access</em></h2></div>
     <dl class="e-keyfacts">
       <div><dt>Venue</dt><dd>${esc(ev.venue.announced ? (ev.venue.name || 'Address') : 'To be announced')}</dd></div>
       <div><dt>Address</dt><dd>${ev.venue.announced ? `${esc(ev.venue.address || ev.venue.name)}${ev.venue.lat ? `<br><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(ev.venue.raw || ev.where)}" target="_blank" rel="noopener">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>` : ''}` : `${esc(ev.venue.city || 'Bay Area')}. The exact location is shared closer to the date.`}</dd></div>
@@ -327,12 +353,12 @@ export function eventPage(ev, ctx) {
   const nxt = ev.nextInSeries;
   const closing = past
     ? `${nxt ? `<p class="c-kicker">Next ${esc(ev.series.name)}</p><h2 class="c-display c-h2" id="close-h">Catch the <em>next one</em></h2><p class="c-lede">${esc(nxt.title)}: ${esc(nxt.when.date)}.</p><div class="c-actions"><a class="c-btn" href="${b}${nxt.path}">See ${esc(nxt.title)}</a></div>` : `<h2 class="c-display c-h2" id="close-h">Get the <em>next date</em> first</h2>`}`
-    : `<p class="c-kicker">${esc(ev.when.short)} · ${esc(ev.whereShort)}</p><h2 class="c-display c-h2" id="close-h">See you <em>there</em></h2>${t ? `<div class="c-actions">${btn}</div>` : ''}`;
+    : `<p class="c-kicker">${esc(ev.when.short)} · ${esc(ev.whereShort)}</p><h2 class="c-display c-h2" id="close-h">See you <em class="hl-p">there</em></h2>${t ? `<div class="c-actions">${btn}</div>` : ''}`;
   S.push(`<section class="e-close" aria-labelledby="close-h"><div class="c-wrap">${closing}</div></section>`);
   S.push(`<section class="e-pitch" id="partner" aria-labelledby="pitch-h"><div class="c-wrap e-split"><h2 class="c-display c-h2" id="pitch-h">Bring your brand to <em>this event</em></h2><div><p class="c-lede">Put your product in guests’ hands at ${esc(ev.series.name)}. Sampling, a bar, the mats, the goodie bags: we design the moment around your brand and send the recap after.</p><div class="c-actions"><a class="c-btn" href="${b}partners.html?event=${encodeURIComponent(ev.title + ', ' + ev.when.short)}#connect">Start a partner inquiry</a><a class="c-link" href="${b}partners.html">See the 2027 season</a></div></div></div></section>`);
   S.push(`<section class="e-list" aria-labelledby="list-h"><div class="c-wrap">${listSignup({ b, config, source: ev.title, light: true, heading: past ? 'Never miss another one' : 'Get on the list', lede: past ? `Hear about the next ${ev.series.name} before anyone else.` : 'Presales, new dates and recaps go to the list first.' })}</div></section>`);
 
-  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css">', '<link rel="stylesheet" href="' + b + 'site.css">\n<link rel="stylesheet" href="' + b + 'club.css">')}
+  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css">', '<link rel="stylesheet" href="' + b + 'site.css">\n<link rel="stylesheet" href="' + b + 'club.css">\n<link rel="stylesheet" href="' + b + 'v3.css">')}
 <body class="club club-nav evp ${past ? 'is-past' : ''}${/^#(0|1|2)/i.test(c.ink) ? ' ink-dark' : ''}" style="--ec:${c.color};--et:${c.text}">
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1">
