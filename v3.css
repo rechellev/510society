@@ -360,3 +360,26 @@ body.home-club .display em.acc.hl-b{background:var(--hl-b)!important;-webkit-bac
 .home-club .c-upcoming::before{inset:-80px!important}
 body.home-club .gal-head h2 em.acc,body.home-club .gal-head .display em{background:var(--hl-g)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
 body.home-club .fx-head h2 em.acc.hl-b{background:var(--hl-b)!important;-webkit-background-clip:text!important;background-clip:text!important}
+
+/* =====================================================================
+   v3.4: Dec 12 evening fixes
+   ===================================================================== */
+/* 1. brighter green in the highlight gradients */
+:root{--hl-g:linear-gradient(100deg,#CFF56B 0%,#E6F9B8 50%,#FFFFFF 100%)}
+/* 2. no dark rule under section headings on event pages */
+.evp .e-keyfacts,.evp #venue .e-keyfacts{border-top:0!important}
+.evp .e-keyfacts div{border-bottom:1px solid rgba(255,255,255,.12)!important}
+/* 3. gradient words keep their italic overhang (no clipped letters) */
+body.home-club .display em,body.home-club .c-display em,body.club .c-display em,body.club .display em,.c-hero .c-script{padding:.06em .16em .06em .02em!important;margin:-.06em -.12em -.06em 0!important;display:inline-block}
+/* 4 + 5. signup: taller photo band with soft fades top and bottom */
+.home-club .cta-form{padding-top:clamp(90px,10vw,150px)!important;padding-bottom:clamp(90px,10vw,150px)!important}
+.home-club .cta-form .bg{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0%,#000 22%,#000 78%,transparent 100%)!important}
+.home-club .cta-form .bg::after{background:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.38) 50%,rgba(0,0,0,.25) 100%)!important}
+/* 8. crisp numbers: no outline or shadow behind the gradient */
+.c-slide.is-rc .rc .tick,.c-slide.is-rc .rc b{-webkit-text-stroke:0!important;text-shadow:none!important;paint-order:normal!important;padding:0 .1em 0 .02em!important;margin-right:-.08em}
+
+/* marquee with depth: raised, glossy light-green band */
+.home-club .marquee{background:linear-gradient(180deg,#E4F8A8 0%,#CFEA8F 45%,#B6D86E 100%)!important;box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 -2px 0 rgba(15,44,34,.18) inset,0 18px 36px -14px rgba(0,0,0,.55),0 4px 10px -4px rgba(0,0,0,.35)!important;position:relative;z-index:4}
+.home-club .marquee::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));pointer-events:none}
+.home-club .marquee .mq-item{text-shadow:0 1px 0 rgba(255,255,255,.45),0 2px 6px rgba(15,44,34,.18)}
+.home-club .marquee .mq-ic svg{filter:drop-shadow(0 2px 3px rgba(15,44,34,.3))}

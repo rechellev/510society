@@ -186,7 +186,7 @@
     const idx = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
     const behavior = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
     const go = (i) => { i = Math.max(0, Math.min(slides.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: behavior() }); };
-    const sync = () => { const i = idx(); dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i))); prev.disabled = i === 0; next.disabled = i === slides.length - 1; slides.forEach((sl, k) => { sl.inert = k !== i; }); };
+    const sync = () => { const i = idx(); dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i))); prev.disabled = i === 0; next.disabled = i === slides.length - 1; slides.forEach((sl, k) => { sl.inert = k !== i; }); slides[i].dispatchEvent(new Event('slideshown')); };
     prev.addEventListener('click', () => go(idx() - 1)); next.addEventListener('click', () => go(idx() + 1));
     dots.forEach((d) => d.addEventListener('click', () => go(+d.dataset.slideTo)));
     track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
@@ -210,6 +210,14 @@
     prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
     rail.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
     addEventListener('resize', sync); sync();
+    // past events drift along on their own; hover, focus or the pause button stops them
+    if (rail.hasAttribute('data-auto')) {
+      const pb = $('[data-rail-pause]', ctrl);
+      const auto = ticker(() => { if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4) rail.scrollTo({ left: 0, behavior: 'smooth' }); else go(1); }, 4500, sec);
+      const lab = () => { if (!pb) return; const p = auto.paused || motionOff(); pb.setAttribute('aria-pressed', String(p)); $('.rp-lab', pb).textContent = p ? 'Play scrolling' : 'Pause scrolling'; $('.rp-ic', pb).textContent = p ? '▶' : '❚❚'; };
+      pb?.addEventListener('click', () => { auto.paused = !auto.paused; auto.sync(); lab(); });
+      const s0 = auto.sync; auto.sync = () => { s0(); lab(); }; lab();
+    }
   });
 
   /* ---------- checkout embed (only where an event turns it on) ---------- */
@@ -289,8 +297,11 @@
   const rc = $('[data-live-receipts]');
   if (rc && !motionOff()) {
     const ticks = $$('.tick', rc);
-    const o = new IntersectionObserver((es) => { if (!es.some((x) => x.isIntersecting)) return; o.disconnect(); ticks.forEach((el) => { const final = el.textContent, to = +el.dataset.to, t0 = performance.now(); el.setAttribute('aria-hidden', 'true'); const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = final; el.after(sr); const f = (t) => { const p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US') + (el.dataset.suf || '') + (el.dataset.plus || ''); if (p < 1) requestAnimationFrame(f); else el.textContent = final; }; requestAnimationFrame(f); }); }, { threshold: 0.4 });
-    o.observe(rc);
+    let done = false;
+    const run = () => { if (done) return; done = true; ticks.forEach((el) => { const final = el.textContent, to = +el.dataset.to, t0 = performance.now(); el.setAttribute('aria-hidden', 'true'); const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = final; el.after(sr); const f = (t) => { const p = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US') + (el.dataset.suf || '') + (el.dataset.plus || ''); if (p < 1) requestAnimationFrame(f); else el.textContent = final; }; requestAnimationFrame(f); }); };
+    const slide = rc.closest('.c-slide');
+    if (slide) slide.addEventListener('slideshown', run, { once: true });
+    else { const o = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { o.disconnect(); run(); } }, { threshold: 0.4 }); o.observe(rc); }
   }
 
   /* manifesto: each line runs edge to edge */
