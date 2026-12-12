@@ -307,3 +307,22 @@ body .hl-p,body.home-club .display em.hl-p,body.club .c-display em.hl-p,body.hom
 /* home event cards borrow the event-card look: glass tinted by the flyer color */
 .home-club .c-card article{background:linear-gradient(160deg,color-mix(in srgb,var(--ec) 34%,rgba(255,255,255,.04)) 0%,color-mix(in srgb,var(--ec) 12%,rgba(255,255,255,.04)) 100%)!important;border:1px solid color-mix(in srgb,var(--ec) 45%,rgba(255,255,255,.18))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -36px rgba(0,0,0,.6)}
 .home-club .c-card.c-past-card article,.home-club .c-past-card{background:none!important;border:0!important;box-shadow:none!important}
+
+/* hero slideshow (the photos keep changing) */
+.c-hero .hero-slides{position:absolute;inset:0;overflow:hidden}
+.c-hero .hero-slides .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.c-hero .hero-slides .slide.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.c-hero .hero-slides .slide{transition:none}}
+.c-hero .slide-dots{position:absolute;z-index:3;display:flex;gap:6px;left:auto;right:calc(var(--c-gutter) + 150px);bottom:clamp(54px,8vh,98px)}
+.c-hero .slide-dots i{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.45);transition:width .3s}
+.c-hero .slide-dots i.on{width:24px;background:#fff}
+.c-hero .slide-ctrl{position:absolute;z-index:3;display:flex;gap:8px;right:calc(var(--c-gutter) + 150px);bottom:clamp(14px,3vh,40px);top:auto;left:auto}
+.c-hero .sc-btn{width:40px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font:600 14px/1 var(--body);display:grid;place-items:center;cursor:pointer;padding:0}
+.c-hero .sc-btn:hover{background:#fff;color:var(--green)}
+.c-hero .sc-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (min-width:1000px){.c-hero .hero-slides{left:auto;right:0;width:64%}}
+@media (max-width:999px){
+  .c-hero .hero-slides{position:relative;inset:auto;height:62svh;max-height:560px;width:100%}
+  .c-hero .slide-dots{display:none}
+  .c-hero .slide-ctrl{top:calc(min(62svh,560px) - 150px);bottom:auto;right:auto;left:var(--edge3)}
+}

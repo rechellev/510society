@@ -69,7 +69,7 @@
   };
 
   /* ---------- hero slideshow with controls ---------- */
-  $$('.hero').forEach((hero) => {
+  $$('.hero, .c-hero').forEach((hero) => {
     const slides = $$('.hero-slides .slide', hero), dots = $$('.slide-dots i', hero);
     if (slides.length < 2) { $('.slide-ctrl', hero)?.remove(); return; }
     let i = 0;
