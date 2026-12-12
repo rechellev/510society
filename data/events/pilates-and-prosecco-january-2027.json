@@ -12,5 +12,20 @@
   "access": null,
   "checkout": {
     "embed": false
+  },
+  "campaign": {
+    "image": "pp-arms.jpg",
+    "alt": "A Pilates & Prosecco class on blue mats, arms raised overhead in a bright warehouse",
+    "position": "50% 62%",
+    "color": "#41698F",
+    "ink": "#FFFFFF",
+    "tint": true,
+    "band": "pp-balloons.jpg",
+    "crops": [
+      "pilates-room.jpg",
+      "g-bcc-balloons.jpg",
+      "pp-class.jpg"
+    ],
+    "cropsNote": "From past Pilates & Prosecco classes"
   }
 }

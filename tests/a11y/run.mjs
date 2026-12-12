@@ -128,9 +128,9 @@ for (const [label, path, sel] of [['Events album', 'events.html', '.alb'], ['Rec
 }
 {
   const { page, ctx } = await open(UP);
-  const n = await page.$$eval('.faq summary', (s) => s.length);
-  await page.focus('.faq summary'); await page.keyboard.press('Enter'); const o1 = await page.evaluate(() => document.querySelector('.faq details').open);
-  await page.keyboard.press(' '); const o2 = await page.evaluate(() => document.querySelector('.faq details').open);
+  const n = await page.$$eval('.faq summary, .e-faq summary', (s) => s.length);
+  await page.focus('.faq summary, .e-faq summary'); await page.keyboard.press('Enter'); const o1 = await page.evaluate(() => document.querySelector('.faq details, .e-faq details').open);
+  await page.keyboard.press(' '); const o2 = await page.evaluate(() => document.querySelector('.faq details, .e-faq details').open);
   await page.evaluate(() => scrollTo(0, 2000)); await page.waitForTimeout(250);
   const barShown = await page.evaluate(() => !document.querySelector('[data-ticket-bar]').hidden);
   results.flows.push({ flow: 'Event FAQ accordion (Enter and Space) + ticket bar', pass: n > 0 && o1 && !o2 && barShown, detail: { questions: n, openedWithEnter: o1, closedWithSpace: !o2, ticketBarAfterHero: barShown } });
@@ -183,7 +183,7 @@ for (const [label, path] of ROUTES) {
     const r = await page.evaluate(() => {
       const W = document.documentElement.clientWidth, cut = [];
       for (const el of document.querySelectorAll('main *, .site-header *, footer *')) {
-        const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || el.closest('[aria-hidden="true"],.marquee,.band,.brick,.logo-mq,.spx-rail,.album-rail,.tlh-track,.rm-table-wrap,.table-scroll,.lb-strip,.sr-only,.fx')) continue;
+        const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || el.closest('[aria-hidden="true"],.marquee,.band,.brick,.logo-mq,.spx-rail,.album-rail,.tlh-track,.rm-table-wrap,.c-rail,.table-scroll,.lb-strip,.sr-only,.fx')) continue;
         const rc = el.getBoundingClientRect(); if (!rc.width || !el.childNodes.length) continue;
         const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
         if (hasText && (rc.right > W + 2 || rc.left < -2)) cut.push(`${el.tagName}.${[...el.classList].join('.')} "${el.textContent.trim().slice(0, 30)}"`);
@@ -278,7 +278,7 @@ for (const [label, path] of [...ROUTES.filter(([, p]) => p !== 'one-pager.html')
 // buttons, every state
 {
   const { page, ctx } = await open(UP);
-  const btns = [['.evp-hero .btn-blue', 'Primary button on dark'], ['.evp-sec.blue .btn-blue', 'Primary button on blue'], ['#partner .btn-green', 'Green button on blue'], ['.signup .btn-blue', 'Primary button in form'], ['.evp-toc a', 'Section link'], ['.faq summary', 'FAQ question']];
+  const btns = [['.evp-hero .btn-blue', 'Primary button on dark'], ['.evp-sec.blue .btn-blue', 'Primary button on blue'], ['#partner .btn-green', 'Green button on blue'], ['.signup .btn-blue', 'Primary button in form'], ['.evp-toc a', 'Section link'], ['.faq summary, .e-faq summary', 'FAQ question']];
   for (const [sel, name] of btns) {
     const el = await page.$(sel); if (!el) continue;
     for (const state of ['default', 'hover', 'focus']) {

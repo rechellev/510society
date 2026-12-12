@@ -144,7 +144,7 @@ test('after the event: off upcoming lists, same URL becomes the recap', async ()
   await writeFile(root + 'data/events/pilates-and-prosecco-february-2027.json', JSON.stringify({ sweatpals: 'https://sweatpals.com/event/pilates-prosecco-test/2027-02-13', recap: { summary: 'A full room in Oakland.', photos: ['pk-crowd.jpg'] } }));
   await run(root, state, '2027-02-14T12:00:00Z');
   const page = await read(root, 'events/pilates-and-prosecco-february-2027/index.html');
-  assert.match(page, /The recap/);
+  assert.match(page, /The (<em>)?recap/);
   assert.match(page, /A full room in Oakland/);
   const home = await read(root, 'index.html'), events = await read(root, 'events.html');
   assert.doesNotMatch(home, /data-next-slot>[\s\S]*Pilates &amp; Prosecco[\s\S]*<\/article>\s*<\/div>/);

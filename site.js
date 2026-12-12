@@ -168,10 +168,28 @@
   }
 
   /* ---------- ticket bar: shows once the hero tickets button is off screen ---------- */
-  const bar = $('[data-ticket-bar]'), heroBtns = $('.evp-hero .hero-btns');
-  if (bar && heroBtns && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => { const show = !e.isIntersecting && e.boundingClientRect.top < 0; bar.hidden = !show; document.body.classList.toggle('has-bar', show); }).observe(heroBtns);
+  const bar = $('[data-ticket-bar]'), heroBtns = $('.evp-hero .hero-btns, .e-hero .c-actions');
+  if (bar && heroBtns) {
+    // Show the bar only once the hero's ticket button has scrolled above the viewport.
+    let queued = false;
+    const update = () => { queued = false; const show = heroBtns.getBoundingClientRect().bottom < 0; if (bar.hidden === show) { bar.hidden = !show; document.body.classList.toggle('has-bar', show); } };
+    addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update); update();
   }
+
+
+  /* ---------- upcoming rail (horizontal scroll with buttons) ---------- */
+  $$('[data-rail]').forEach((rail) => {
+    const sec = rail.closest('section'), ctrl = sec && $('[data-rail-ctrl]', sec);
+    if (!ctrl) return;
+    const prev = $('[data-rail-prev]', ctrl), next = $('[data-rail-next]', ctrl);
+    const step = () => { const c = $('.c-card:not(.is-next)', rail) || $('.c-card', rail); return c ? c.getBoundingClientRect().width + 24 : rail.clientWidth * 0.8; };
+    const sync = () => { const over = rail.scrollWidth > rail.clientWidth + 4; ctrl.hidden = !over; prev.disabled = rail.scrollLeft < 4; next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4; };
+    const go = (d) => rail.scrollBy({ left: d * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+    rail.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    addEventListener('resize', sync); sync();
+  });
 
   /* ---------- checkout embed (only where an event turns it on) ---------- */
   $$('[data-sp-embed]').forEach((box) => {

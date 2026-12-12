@@ -57,7 +57,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(
 
 // ---------- email capture ----------
 export const listSignup = ({ id = 'list', heading = 'Get on the list', lede = 'New dates, presales and recaps go to the list first. They sell out fast.', b = '', config, source = '', hLevel = 2, light = false }) => {
-  const props = SERIES.filter((s) => !['Holiday', '510 Originals'].includes(s.name));
+  const props = SERIES.filter((s) => !['Holiday', '510 Originals', 'Wellness Weekend'].includes(s.name));
   return `<form class="signup${light ? ' signup-light' : ''}" data-form="list" data-to="${esc(config.accommodationsEmail)}" action="https://formsubmit.co/${esc(config.accommodationsEmail)}" method="POST" novalidate aria-labelledby="${id}-h">
   <h${hLevel} class="signup-h" id="${id}-h">${esc(heading)}</h${hLevel}>
   <p class="signup-lede">${esc(lede)}</p>
@@ -113,14 +113,36 @@ const emptyUpcoming = (b, config) => `<div class="empty glass"><p class="tag"><i
   <h3>The next one is almost here</h3><p>New dates drop to our list first, and they sell out fast.</p>
   <a class="btn btn-blue" href="#list">Join the list <span class="arr" aria-hidden="true">→</span></a></div>`;
 
+const evImg = (ev) => ev.campaign.image || ev.artwork.src || ev.heroPhoto;
+const isFlyerImg = (ev) => !ev.campaign.image && ev.artwork.isFlyer;
+const shortStatus = (ev) => (ev.status.code === 'on-sale' ? 'On sale' : ev.status.short || ev.status.label);
+
 export const homeUpcoming = (model, b, config) => {
-  const [next, ...rest] = model.upcoming;
-  if (!next) return `<section class="sec light up-next" aria-labelledby="upnext-h"><div class="wrap"><div class="sec-head"><div><p class="eyebrow">Up next</p><h2 class="display h2" id="upnext-h">Your next <em>Saturday</em></h2></div><a class="tlink" href="events.html">Full calendar</a></div>${emptyUpcoming(b, config)}</div></section>`;
-  return `<section class="sec light up-next" aria-labelledby="upnext-h" data-upcoming>
-  <div class="wrap">
-    <div class="sec-head"><div><p class="eyebrow">Up next</p><h2 class="display h2" id="upnext-h">Your next <em>Saturday</em></h2></div><a class="tlink" href="events.html">Full calendar</a></div>
-    <div data-next-slot>${feature(next, b)}</div>
-    ${rest.length ? `<h3 class="sub-h">Also coming up</h3><div class="ev-grid" data-rest>${rest.map((e, i) => card(e, b, i, 4)).join('')}</div>` : ''}
+  const list = model.upcoming;
+  const head = `<header class="c-sec-head"><h2 class="c-display c-h2" id="upnext-h">Your next <em>Saturday</em></h2><div class="c-head-end"><a class="c-link" href="${b}events.html">Full calendar</a>${list.length > 1 ? `<div class="c-rail-ctrl" data-rail-ctrl hidden><button type="button" class="c-rail-btn" data-rail-prev aria-controls="upcoming-rail"><span aria-hidden="true">←</span><span class="sr-only">Previous events</span></button><button type="button" class="c-rail-btn" data-rail-next aria-controls="upcoming-rail"><span aria-hidden="true">→</span><span class="sr-only">More events</span></button></div>` : ''}</div></header>`;
+  if (!list.length) return `<section class="c-upcoming" id="upcoming" aria-labelledby="upnext-h"><div class="c-wrap">${head}<p class="c-empty">New dates drop to our list first, and they sell out fast. <a class="c-link" href="#list">Join the list</a></p></div></section>`;
+  const card = (e, i) => {
+    const img = evImg(e);
+    return `<li class="c-card${i === 0 ? ' is-next' : ''}" style="--ec:${e.campaign.color};--et:${e.campaign.text}" data-end="${esc(e.end || e.start)}"><article aria-labelledby="up-${e.slug}">
+      <a class="c-card-img${isFlyerImg(e) ? ' is-flyer' : e.campaign.tint ? ' is-tint' : ''}" href="${b}${e.path}" tabindex="-1" aria-hidden="true"><img src="${b}${esc(img)}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}" style="object-position:${esc(e.campaign.position)}"></a>
+      <div class="c-card-body">
+        <p class="c-series">${i === 0 ? 'Next up · ' : ''}${esc(e.series.name)}</p>
+        <h3 class="c-display c-h3" id="up-${e.slug}"><a href="${b}${e.path}">${esc(e.title)}</a></h3>
+        ${e.tagline ? `<p class="c-tagline">${esc(e.tagline)}</p>` : ''}
+        <dl class="c-facts">
+          <div><dt>Date</dt><dd>${esc(e.when.date)}</dd></div>
+          <div><dt>Time</dt><dd>${esc(e.when.time)}</dd></div>
+          <div><dt>Venue</dt><dd>${esc(e.where)}</dd></div>
+          <div><dt>Tickets</dt><dd>${esc(e.price.text)}. ${esc(e.status.label)}.</dd></div>
+        </dl>
+        <div class="c-actions">${e.ticket ? ext(e.ticket.href, `${esc(e.ticket.label)}<span class="sr-only"> for ${esc(e.title)}</span>`, 'c-btn') : ''}<a class="c-link" href="${b}${e.path}">Event details<span class="sr-only">: ${esc(e.title)}</span></a></div>
+      </div>
+    </article></li>`;
+  };
+  return `<section class="c-upcoming" id="upcoming" aria-labelledby="upnext-h" data-upcoming>
+  <div class="c-wrap">${head}</div>
+  <div class="c-rail" id="upcoming-rail" data-rail tabindex="0" role="region" aria-label="Upcoming events. Scroll sideways to see more.">
+    <ol class="c-rail-list" data-next-slot>${list.map(card).join('')}</ol>
   </div>
 </section>`;
 };
@@ -179,119 +201,146 @@ const tierBlock = (ev, tier, now, h = 3) => {
 </article>`;
 };
 
+const tierClub = (ev, tier, now) => {
+  const at = ev.salesStart && new Date(ev.salesStart) > new Date(now) ? ev.salesStart : now;
+  const cur = priceAt(tier, at);
+  const sched = ev.phase === 'upcoming' ? priceSchedule(tier, ev.salesStart, ev.start, now) : [];
+  const desc = stripEmoji(tier.description || '').replace(/\s*[—–]\s*/g, ', ').trim();
+  const listy = /^(VIP includes|Your ticket includes|Each ticket includes|Includes)/i.test(desc) || /\bincludes?:/i.test(desc);
+  const includes = tier.includes || (desc && listy ? desc.replace(/^(VIP includes|Your ticket includes|Each ticket includes|Includes):?\s*/i, '').split(/,\s*(?:and\s+)?/).map((x) => x.replace(/[.!]+$/, '').trim()).filter((x) => x.length > 2 && x.length < 90) : []);
+  return `<div class="e-tier">
+    <h3>${esc(tier.name)}</h3>
+    ${ev.price.tbd ? '<p class="e-tier-price"><small>Price announced when tickets go live</small></p>' : `<p class="e-tier-price">${money(cur.price)}${cur.label ? `<small>${esc(cur.label)}${ev.status.code === 'presale' ? ' price when sales open' : ''}</small>` : ''}</p>`}
+    ${!includes.length && desc ? `<p>${esc(desc)}</p>` : ''}
+    ${includes.length ? `<ul>${includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${tier.note ? `<p class="e-fine">${esc(tier.note)}</p>` : ''}
+    ${sched.length > 1 && !ev.price.tbd ? `<table class="e-price-table"><caption>${esc(tier.name)} pricing schedule (Pacific Time)</caption><thead><tr><th scope="col">Price window</th><th scope="col">Dates</th><th scope="col">Price</th></tr></thead><tbody>${sched.map((r) => `<tr><th scope="row">${esc(r.name)}</th><td>${esc(shortDate(r.start))}, ${esc(time(r.start))} to ${esc(shortDate(r.end))}, ${esc(time(r.end))}</td><td>${money(r.price)}</td></tr>`).join('')}</tbody></table>` : ''}
+  </div>`;
+};
+
 export function eventPage(ev, ctx) {
-  const { config, now, b = '../../', alts, model } = ctx;
+  const { config, now, b = '../../' } = ctx;
   const canonical = `${config.siteUrl}${ev.path}`;
-  const img = `${config.siteUrl}${ev.artwork.src}`;
+  const shareImg = `${config.siteUrl}${ev.campaign.image || ev.artwork.src}`;
   const past = ev.phase === 'past';
   const canceled = ev.status.code === 'canceled';
   const t = ev.ticket;
+  const c = ev.campaign;
   const desc = `${ev.title}: ${ev.when.date}, ${ev.when.time}, ${ev.venue.announced ? ev.where : ev.venue.city || 'Bay Area'}. ${past ? 'Recap and photos' : ev.status.label} from 510 Society.`;
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'Event', name: ev.title, startDate: ev.start, endDate: ev.end || undefined,
     eventStatus: `https://schema.org/${canceled ? 'EventCancelled' : ev.status.code === 'postponed' ? 'EventPostponed' : 'EventScheduled'}`,
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: { '@type': 'Place', name: ev.venue.name || ev.venue.city || 'Bay Area', address: ev.venue.address || ev.venue.city || 'Bay Area, CA' },
-    image: [img], description: ev.summary, organizer: { '@type': 'Organization', name: '510 Society', url: config.siteUrl },
+    image: [shareImg], description: ev.summary, organizer: { '@type': 'Organization', name: '510 Society', url: config.siteUrl },
     offers: ev.price.amount ? { '@type': 'Offer', url: ev.url, price: (ev.price.amount / 100).toFixed(2), priceCurrency: 'USD', availability: `https://schema.org/${ev.status.code === 'sold-out' ? 'SoldOut' : ev.status.code === 'presale' ? 'PreOrder' : 'InStock'}` } : undefined,
   };
-  const btn = t ? ext(t.href, `${esc(t.label)} <span class="arr" aria-hidden="true">→</span>`, `btn ${t.primary ? 'btn-blue' : 'btn-glass'} btn-lg`) : '';
-  const sections = [];
-  const toc = [];
-  const sec = (id, title, body, cls = '') => { toc.push([id, title]); sections.push(`<section class="evp-sec ${cls}" id="${id}" aria-labelledby="${id}-h"><div class="wrap">${body.replace('%H%', `<h2 class="display h2" id="${id}-h">${title}</h2>`)}</div></section>`); };
+  const btn = t ? ext(t.href, `${esc(t.label)}<span class="sr-only"> for ${esc(ev.title)}</span>`, 'c-btn') : '';
+  const where = ev.where;
+  const typeHero = !c.image;
+  const flyer = ev.artwork.isFlyer ? ev.artwork : null;
 
-  // Status notices
-  const notice = canceled ? `<div class="evp-notice is-canceled" role="note"><strong>This event is canceled.</strong> If you bought a ticket, SweatPals will contact you about your order. Questions? <a href="mailto:${config.accommodationsEmail}">${config.accommodationsEmail}</a></div>`
-    : ev.status.code === 'postponed' ? `<div class="evp-notice" role="note"><strong>This event is postponed.</strong> New details will appear here as soon as they are on SweatPals.</div>`
-    : ev.status.code === 'sold-out' ? `<div class="evp-notice" role="note"><strong>Sold out.</strong> ${ev.waitlist ? 'Join the waitlist on SweatPals and we will let you know if a spot opens.' : 'Join the list to hear about the next one first.'}</div>`
-    : ev.status.code === 'presale' ? `<div class="evp-notice is-presale" role="note"><strong>Tickets go on sale ${esc(longDate(ev.salesStart))} at ${esc(time(ev.salesStart))} PT.</strong> ${ev.presaleList ? 'Sign up on SweatPals for presale access.' : ''}</div>` : '';
+  const notice = canceled ? `<p class="e-notice" role="note"><strong>This event is canceled.</strong> If you bought a ticket, SweatPals will contact you about your order. Questions? <a href="mailto:${config.accommodationsEmail}">${config.accommodationsEmail}</a></p>`
+    : ev.status.code === 'postponed' ? `<p class="e-notice" role="note"><strong>This event is postponed.</strong> New details will appear here as soon as they are on SweatPals.</p>`
+    : ev.status.code === 'sold-out' ? `<p class="e-notice" role="note"><strong>Sold out.</strong> ${ev.waitlist ? 'Join the waitlist on SweatPals and we will let you know if a spot opens.' : 'Join the list to hear about the next one first.'}</p>`
+    : ev.status.code === 'presale' ? `<p class="e-notice" role="note"><strong>Tickets go on sale ${esc(longDate(ev.salesStart))} at ${esc(time(ev.salesStart))} PT.</strong> ${ev.presaleList ? 'Sign up on SweatPals for presale access.' : ''}</p>` : '';
 
-  // About / experience
-  const aboutBody = ev.descriptionHtml || `<p>The full lineup for this date is on its way to SweatPals and will appear here automatically. Here is what a ${esc(ev.series.name)} usually looks like:</p><p>${esc(ev.series.blurb)}</p>`;
-  sec('about', past ? 'How it went' : 'What to expect', `<div class="evp-two"><div>%H%<div class="prose">${past && ev.recap?.summary ? `<p>${esc(ev.recap.summary)}</p>` : aboutBody}</div></div>
-  <aside class="evp-series" style="--sc:${ev.series.color}" aria-label="About ${esc(ev.series.name)}"><img src="${b}${ev.series.ball}" alt="" width="64" height="64"><p class="eyebrow">The series</p><p class="evp-series-n">${esc(ev.series.name)}</p><p>${esc(ev.series.blurb)}</p><a class="tlink" href="${b}events.html">More 510 events</a></aside></div>`, 'light');
-
-  // Recap (past)
-  if (past) {
-    const photos = ev.recap?.photos || [];
-    const stats = [ev.going ? [ev.going.toLocaleString('en-US'), 'guests RSVPed on SweatPals'] : null, ev.sponsors.length ? [String(ev.sponsors.length), ev.sponsors.length === 1 ? 'brand partner' : 'brand partners'] : null, ...(ev.recap?.stats || []).map((s) => [s.value, s.label])].filter(Boolean);
-    sec('recap', 'The recap', `%H%${stats.length ? `<ul class="recap-stats">${stats.map(([v, l]) => `<li><b>${esc(v)}</b><span>${esc(l)}</span></li>`).join('')}</ul>` : ''}
-    ${photos.length ? `<h3 class="sub-h" id="album-h">Photo album <span class="count">(${photos.length} photos)</span></h3><p class="hint">Select a photo to open it larger. Use the arrow keys to move between photos and Escape to close.</p><ul class="photo-grid" aria-labelledby="album-h">${photos.map((p, i) => `<li><button type="button" class="photo-btn" data-album="recap" data-index="${i}" aria-label="Open photo ${i + 1} of ${photos.length}: ${esc(p.alt)}"><img src="${b}${esc(p.src)}" alt="" loading="lazy"></button></li>`).join('')}</ul><script type="application/json" id="album-recap">${JSON.stringify({ title: `${ev.title} photo album`, photos: photos.map((p) => ({ src: b + p.src, alt: p.alt })) }).replace(/</g, '\\u003c')}</script>` : '<p>Photos from this edition are coming soon.</p>'}`, 'light');
-  }
-
-  // Tickets
-  if (!past && !canceled && ev.tiers.length) {
-    const vip = ev.tiers.length > 1;
-    sec('tickets', vip ? 'Tickets: GA or VIP' : 'Tickets', `%H%<p class="lede">${esc(ev.price.text)}. ${esc(ev.status.label)}. Tickets are sold on SweatPals${t?.checkout ? ' and this button takes you straight to checkout for this date' : ''}.</p>
-    <div class="tier-grid">${ev.tiers.map((tier) => tierBlock(ev, tier, now)).join('')}</div>
-    <div class="hero-btns">${btn}${t?.checkout ? ext(ev.url, 'Continue on SweatPals', 'tlink') : ''}</div>
-    ${ev.refundPolicy === 'no-refunds' ? '<p class="fine">All sales are final. Tickets are non-refundable.</p>' : ''}
-    ${ev.checkout.embed && t?.checkout ? `<div class="embed-wrap"><h3 class="sub-h" id="embed-h">Buy without leaving this page</h3><p class="hint">The SweatPals checkout opens in a dialog. If it does not work with your browser or screen reader, use <a href="${esc(t.href)}">Continue on SweatPals</a> instead.</p><div class="sp-embed" data-sp-embed="${esc(ev.checkout.embedSrc)}"></div></div>` : ''}`, 'blue');
-  }
-  // Past pricing summary for the record
-  if (past && ev.tiers.length > 1) sec('tickets', 'How tickets worked', `%H%<div class="tier-grid">${ev.tiers.map((tier) => tierBlock(ev, tier, now)).join('')}</div>`);
-
-  if (ev.schedule.length) sec('schedule', 'The schedule', `%H%<ol class="sched">${ev.schedule.map((s) => `<li><span class="sched-t">${esc(s.time)}</span><div><p class="sched-n">${esc(s.item)}</p>${s.detail ? `<p>${esc(s.detail)}</p>` : ''}</div></li>`).join('')}</ol>`);
-  if (ev.lineup.length) sec('lineup', 'Who’s leading', `%H%<ul class="lineup">${ev.lineup.map((l) => `<li>${l.photo ? `<img src="${b}${esc(l.photo)}" alt="" width="120" height="120">` : ''}<p class="lu-role">${esc(l.role)}</p><p class="lu-name">${l.url ? `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}<span class="sr-only"> (opens in a new tab)</span></a>` : esc(l.name)}</p></li>`).join('')}</ul>`);
-  if (ev.sponsors.length) sec('partners', past ? 'The partners who made it' : 'Partners', `%H%<ul class="sponsors">${ev.sponsors.map((s) => `<li><p class="sp-n">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}<span class="sr-only"> (opens in a new tab)</span></a>` : esc(s.name)}</p>${s.what ? `<p class="sp-w">${esc(s.what)}</p>` : ''}</li>`).join('')}</ul>`);
-
-  // Venue & access (always: accommodations contact)
-  const a = ev.access;
-  sec('venue', 'Venue and access', `%H%<div class="evp-two"><dl class="facts-list big">
-      <div><dt>Venue</dt><dd>${esc(ev.venue.announced ? (ev.venue.name || 'Address') : 'To be announced')}</dd></div>
-      <div><dt>Address</dt><dd>${ev.venue.announced ? `${esc(ev.venue.address || ev.venue.name)}${ev.venue.lat ? ` <a class="tlink" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(ev.venue.raw || ev.where)}" target="_blank" rel="noopener">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>` : ''}` : `${esc(ev.venue.city || 'Bay Area')}. The exact location is shared closer to the date.`}</dd></div>
-      ${a?.items?.length ? a.items.map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('') : ''}
-    </dl>
-    <div class="access-box">
-      <h3>Access and accommodations</h3>
-      ${a?.verified ? `<p class="access-verified">Access details checked with the venue on ${esc(a.verified)}.</p>` : '<p>Step-free access, restrooms and parking details for this venue are being confirmed and will be posted here.</p>'}
-      <p>Need an accommodation, a quiet spot, a seat or a support person? Email <a href="mailto:${config.accommodationsEmail}?subject=${encodeURIComponent('Accommodation request: ' + ev.title + ', ' + ev.when.short)}">${config.accommodationsEmail}</a> and tell us what would help.</p>
-    </div></div>`, 'light');
-
-  if (ev.faq.length) sec('faq', 'Before you book', `%H%<div class="faq">${ev.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="faq-a"><p>${f.email ? esc(f.a).replace(esc(f.email), `<a href="mailto:${f.email}">${f.email}</a>`) : esc(f.a)}</p></div></details>`).join('')}</div>`);
-
-  // Partner pitch on every edition
-  sec('partner', 'Bring your brand to this event', `<div class="evp-two">%H%<div><p class="lede">Put your product in guests’ hands at ${esc(ev.series.name)}. Sampling, a bar, the mats, the goodie bags: we design the moment around your brand and send the recap after.</p><div class="hero-btns"><a class="btn btn-green" href="${b}partners.html?event=${encodeURIComponent(ev.title + ', ' + ev.when.short)}#connect">Start a partner inquiry <span class="arr" aria-hidden="true">→</span></a><a class="tlink" href="${b}partners.html">See the 2027 season</a></div></div></div>`, 'blue');
-
-  const next = ev.nextInSeries;
-  const closing = past
-    ? `${next ? `<p class="eyebrow">Next ${esc(ev.series.name)}</p><h2 class="display h1">Catch the <em class="acc lime">next one</em></h2><p class="lede">${esc(next.title)}: ${esc(next.when.date)}.</p><div class="hero-btns center"><a class="btn btn-blue" href="${b}${next.path}">See ${esc(next.title)} <span class="arr" aria-hidden="true">→</span></a></div>` : `<h2 class="display h1">Get the <em class="acc lime">next date</em> first</h2>`}`
-    : `<p class="eyebrow">${esc(ev.when.short)} · ${esc(ev.whereShort)}</p><h2 class="display h1">See you <em class="acc lime">there</em></h2>${t ? `<div class="hero-btns center">${btn}</div>` : ''}`;
-
-  const heroImg = ev.artwork.isFlyer ? `<figure class="evp-art"><img src="${b}${esc(ev.artwork.src)}" alt="${esc(ev.artwork.alt)}" width="540" height="720"></figure>` : `<figure class="evp-art is-photo"><img src="${b}${esc(ev.artwork.src)}" alt="${esc(ev.artwork.alt)}"></figure>`;
-
-  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: img, imageAlt: ev.artwork.alt, jsonld })}
-<body class="evp ${past ? 'is-past' : ''}" style="--sc:${ev.series.color}">
-${navHtml(b, 'events')}
-<main id="main" tabindex="-1">
-<section class="evp-hero" aria-labelledby="evp-title">
-  <div class="evp-hero-bg" style="background-image:url('${b}${esc(ev.heroPhoto)}')" aria-hidden="true"></div>
-  <div class="wrap evp-hero-grid">
-    <div class="evp-hero-copy">
-      <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="${b}events.html">Events</a></li><li><a href="${b}${ev.path}" aria-current="page">${esc(ev.title)}</a></li></ol></nav>
-      <p class="eyebrow">510 Society presents</p>
-      <h1 class="display h1 evp-title" id="evp-title">${esc(ev.title)}</h1>
-      ${ev.tagline ? `<p class="evp-tagline">${esc(ev.tagline)}</p>` : ''}
-      ${statusTag(ev)}
-      <dl class="evp-facts">
+  const panel = `<div class="e-hero-panel">
+      <nav class="e-crumbs" aria-label="Breadcrumb"><ol><li><a href="${b}events.html">Events</a></li><li><a href="${b}${ev.path}" aria-current="page">${esc(ev.title)}</a></li></ol></nav>
+      <p class="e-presents">510 Society presents</p>
+      <h1 class="c-display e-title" id="evp-title">${esc(ev.title)}</h1>
+      ${ev.tagline ? `<p class="e-tag">${esc(ev.tagline)}</p>` : ''}
+      <p class="e-status"><i aria-hidden="true"></i>${esc(past ? 'Past event' : ev.status.label)}</p>
+      <dl class="e-info">
         <div><dt>Date</dt><dd>${esc(ev.when.date)}</dd></div>
         <div><dt>Time</dt><dd>${esc(ev.when.time)}</dd></div>
-        <div><dt>Venue</dt><dd>${esc(ev.where)}</dd></div>
-        <div><dt>Tickets</dt><dd>${past ? 'This event has ended' : canceled ? 'Canceled' : `${esc(ev.price.text)} · ${esc(ev.status.label)}`}</dd></div>
+        <div><dt>Venue</dt><dd>${esc(where)}</dd></div>
+        <div><dt>Tickets</dt><dd>${past ? 'This event has ended' : canceled ? 'Canceled' : esc(ev.price.text)}</dd></div>
       </dl>
-      <div class="hero-btns">${past ? `<a class="btn btn-blue" href="#recap">See the recap <span class="arr" aria-hidden="true">→</span></a>` : btn}${!past && !canceled && ev.tiers.length ? '<a class="tlink" href="#tickets">See ticket options</a>' : ''}${!past && !canceled ? `<a class="tlink" href="event.ics" download>Add to calendar<span class="sr-only"> (downloads a calendar file)</span></a>` : ''}</div>
-      ${t && !past ? '<p class="fine on-dark">Tickets are sold securely on SweatPals.</p>' : ''}
+      <div class="c-actions">${past ? `<a class="c-btn" href="#recap">See the recap</a>` : btn}${!past && !canceled && ev.tiers.length ? '<a class="c-link" href="#tickets">See ticket options</a>' : ''}${!past && !canceled ? `<a class="c-link" href="event.ics" download>Add to calendar<span class="sr-only"> (downloads a calendar file)</span></a>` : ''}</div>
+      ${t && !past ? `<p class="e-note">Tickets are sold securely on SweatPals. ${ev.url ? `<a class="c-link" href="${esc(ev.url)}" target="_blank" rel="noopener">Continue on SweatPals<span class="sr-only"> (opens in a new tab)</span></a>` : ''}</p>` : ''}
+    </div>`;
+  const hero = typeHero
+    ? `<header class="e-hero is-type" style="--ec:${c.color};--eink:${c.ink};--et:${c.text}" aria-labelledby="evp-title">${panel}${flyer ? `<div class="e-hero-flyer"><figure><img src="${b}${esc(flyer.src)}" alt="${esc(flyer.alt)}" width="540" height="675"></figure></div>` : ''}</header>`
+    : `<header class="e-hero" style="--ec:${c.color};--eink:${c.ink};--et:${c.text}" aria-labelledby="evp-title"><div class="e-hero-img${c.tint ? ' is-tint' : ''}"><img src="${b}${esc(c.image)}" alt="${esc(c.alt)}" style="object-position:${esc(c.position)}" fetchpriority="high"></div>${panel}</header>`;
+
+  const S = [];
+  // About + key facts
+  const aboutBody = past && ev.recap?.summary ? `<p>${esc(ev.recap.summary)}</p>` : ev.descriptionHtml || `<p>The full lineup for this date is on its way to SweatPals and will appear here automatically. Here is what a ${esc(ev.series.name)} usually looks like:</p><p>${esc(ev.series.blurb)}</p>`;
+  S.push(`<section class="e-sec" id="about" aria-labelledby="about-h"><div class="c-wrap e-split">
+    <div><h2 class="c-display c-h2" id="about-h">${past ? 'How it <em>went</em>' : 'What to <em>expect</em>'}</h2><div class="e-prose">${aboutBody}</div></div>
+    <aside class="e-series" aria-label="About ${esc(ev.series.name)}"><p class="c-kicker">The series</p><p class="e-series-n">${esc(ev.series.name)}</p><p>${esc(ev.series.blurb)}</p><a class="c-link" href="${b}events.html">More 510 events</a></aside>
+  </div></section>`);
+
+  if (c.band) S.push(`<figure class="e-band${c.tint ? ' is-tint' : ''}" style="--ec:${c.color}"><img src="${b}${esc(c.band)}" alt="${esc(ctx.alts?.[c.band] || '')}" loading="lazy"></figure>`);
+
+  if (past) {
+    const photos = ev.recap?.photos || [];
+    const stats = [ev.going ? [ev.going.toLocaleString('en-US'), 'guests RSVPed on SweatPals'] : null, ev.sponsors.length ? [String(ev.sponsors.length), ev.sponsors.length === 1 ? 'brand partner' : 'brand partners'] : null, ...(ev.recap?.stats || []).map((x) => [x.value, x.label])].filter(Boolean);
+    S.push(`<section class="e-sec" id="recap" aria-labelledby="recap-h"><div class="c-wrap">
+      <div class="e-sec-head"><h2 class="c-display c-h2" id="recap-h">The <em>recap</em></h2></div>
+      ${stats.length ? `<ul class="e-stats">${stats.map(([v, l]) => `<li><b>${esc(v)}</b><span>${esc(l)}</span></li>`).join('')}</ul>` : ''}
+      ${photos.length ? `<h3 class="e-album-h" id="album-h">Photo album <span class="count">(${photos.length} photos)</span></h3><p class="e-fine">Select a photo to open it larger. Use the arrow keys to move between photos and Escape to close.</p><ul class="e-photos" aria-labelledby="album-h">${photos.map((p, i) => `<li><button type="button" class="photo-btn" data-album="recap" data-index="${i}" aria-label="Open photo ${i + 1} of ${photos.length}: ${esc(p.alt)}"><img src="${b}${esc(p.src)}" alt="" loading="lazy"></button></li>`).join('')}</ul><script type="application/json" id="album-recap">${JSON.stringify({ title: `${ev.title} photo album`, photos: photos.map((p) => ({ src: b + p.src, alt: p.alt })) }).replace(/</g, '\\u003c')}</script>` : '<p>Photos from this edition are coming soon.</p>'}
+    </div></section>`);
+  }
+
+  if (!past && !canceled && ev.tiers.length) {
+    S.push(`<section class="e-sec" id="tickets" aria-labelledby="tickets-h" style="--ec:${c.color};--et:${c.text}"><div class="c-wrap">
+      <div class="e-sec-head"><h2 class="c-display c-h2" id="tickets-h">${ev.tiers.length > 1 ? 'Tickets: GA or <em>VIP</em>' : '<em>Tickets</em>'}</h2></div>
+      <p class="c-lede">${esc(ev.price.text)}. ${esc(ev.status.label)}. Tickets are sold on SweatPals${t?.checkout ? ' and this button takes you straight to checkout for this date' : ''}.</p>
+      <div class="e-tickets">${ev.tiers.map((tier) => tierClub(ev, tier, now)).join('')}</div>
+      <div class="e-ticket-cta">${btn}${t?.checkout ? ext(ev.url, 'Continue on SweatPals', 'c-link') : ''}</div>
+      ${ev.refundPolicy === 'no-refunds' ? '<p class="e-fine">All sales are final. Tickets are non-refundable.</p>' : ''}
+      ${ev.checkout.embed && t?.checkout ? `<div class="sp-embed" data-sp-embed="${esc(ev.checkout.embedSrc)}"></div>` : ''}
+    </div></section>`);
+  }
+
+  if (c.crops.length || (flyer && !typeHero)) {
+    const crops = c.crops.slice(0, 3);
+    S.push(`<section class="e-sec e-sec-crops" aria-label="${esc(c.cropsNote || 'Photos')}"><div class="c-wrap">
+      ${c.cropsNote ? `<p class="e-fine e-crops-note">${esc(c.cropsNote)}</p>` : ''}
+      <div class="e-crops">${crops.map((p) => `<figure><img src="${b}${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"></figure>`).join('')}${flyer && !typeHero && crops.length < 3 ? `<figure><img src="${b}${esc(flyer.src)}" alt="${esc(flyer.alt)}" loading="lazy"></figure>` : ''}</div>
+      ${flyer && !typeHero && crops.length >= 3 ? `<p class="e-crops-note"><a class="c-link" href="${b}${esc(flyer.src)}">View the official flyer<span class="sr-only"> (image)</span></a></p>` : ''}
+    </div></section>`);
+  }
+
+  if (ev.schedule.length) S.push(`<section class="e-sec" id="schedule" aria-labelledby="sched-h"><div class="c-wrap"><div class="e-sec-head"><h2 class="c-display c-h2" id="sched-h">The <em>schedule</em></h2></div><dl class="e-keyfacts">${ev.schedule.map((x) => `<div><dt>${esc(x.time)}</dt><dd>${esc(x.item)}${x.detail ? `<br><span class="e-fine">${esc(x.detail)}</span>` : ''}</dd></div>`).join('')}</dl></div></section>`);
+  if (ev.lineup.length) S.push(`<section class="e-sec" id="lineup" aria-labelledby="lineup-h"><div class="c-wrap"><div class="e-sec-head"><h2 class="c-display c-h2" id="lineup-h">Who’s <em>leading</em></h2></div><ul class="e-partners">${ev.lineup.map((l) => `<li><span>${esc(l.role)}</span><b>${esc(l.name)}</b></li>`).join('')}</ul></div></section>`);
+  if (ev.sponsors.length) S.push(`<section class="e-sec" id="partners" aria-labelledby="partners-h"><div class="c-wrap"><div class="e-sec-head"><h2 class="c-display c-h2" id="partners-h">${past ? 'The <em>partners</em>' : '<em>Partners</em>'}</h2></div><ul class="e-partners">${ev.sponsors.map((x) => `<li><b>${x.url ? `<a class="c-link" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}<span class="sr-only"> (opens in a new tab)</span></a>` : esc(x.name)}</b>${x.what ? `<span>${esc(x.what)}</span>` : ''}</li>`).join('')}</ul></div></section>`);
+
+  const a = ev.access;
+  S.push(`<section class="e-sec" id="venue" aria-labelledby="venue-h"><div class="c-wrap e-split">
+    <div><div class="e-sec-head"><h2 class="c-display c-h2" id="venue-h">Venue and <em>access</em></h2></div>
+    <dl class="e-keyfacts">
+      <div><dt>Venue</dt><dd>${esc(ev.venue.announced ? (ev.venue.name || 'Address') : 'To be announced')}</dd></div>
+      <div><dt>Address</dt><dd>${ev.venue.announced ? `${esc(ev.venue.address || ev.venue.name)}${ev.venue.lat ? `<br><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(ev.venue.raw || ev.where)}" target="_blank" rel="noopener">Open in Google Maps<span class="sr-only"> (opens in a new tab)</span></a>` : ''}` : `${esc(ev.venue.city || 'Bay Area')}. The exact location is shared closer to the date.`}</dd></div>
+      ${a?.items?.length ? a.items.map((x) => `<div><dt>${esc(x.label)}</dt><dd>${esc(x.value)}</dd></div>`).join('') : ''}
+    </dl></div>
+    <div class="e-access"><h3>Access and accommodations</h3>
+      ${a?.verified ? `<p><strong>Checked with the venue ${esc(a.verified)}.</strong></p>` : '<p>Step-free access, restrooms and parking details for this venue are being confirmed and will be posted here.</p>'}
+      <p>Need an accommodation, a quiet spot, a seat or a support person? Email <a href="mailto:${config.accommodationsEmail}?subject=${encodeURIComponent('Accommodation request: ' + ev.title + ', ' + ev.when.short)}">${config.accommodationsEmail}</a> and tell us what would help.</p>
     </div>
-    ${heroImg}
-  </div>
-</section>
-${notice ? `<div class="wrap">${notice}</div>` : ''}
-${toc.length > 2 ? `<nav class="evp-toc wrap" aria-label="On this page"><ul>${toc.map(([id, title]) => `<li><a href="#${id}">${title.replace(/<[^>]+>/g, '')}</a></li>`).join('')}</ul></nav>` : ''}
-${sections.join('\n')}
-<section class="evp-sec evp-list" aria-labelledby="list-h"><div class="wrap">${listSignup({ b, config, source: ev.title, heading: past ? 'Never miss another one' : 'Get on the list', lede: past ? `Hear about the next ${ev.series.name} before anyone else.` : 'Presales, new dates and recaps go to the list first.' })}</div></section>
-<section class="cta"><div class="bg" style="background-image:url('${b}${esc(ev.heroPhoto)}')" aria-hidden="true"></div><div class="wrap">${closing}</div></section>
+  </div></section>`);
+
+  if (ev.faq.length) S.push(`<section class="e-sec" id="faq" aria-labelledby="faq-h"><div class="c-wrap"><div class="e-sec-head"><h2 class="c-display c-h2" id="faq-h">Before you <em>book</em></h2></div><div class="e-faq">${ev.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="a"><p>${f.email ? esc(f.a).replace(esc(f.email), `<a href="mailto:${f.email}">${f.email}</a>`) : esc(f.a)}</p></div></details>`).join('')}</div></div></section>`);
+
+  const nxt = ev.nextInSeries;
+  const closing = past
+    ? `${nxt ? `<p class="c-kicker">Next ${esc(ev.series.name)}</p><h2 class="c-display c-h2" id="close-h">Catch the <em>next one</em></h2><p class="c-lede">${esc(nxt.title)}: ${esc(nxt.when.date)}.</p><div class="c-actions"><a class="c-btn" href="${b}${nxt.path}">See ${esc(nxt.title)}</a></div>` : `<h2 class="c-display c-h2" id="close-h">Get the <em>next date</em> first</h2>`}`
+    : `<p class="c-kicker">${esc(ev.when.short)} · ${esc(ev.whereShort)}</p><h2 class="c-display c-h2" id="close-h">See you <em>there</em></h2>${t ? `<div class="c-actions">${btn}</div>` : ''}`;
+  S.push(`<section class="e-close" aria-labelledby="close-h"><div class="c-wrap">${closing}</div></section>`);
+  S.push(`<section class="e-pitch" id="partner" aria-labelledby="pitch-h"><div class="c-wrap e-split"><h2 class="c-display c-h2" id="pitch-h">Bring your brand to <em>this event</em></h2><div><p class="c-lede">Put your product in guests’ hands at ${esc(ev.series.name)}. Sampling, a bar, the mats, the goodie bags: we design the moment around your brand and send the recap after.</p><div class="c-actions"><a class="c-btn" href="${b}partners.html?event=${encodeURIComponent(ev.title + ', ' + ev.when.short)}#connect">Start a partner inquiry</a><a class="c-link" href="${b}partners.html">See the 2027 season</a></div></div></div></section>`);
+  S.push(`<section class="e-list" aria-labelledby="list-h"><div class="c-wrap">${listSignup({ b, config, source: ev.title, light: true, heading: past ? 'Never miss another one' : 'Get on the list', lede: past ? `Hear about the next ${ev.series.name} before anyone else.` : 'Presales, new dates and recaps go to the list first.' })}</div></section>`);
+
+  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css">', '<link rel="stylesheet" href="' + b + 'site.css">\n<link rel="stylesheet" href="' + b + 'club.css">')}
+<body class="club club-nav evp ${past ? 'is-past' : ''}${/^#(0|1|2)/i.test(c.ink) ? ' ink-dark' : ''}" style="--ec:${c.color};--et:${c.text}">
+${navHtml(b, 'events')}
+<main id="main" tabindex="-1">
+${hero}
+${notice}
+${S.join('\n')}
 </main>
-${t && !past ? `<aside class="ticket-bar" aria-label="Tickets for ${esc(ev.title)}" data-ticket-bar hidden><div class="tb-in"><p class="tb-t"><span class="tb-name">${esc(ev.title)}</span><span class="tb-meta">${esc(ev.when.short)} · ${esc(ev.price.short)} · ${esc(ev.status.short || ev.status.label)}</span></p>${ext(t.href, `${esc(t.label)} <span class="arr" aria-hidden="true">→</span>`, `btn ${t.primary ? 'btn-blue' : 'btn-glass'} btn-sm`)}</div></aside>` : ''}
+${t && !past ? `<aside class="ticket-bar" aria-label="Tickets for ${esc(ev.title)}" data-ticket-bar hidden><div class="tb-in"><p class="tb-t"><span class="tb-name">${esc(ev.title)}</span><span class="tb-meta">${esc(ev.when.short)} · ${esc(ev.price.short)} · ${esc(ev.status.short || ev.status.label)}</span></p>${ext(t.href, `${esc(t.label)}`, 'btn btn-blue btn-sm')}</div></aside>` : ''}
 ${footerHtml(b, config)}
 <script src="${b}site.js"></script>
 </body>
