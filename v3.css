@@ -383,3 +383,19 @@ body.home-club .display em,body.home-club .c-display em,body.club .c-display em,
 .home-club .marquee::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0));pointer-events:none}
 .home-club .marquee .mq-item{text-shadow:0 1px 0 rgba(255,255,255,.45),0 2px 6px rgba(15,44,34,.18)}
 .home-club .marquee .mq-ic svg{filter:drop-shadow(0 2px 3px rgba(15,44,34,.3))}
+
+/* lighter header overlay: a short fade from the green into the photo, nothing over the people */
+@media (min-width:1000px){
+  .c-hero-shade{background:linear-gradient(90deg,var(--green) 0%,rgba(20,56,43,.55) 7%,rgba(20,56,43,0) 20%),linear-gradient(180deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,0) 14%)!important}
+}
+@media (max-width:999px){
+  .c-hero-shade{background:linear-gradient(0deg,var(--green) 0%,rgba(20,56,43,.35) 14%,rgba(0,0,0,0) 30%),linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,0) 18%)!important}
+}
+.c-hero::after{height:12%!important}
+
+/* logomania print: the 510 step-and-repeat, faint and fading in and out, only behind picture-led sections */
+.home-club .fx-sec,.home-club .band,.home-club .gal-sec,.home-club .c-past,.home-club .c-slides{position:relative;isolation:isolate}
+.home-club .fx-sec::before,.home-club .band::before,.home-club .gal-sec::before,.home-club .c-past::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('logomania.png') center/900px auto repeat;opacity:.06;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%)}
+.home-club .band::before{opacity:.05}
+@media (max-width:760px){.home-club .fx-sec::before,.home-club .band::before,.home-club .gal-sec::before,.home-club .c-past::before{background-size:560px auto}}
+body.home-club section.gal-sec .gal-head h2.display em.acc{background-image:var(--hl-g)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
