@@ -124,7 +124,7 @@ export const homeUpcoming = (model, b, config) => {
   const card = (e, i) => {
     const img = evImg(e);
     return `<li class="c-card${i === 0 ? ' is-next' : ''}" style="--ec:${e.campaign.color};--et:${e.campaign.text}" data-end="${esc(e.end || e.start)}"><article aria-labelledby="up-${e.slug}">
-      <a class="c-card-img${isFlyerImg(e) ? ' is-flyer' : e.campaign.tint ? ' is-tint' : ''}" href="${b}${e.path}" tabindex="-1" aria-hidden="true"><img src="${b}${esc(img)}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}" style="object-position:${esc(e.campaign.position)}"></a>
+      <a class="c-card-img${isFlyerImg(e) ? ' is-flyer' : e.campaign.tint ? ' is-tint' : ''}" href="${b}${e.path}" tabindex="-1" aria-hidden="true">${isFlyerImg(e) ? `<span class="c-card-blur" style="background-image:url('${b}${esc(img)}')"></span>` : ''}<img src="${b}${esc(img)}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}" style="object-position:${esc(e.campaign.position)}"></a>
       <div class="c-card-body">
         <p class="c-series">${i === 0 ? 'Next up · ' : ''}${esc(e.series.name)}</p>
         <h3 class="c-display c-h3" id="up-${e.slug}"><a href="${b}${e.path}">${esc(e.title)}</a></h3>
@@ -139,7 +139,7 @@ export const homeUpcoming = (model, b, config) => {
       </div>
     </article></li>`;
   };
-  return `<section class="c-upcoming" id="upcoming" aria-labelledby="upnext-h" data-upcoming>
+  return `<section class="c-upcoming" id="upcoming" aria-labelledby="upnext-h" data-upcoming style="--up-a:${list[0].campaign.color};--up-b:${(list[1] || list[0]).campaign.color}">
   <div class="c-wrap">${head}</div>
   <div class="c-rail" id="upcoming-rail" data-rail tabindex="0" role="region" aria-label="Upcoming events. Scroll sideways to see more.">
     <ol class="c-rail-list" data-next-slot>${list.map(card).join('')}</ol>

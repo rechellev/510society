@@ -192,6 +192,12 @@
     track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
     let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(sync, 80); }, { passive: true });
     addEventListener('resize', () => go(idx())); sync();
+    // auto-advance, looping; pauses on hover or focus, with the pause button, or when motion is off
+    const pb = $('[data-slide-pause]', box);
+    const auto = ticker(() => go(idx() >= slides.length - 1 ? 0 : idx() + 1), 7000, box);
+    const plabel = () => { if (!pb) return; const p = auto.paused || motionOff(); pb.setAttribute('aria-pressed', String(p)); $('.sp-lab', pb).textContent = p ? 'Play slides' : 'Pause slides'; $('.sp-ic', pb).textContent = p ? '▶' : '❚❚'; };
+    pb?.addEventListener('click', () => { auto.paused = !auto.paused; auto.sync(); plabel(); });
+    const s0 = auto.sync; auto.sync = () => { s0(); plabel(); }; plabel();
   });
   /* ---------- upcoming rail (horizontal scroll with buttons) ---------- */
   $$('[data-rail]').forEach((rail) => {
