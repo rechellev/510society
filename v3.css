@@ -665,3 +665,5 @@ html body.home-club .c-upcoming .c-rail .c-rail-list{width:100%!important;max-wi
 .v3page .case-k,.v3page .tier .best b{color:#CFF56B!important}
 .v3page .tier .best{background:rgba(255,255,255,.08)!important}
 .v3page .hero:has(+ .is-white) .slide-ctrl{bottom:250px!important;z-index:6}
+/* gliding rails: no snapping while they drift */
+.is-gliding{scroll-snap-type:none!important;scroll-behavior:auto!important}

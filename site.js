@@ -172,6 +172,21 @@
     ctl.addEventListener('click', () => { t.paused = !t.paused; t.sync(); lab(); });
     const s = t.sync; t.sync = () => { s(); lab(); }; lab();
   });
+  /* ---------- slow glide for photo rails (albums, timeline, event photos) ---------- */
+  $$('.album-rail, .tlh-track, .evp [data-rail]').forEach((r) => {
+    if (r.dataset.glide) return; r.dataset.glide = '1';
+    let pos = r.scrollLeft, wait = 0;
+    r.classList.add('is-gliding');
+    const t = ticker(() => {
+      if (r.scrollWidth <= r.clientWidth + 4) return;
+      if (wait > 0) { wait -= 1; return; }
+      const end = r.scrollWidth - r.clientWidth;
+      if (pos >= end - 1) { wait = 60; pos = 0; r.scrollTo({ left: 0, behavior: 'smooth' }); return; }
+      pos = Math.min(end, pos + 0.6); r.scrollLeft = pos;
+    }, 30, r);
+    r.addEventListener('scroll', () => { if (Math.abs(r.scrollLeft - pos) > 3 && wait === 0) pos = r.scrollLeft; }, { passive: true });
+    r.addEventListener('touchstart', () => { t.paused = true; t.sync(); setTimeout(() => { t.paused = false; t.sync(); }, 6000); }, { passive: true });
+  });
   const tlh = $('.tlh');
   if (tlh) {
     const tr = $('.tlh-track', tlh), prev = $('.prev', tlh), next = $('.next', tlh);
