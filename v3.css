@@ -604,3 +604,64 @@ body .is-white,body .sec.is-white,body .fx-sec.is-white,body .gal-sec.is-white{b
 .home-club .sec.is-white,.home-club .sec.is-white:not(.light):not(.blue):not(.has-bg){background:linear-gradient(180deg,#111816 0,#3a403d 30px,#c9cdcb 90px,#fff 150px,#fff calc(100% - 150px),#c9cdcb calc(100% - 90px),#3a403d calc(100% - 30px),#111816 100%)!important;padding-top:clamp(120px,12vw,170px)!important;padding-bottom:clamp(120px,12vw,170px)!important}
 .home-club .is-white::before{opacity:.012!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 160px,#000 calc(100% - 160px),transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 160px,#000 calc(100% - 160px),transparent 100%)!important}
 .home-club .band::before{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%)!important}
+
+/* ===== v3.9 — Dec 15 evening feedback ===== */
+/* brand green back as the base (the near-black read as muddy); white bands break it up */
+:root{--green:#14382B;--green-dn:#0F2C22;--c-club:#14382B}
+body.home-club{background:#14382B!important}
+/* hero text sits above the photo scrim */
+.v3page .hero-bg{z-index:0!important}
+.v3page .hero .wrap{z-index:3!important}
+
+/* white bands: fade in from whatever is above (photo or green), long and soft, no lines */
+.home-club .sec.is-white,.home-club .sec.is-white:not(.light):not(.blue):not(.has-bg){
+  background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,.06) 40px,rgba(255,255,255,.35) 110px,rgba(255,255,255,.75) 170px,#fff 230px,#fff calc(100% - 230px),rgba(255,255,255,.75) calc(100% - 170px),rgba(255,255,255,.35) calc(100% - 110px),rgba(255,255,255,.06) calc(100% - 40px),rgba(255,255,255,0) 100%)!important;
+  padding-top:clamp(190px,15vw,240px)!important;padding-bottom:clamp(190px,15vw,240px)!important}
+/* the first white band slides up over the page photo so the photo melts straight into white */
+.v3page .hero + .sec.is-white{margin-top:-230px!important;position:relative;z-index:4}
+.v3page .hero:has(+ .is-white){padding-bottom:230px!important}
+/* home hero bottom: soft melt into the green, no hard edge */
+.home-club .c-hero::after{display:block!important;content:"";position:absolute;left:0;right:0;bottom:0;height:22%!important;z-index:1;pointer-events:none;background:linear-gradient(0deg,#14382B 0%,rgba(20,56,43,.55) 45%,rgba(20,56,43,0) 100%)!important}
+.home-club .c-hero .slide-ctrl,.home-club .c-hero-badge{z-index:3}
+/* logomania on white: a touch more present than before */
+.home-club .is-white::before{opacity:.03!important}
+/* open five-ways card keeps white type */
+body .is-white .fx .fxp :is(h3,p,.fxt,.fxs,.fxv),body .is-white .fx .fxp *{color:#fff!important}
+body .is-white .fx .fxp .fxt{color:#E6F9B8!important}
+
+/* upcoming: one event at a time, auto switching, no scroll bar */
+.home-club .c-upcoming .c-rail{overflow:visible!important;padding:8px 0 0!important;margin:0!important;scrollbar-width:none}
+.home-club .c-upcoming .c-rail::-webkit-scrollbar{display:none}
+.home-club .c-upcoming .c-rail-list{display:grid!important;grid-template-columns:1fr;max-width:1152px;margin:0 auto!important;padding:0 clamp(22px,4vw,64px)!important;box-sizing:content-box}
+.home-club .c-upcoming .c-card{grid-area:1/1;flex:none!important;width:100%!important;max-width:none!important;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease,visibility 0s linear .7s}
+.home-club .c-upcoming .c-card.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease,transform .7s ease}
+.home-club .c-upcoming .c-card article{display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);height:100%;min-height:0}
+.home-club .c-upcoming .c-card .c-card-img{aspect-ratio:auto!important;height:100%!important;min-height:340px;max-height:440px}
+.home-club .c-upcoming .c-card .c-card-img img{width:100%;height:100%;object-fit:cover}
+.home-club .c-upcoming .c-card.is-active .c-card-img{aspect-ratio:auto!important}
+.home-club .c-upcoming .c-card-body{padding:clamp(22px,3vw,40px)!important;display:flex;flex-direction:column;justify-content:center}
+.home-club .c-upcoming .c-card .c-h3{font-size:clamp(28px,2.8vw,42px)!important}
+.home-club .c-upcoming .c-facts{margin:14px 0 18px!important}
+.c-fdot{width:10px;height:10px;border-radius:99px;border:0;padding:0;margin:0 3px;background:rgba(255,255,255,.4);cursor:pointer;transition:width .3s,background .3s;align-self:center}
+.c-fdot[aria-current="true"]{width:28px;background:#fff}
+.c-fdot:hover{background:#fff}
+@media (max-width:900px){
+  .home-club .c-upcoming .c-card article{grid-template-columns:1fr}
+  .home-club .c-upcoming .c-card .c-card-img{min-height:0;max-height:none;aspect-ratio:16/10!important;height:auto!important}
+}
+@media (prefers-reduced-motion:reduce){.home-club .c-upcoming .c-card{transition:none}}
+
+/* nav: the upcoming events sit right in the header */
+.club-nav .nav-ev a{display:inline-flex!important;align-items:center;gap:8px}
+.nav-ev-dot{width:7px;height:7px;border-radius:99px;background:#CFF56B;box-shadow:0 0 0 3px rgba(207,245,107,.18)}
+html body.v3page div.founder h2.display em,html body.v3page div.founder h2.display em *{background:var(--hl-g)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important}
+.home-club .c-upcoming .c-rail-list{width:auto!important;max-width:1152px!important;box-sizing:border-box!important;padding:0!important;margin:0 clamp(22px,4vw,64px)!important}
+@media (min-width:1280px){.home-club .c-upcoming .c-rail-list{margin:0 auto!important;width:calc(100% - 128px)!important}}
+html body.v3page div.founder h2.display em:not(.lime):not(.hl):not(.script):not(.x1):not(.x2){background:var(--hl-g)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body.home-club .c-upcoming .c-rail{padding:8px clamp(22px,4vw,64px) 0!important}
+html body.home-club .c-upcoming .c-rail .c-rail-list{width:100%!important;max-width:1152px!important;margin:0 auto!important;padding:0!important;box-sizing:border-box!important}
+@media (max-width:900px){.home-club .c-upcoming .c-card .c-card-img{aspect-ratio:16/9!important}.home-club .c-upcoming .c-card-body{padding:20px!important}.home-club .c-upcoming .c-facts{font-size:14px}}
+@media (max-width:900px){html body.home-club .c-upcoming .c-card .c-card-img{height:56vw!important;max-height:300px!important;min-height:0!important;aspect-ratio:auto!important}}
+.v3page .case-k,.v3page .tier .best b{color:#CFF56B!important}
+.v3page .tier .best{background:rgba(255,255,255,.08)!important}
+.v3page .hero:has(+ .is-white) .slide-ctrl{bottom:250px!important;z-index:6}

@@ -223,12 +223,13 @@
     const show = (i, user) => {
       a = (i + cards.length) % cards.length;
       cards.forEach((c, k) => c.classList.toggle('is-active', k === a));
-      const pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
-      if (rail.scrollWidth > rail.clientWidth + 4) rail.scrollTo({ left: Math.max(0, cards[a].offsetLeft - pad), behavior: motionOff() ? 'auto' : 'smooth' });
+      cards.forEach((c, k) => { c.inert = k !== a; c.setAttribute('aria-hidden', String(k !== a)); });
+      const d = $$('[data-feature-dot]', sec); d.forEach((x, k) => x.setAttribute('aria-current', String(k === a)));
     };
     $('[data-feature-prev]', sec)?.addEventListener('click', () => show(a - 1, true));
     $('[data-feature-next]', sec)?.addEventListener('click', () => show(a + 1, true));
-    cards.forEach((c, k) => c.addEventListener('focusin', () => { if (k !== a) show(k, true); }));
+    $$('[data-feature-dot]', sec).forEach((x, k) => x.addEventListener('click', () => show(k, true)));
+    show(0);
     const auto = ticker(() => show(a + 1), 6000, rail);
     const lab = () => { if (!pb) return; const p = auto.paused || motionOff(); pb.setAttribute('aria-pressed', String(p)); $('.fp-lab', pb).textContent = p ? 'Play event highlights' : 'Pause event highlights'; $('.fp-ic', pb).textContent = p ? '▶' : '❚❚'; };
     pb?.addEventListener('click', () => { auto.paused = !auto.paused; auto.sync(); lab(); });
