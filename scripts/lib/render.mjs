@@ -28,7 +28,7 @@ export const navHtml = (b, active) => {
 
 export const footerHtml = (b, config) => `<footer class="foot">
   <div class="wrap">
-    <div class="foot-marks"><img class="foot-logo" src="${b}logo-white.png" alt="510 Society" width="160" height="50"><div class="core-balls foot-balls" aria-hidden="true"><img src="${b}b-tennis.png" alt="" class="on"><img src="${b}b-pickle.png" alt=""><img src="${b}b-pilates.png" alt=""><img src="${b}b-henny.png" alt=""><img src="${b}b-yoga.png" alt=""></div></div>
+    <img class="foot-logo" src="${b}logo-white.png" alt="510 Society" width="160" height="50">
     <p class="foot-tag">A Bay Area social club for sport, wellness, and good company. Est. 2025.</p>
     <nav class="foot-links" aria-label="Footer"><a href="${b}events.html">Events</a><a href="${b}about.html">About</a><a href="${b}partners.html">Partner with 510</a><a href="${b}partners.html#connect">Investor inquiries</a><a href="https://instagram.com/510society_" target="_blank" rel="noopener">Instagram<span class="sr-only"> (opens in a new tab)</span></a><a href="https://tiktok.com/@510societyy" target="_blank" rel="noopener">TikTok<span class="sr-only"> (opens in a new tab)</span></a><a href="${esc(config.joinUrl)}" target="_blank" rel="noopener">SweatPals<span class="sr-only"> (opens in a new tab)</span></a></nav>
     <div class="foot-contact"><a href="mailto:${config.accommodationsEmail}">${config.accommodationsEmail}</a><span>Bay Area, California</span><button class="motion-toggle" type="button" aria-pressed="false" data-motion-toggle>Pause animations</button></div>
@@ -56,7 +56,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}<meta property="og:
 <link rel="icon" type="image/png" href="${b}favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${b}site.css?v=20261215d">
+<link rel="stylesheet" href="${b}site.css?v=20261215e">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('510-motion')==='off')document.documentElement.classList.add('motion-off')}catch(e){}</script>
 <script data-goatcounter="https://510society.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`;
@@ -164,8 +164,8 @@ const calRow = (ev, b, i = 0) => `<article class="ev-card cal-row reveal d${i % 
   </div>
   <dl class="cal-facts">
     <div><dt>When</dt><dd>${esc(ev.when.card)}</dd></div>
-    <div><dt>City</dt><dd>${esc(ev.venue.city || 'Bay Area')}${ev.venue.announced && ev.venue.name ? `<span class="cal-sub">${esc(ev.venue.name)}</span>` : ''}</dd></div>
-    <div><dt>Tickets</dt><dd><span class="cal-status st-${ev.status.code}"><i aria-hidden="true"></i>${esc(shortStatus(ev))}</span>${ev.status.code === 'on-sale' ? '' : `<span class="cal-sub">${esc(ev.status.label)}</span>`}</dd></div>
+    <div><dt>City</dt><dd>${esc(ev.venue.city || 'Bay Area')}${ev.venue.announced && ev.venue.name && !ev.venue.name.includes(ev.venue.city || '~') ? `<span class="cal-sub">${esc(ev.venue.name)}</span>` : ''}</dd></div>
+    <div><dt>Tickets</dt><dd><span class="cal-status st-${ev.status.code}"><i aria-hidden="true"></i>${esc(shortStatus(ev))}</span>${ev.status.code === 'presale' && ev.salesStart ? `<span class="cal-sub">${esc(fmt(ev.salesStart, { weekday: 'short' }))}, ${esc(time(ev.salesStart))} PT</span>` : ''}</dd></div>
   </dl>
   <div class="cal-act">${ev.ticket ? ext(ev.ticket.href, `${esc(ev.ticket.label)}<span class="sr-only"> for ${esc(ev.title)}</span>`, 'c-btn') : ''}<a class="c-link" href="${b}${ev.path}">Details<span class="sr-only"> for ${esc(ev.title)}</span></a></div>
 </article>`;
@@ -350,13 +350,17 @@ export function eventPage(ev, ctx) {
     </div></section>`);
   }
 
-  if (c.crops.length || (flyer && !typeHero)) {
-    const crops = c.crops.slice(0, 3);
-    S.push(`<section class="e-sec e-sec-crops" aria-label="${esc(c.cropsNote || 'Photos')}"><div class="c-wrap">
-      ${c.cropsNote ? `<p class="e-fine e-crops-note">${esc(c.cropsNote)}</p>` : ''}
-      <div class="e-crops">${crops.map((p) => `<figure><img src="${b}${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy"></figure>`).join('')}${flyer && !typeHero && crops.length < 3 ? `<figure><img src="${b}${esc(flyer.src)}" alt="${esc(flyer.alt)}" loading="lazy"></figure>` : ''}</div>
-      ${flyer && !typeHero && crops.length >= 3 ? `<p class="e-crops-note"><a class="c-link" href="${b}${esc(flyer.src)}">View the official flyer<span class="sr-only"> (image)</span></a></p>` : ''}
-    </div></section>`);
+  // Instagram strip: real 510 photos gliding sideways, each opening @510society_ on Instagram.
+  if (!past && ctx.model) {
+    const seen = new Set(); const pool = [];
+    const add = (pe) => { for (const ph of (pe.recap?.photos || [])) if (ph.alt && !seen.has(ph.src)) { seen.add(ph.src); pool.push(ph); } };
+    const byDate = [...ctx.model.past].sort((x, y) => new Date(y.start) - new Date(x.start));
+    byDate.filter((pe) => pe.series.name === ev.series.name).forEach(add); byDate.forEach(add);
+    const ig = 'https://www.instagram.com/510society_/';
+    if (pool.length >= 4) S.push(`<section class="e-sec e-ig" aria-labelledby="ig-h"><div class="c-wrap e-ig-head"><h2 class="c-display c-h2" id="ig-h">On the <em class="hl-p">gram</em></h2><a class="c-btn" href="${ig}" target="_blank" rel="noopener">Follow @510society_<span class="sr-only"> on Instagram (opens in a new tab)</span></a></div>
+      <div class="ig-rail" tabindex="0" role="region" aria-label="510 Society photos. Each opens our Instagram."><ul class="ig-list">${pool.slice(0, 14).map((ph) => `<li><a href="${ig}" target="_blank" rel="noopener"><img src="${b}${esc(ph.src)}" alt="${esc(ph.alt)}" loading="lazy"><span class="ig-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></span><span class="sr-only"> (opens Instagram in a new tab)</span></a></li>`).join('')}</ul></div>
+      ${flyer && !typeHero ? `<div class="c-wrap"><p class="e-crops-note"><a class="c-link" href="${b}${esc(flyer.src)}">View the official flyer<span class="sr-only"> (image)</span></a></p></div>` : ''}
+    </section>`);
   }
 
   if (ev.schedule.length) S.push(`<section class="e-sec" id="schedule" aria-labelledby="sched-h"><div class="c-wrap"><div class="e-sec-head"><h2 class="c-display c-h2" id="sched-h">The <em>schedule</em></h2></div><dl class="e-keyfacts">${ev.schedule.map((x) => `<div><dt>${esc(x.time)}</dt><dd>${esc(x.item)}${x.detail ? `<br><span class="e-fine">${esc(x.detail)}</span>` : ''}</dd></div>`).join('')}</dl></div></section>`);
@@ -377,7 +381,7 @@ export function eventPage(ev, ctx) {
     </div>
   </div></section>`);
 
-  if (ev.faq.length) S.push(`<section class="e-sec is-white" id="faq" aria-labelledby="faq-h"><div class="c-wrap"><div class="e-sec-head"><h2 class="c-display c-h2" id="faq-h">Before you <em>book</em></h2></div><div class="e-faq">${ev.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="a"><p>${f.email ? esc(f.a).replace(esc(f.email), `<a href="mailto:${f.email}">${f.email}</a>`) : esc(f.a)}</p></div></details>`).join('')}</div></div></section>`);
+  if (ev.faq.length) S.push(`<section class="e-sec" id="faq" aria-labelledby="faq-h"><div class="c-wrap"><div class="e-sec-head"><h2 class="c-display c-h2" id="faq-h">Before you <em>book</em></h2></div><div class="e-faq">${ev.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="a"><p>${f.email ? esc(f.a).replace(esc(f.email), `<a href="mailto:${f.email}">${f.email}</a>`) : esc(f.a)}</p></div></details>`).join('')}</div></div></section>`);
 
   const nxt = ev.nextInSeries;
   const closing = past
@@ -387,7 +391,7 @@ export function eventPage(ev, ctx) {
   S.push(`<section class="e-pitch" id="partner" aria-labelledby="pitch-h"><div class="c-wrap e-split"><h2 class="c-display c-h2" id="pitch-h">Bring your brand to <em>this event</em></h2><div><p class="c-lede">Put your product in guests’ hands at ${esc(ev.series.name)}. Sampling, a bar, the mats, the goodie bags: we design the moment around your brand and send the recap after.</p><div class="c-actions"><a class="c-btn" href="${b}partners.html?event=${encodeURIComponent(ev.title + ', ' + ev.when.short)}#connect">Start a partner inquiry</a><a class="c-link" href="${b}partners.html">See the 2027 season</a></div></div></div></section>`);
   S.push(`<section class="e-list" aria-labelledby="list-h"><div class="c-wrap">${listSignup({ b, config, source: ev.title, light: true, heading: past ? 'Never miss another one' : 'Get on the list', lede: past ? `Hear about the next ${ev.series.name} before anyone else.` : 'Presales, new dates and recaps go to the list first.' })}</div></section>`);
 
-  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css?v=20261215d">', '<link rel="stylesheet" href="' + b + 'site.css?v=20261215d">\n<link rel="stylesheet" href="' + b + 'club.css?v=20261215d">\n<link rel="stylesheet" href="' + b + 'v3.css?v=20261215d">')}
+  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css?v=20261215e">', '<link rel="stylesheet" href="' + b + 'site.css?v=20261215e">\n<link rel="stylesheet" href="' + b + 'club.css?v=20261215e">\n<link rel="stylesheet" href="' + b + 'v3.css?v=20261215e">')}
 <body class="club club-nav evp ${past ? 'is-past' : ''}${/^#(0|1|2)/i.test(c.ink) ? ' ink-dark' : ''}" style="--ec:${c.color};--et:${c.text}">
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1">
@@ -397,7 +401,7 @@ ${S.join('\n')}
 </main>
 ${t && !past ? `<aside class="ticket-bar" aria-label="Tickets for ${esc(ev.title)}" data-ticket-bar hidden><div class="tb-in"><img class="tb-ball" src="${b}${esc(ev.accent.ball)}" alt="" width="40" height="40"><p class="tb-t"><span class="tb-name">${esc(ev.title)}</span><span class="tb-meta">${esc(ev.when.short)} · ${esc(ev.price.short)} · ${esc(ev.status.short || ev.status.label)}</span></p>${ext(t.href, `${esc(t.label)}`, 'btn btn-blue btn-sm')}</div></aside>` : ''}
 ${footerHtml(b, config)}
-<script src="${b}site.js?v=20261215d"></script>
+<script src="${b}site.js?v=20261215e"></script>
 </body>
 </html>
 `;
@@ -410,7 +414,7 @@ export function withdrawnPage(slug, ctx) {
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1"><section class="evp-hero is-simple" aria-labelledby="evp-title"><div class="wrap"><p class="eyebrow">510 Society</p><h1 class="display h1" id="evp-title">This event is no longer listed</h1><p class="lede">It may have moved or been taken down. See what’s coming up next.</p><div class="hero-btns"><a class="btn btn-blue" href="${b}events.html">See upcoming events <span class="arr" aria-hidden="true">→</span></a></div></div></section></main>
 ${footerHtml(b, config)}
-<script src="${b}site.js?v=20261215d"></script>
+<script src="${b}site.js?v=20261215e"></script>
 </body>
 </html>
 `;

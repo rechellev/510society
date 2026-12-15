@@ -815,3 +815,145 @@ html body .cal-row .cal-status{background:rgba(255,255,255,.7)!important;border:
 /* only the title link is the stretched hit area; actions sit above it */
 .cal-row .ev-link::after{z-index:1}
 .cal-row .cal-act,.cal-row .cal-act *{position:relative;z-index:3}
+
+/* ===== v4.1 — Dec 15 5:51 PM round ===== */
+/* One hero size on every page */
+.home-club .c-hero,.v3page .hero.page-hero{height:min(100svh,880px)!important;min-height:620px!important;max-height:none!important;box-sizing:border-box!important}
+.v3page .hero.page-hero{display:flex!important;flex-direction:column;justify-content:flex-end;padding-top:110px!important;padding-bottom:150px!important}
+.v3page .hero.page-hero .wrap{width:100%}
+.v3page .hero.page-hero h1,.v3page .hero.page-hero .hero-hed{font-size:clamp(46px,5vw,84px)!important;line-height:.95!important;max-width:min(62vw,820px)!important}
+.v3page .hero:has(+ .is-white){padding-bottom:150px!important}
+.v3page .hero + .sec.is-white{margin-top:-120px!important}
+@media (max-width:760px){.home-club .c-hero,.v3page .hero.page-hero{height:auto!important;min-height:92svh!important}.v3page .hero.page-hero{padding-bottom:120px!important}.v3page .hero.page-hero h1,.v3page .hero.page-hero .hero-hed{max-width:none!important;font-size:clamp(40px,11vw,60px)!important}}
+/* the ball seal: same spot on Home and Events, links to SweatPals */
+.home-club .c-hero-badge,.v3page .hero .c-hero-badge{position:absolute!important;right:var(--c-gutter,64px)!important;left:auto!important;top:auto!important;bottom:170px!important;width:160px!important;height:160px!important;z-index:5!important;display:block!important}
+.v3page .hero .c-hero-badge .core{inset:31px!important;position:absolute}
+.v3page .hero .c-hero-badge svg{width:100%;height:100%}
+@media (max-width:760px){.home-club .c-hero-badge,.v3page .hero .c-hero-badge{width:92px!important;height:92px!important;right:14px!important;top:90px!important;bottom:auto!important}.home-club .c-hero-badge .core,.v3page .hero .c-hero-badge .core{inset:18px!important}}
+
+/* One gradient rule for every highlighted heading word, on every page.
+   Dark backgrounds: colour to white. White sections: deep colour to bright colour. */
+html body.home-club :is(h1,h2,h3) :is(em,.script),html body.home-club :is(h1,h2,h3) :is(em,.script).acc,html body.home-club :is(h1,h2,h3) :is(em,.script).lime{background:linear-gradient(100deg,#B6EC3A 0%,#DDF7A0 55%,#FFFFFF 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;font-family:var(--display)!important;font-style:italic!important;padding:0 .08em 0 .02em;margin:0 -.04em 0 0;filter:none}
+html body.home-club :is(h1,h2,h3) :is(em,.script).hl-b{background:linear-gradient(100deg,#4FB4F0 0%,#A9DCF8 55%,#FFFFFF 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html body.home-club :is(h1,h2,h3) :is(em,.script).hl-p{background:linear-gradient(100deg,#F27AAE 0%,#F9C2DA 55%,#FFFFFF 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html body.home-club :is(h1,h2,h3) :is(em,.script) *{-webkit-text-fill-color:transparent!important;background:none!important;color:transparent!important}
+html body.home-club .is-white :is(h1,h2,h3) :is(em,.script),html body.home-club .is-white :is(h1,h2,h3) :is(em,.script).acc{background:linear-gradient(100deg,#17603A 0%,#3E9A3F 50%,#9BD13A 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html body.home-club .is-white :is(h1,h2,h3) :is(em,.script).hl-b{background:linear-gradient(100deg,#164E85 0%,#2F7FC4 50%,#5DB6EC 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html body.home-club .is-white :is(h1,h2,h3) :is(em,.script).hl-p{background:linear-gradient(100deg,#9C1F55 0%,#D2427F 50%,#F28DB2 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+
+/* Past events: the whole row (picture included) opens the edition page */
+.v3page li.arc{position:relative}
+.v3page li.arc h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.v3page li.arc:hover{border-color:var(--sc)!important}
+.arc-head-end{display:flex;flex-direction:column;align-items:flex-end;gap:16px;max-width:420px}
+.arc-head-end .lede{text-align:right}
+@media (max-width:760px){.arc-head-end{align-items:flex-start}.arc-head-end .lede{text-align:left}}
+
+/* Event pages: header melts into the page, notice floats in the fade */
+.evp .e-hero{border-radius:0!important;position:relative}
+.evp .e-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(20,56,43,0) 0%,rgba(20,56,43,.55) 45%,var(--green,#14382B) 100%)}
+.evp .e-hero-panel{position:relative;z-index:2}
+.evp .e-notice{position:relative;z-index:3;margin-top:-64px!important;background:linear-gradient(135deg,rgba(246,220,104,.94),rgba(242,206,80,.86))!important;border:1px solid rgba(255,255,255,.55)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 20px 40px -24px rgba(0,0,0,.6)}
+body.evp{background:var(--green,#14382B)!important}
+
+/* Instagram strip on event pages */
+.e-ig-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.ig-rail{overflow-x:auto;scrollbar-width:none;padding:4px 0 10px}
+.ig-rail::-webkit-scrollbar{display:none}
+.ig-list{display:flex;gap:14px;list-style:none;margin:0;padding:0 clamp(22px,4vw,64px);width:max-content}
+.ig-list li{width:clamp(200px,20vw,280px);aspect-ratio:4/5;flex:none;margin:0}
+.ig-list a{position:relative;display:block;width:100%;height:100%;border-radius:var(--r3,28px);overflow:hidden;box-shadow:0 18px 36px -24px rgba(0,0,0,.7)}
+.ig-list img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
+.ig-list a:hover img{transform:scale(1.05)}
+.ig-badge{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.4)}
+.e-ig .e-crops-note{margin-top:14px}
+
+/* About: story on green, founder on white with the logomania, script sign-off on the right */
+.v3page .about-story{background:transparent!important}
+.v3page .founder-sec{position:relative;overflow:hidden}
+.v3page .founder-sec::before{content:""!important;position:absolute;inset:0;z-index:0;pointer-events:none;background:url('logomania.png') center/1200px auto repeat!important;filter:invert(1);opacity:.05!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 200px,#000 calc(100% - 200px),transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 200px,#000 calc(100% - 200px),transparent 100%)!important}
+.v3page .founder-sec .wrap{position:relative;z-index:1}
+html body.v3page .founder-sec div.founder{background:rgba(255,255,255,.72)!important;border:1px solid rgba(255,255,255,.95)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 #fff,0 30px 60px -36px rgba(20,56,43,.55)!important}
+html body.v3page .founder-sec div.founder :is(h2,p,span,.founder-quote):not(.btn):not(.btn *){color:#121A17!important}
+html body.v3page .founder-sec div.founder .founder-quote{color:#2B3430!important}
+html body.v3page .founder-sec div.founder h2.display em:not(.lime):not(.hl):not(.script):not(.x1):not(.x2){background:linear-gradient(100deg,#17603A 0%,#3E9A3F 50%,#9BD13A 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+html body.v3page .founder-sec .founder-sign{display:block!important;text-align:right;font-family:var(--script)!important;font-size:clamp(34px,3.4vw,48px)!important;font-style:normal!important;font-weight:400!important;line-height:1.1;margin:6px 8px 18px 0!important;color:#17603A!important;text-transform:none!important}
+
+/* About timeline: an actual line through the dots */
+.tlh-dot{position:relative;z-index:2}
+.tlh-track li:not(:last-child) .tlh-dot::after{content:"";position:absolute;left:100%;top:50%;height:2px;margin-top:-1px;width:calc(var(--tl-step,260px) - 16px);background:linear-gradient(90deg,rgba(207,245,107,.8),rgba(255,255,255,.35));z-index:-1;pointer-events:none}
+.v3page .hero.page-hero .wrap{width:min(1296px,calc(100% - 2 * var(--c-gutter,64px)))!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
+@media (max-width:760px){.v3page .hero.page-hero .wrap{width:calc(100% - 40px)!important}}
+html body.evp .e-sec.is-white{background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,.35) 90px,#fff 170px,#fff calc(100% - 170px),rgba(255,255,255,.35) calc(100% - 90px),rgba(255,255,255,0) 100%)!important;padding-top:170px!important;padding-bottom:170px!important}
+
+/* =====================================================================
+   v5 — one system, applied everywhere
+   1. Green is the page. 2. White = a rounded panel on the green, no fades.
+   3. One glass card on green. 4. Logomania once, on the founder panel.
+   ===================================================================== */
+:root{--page:#14382B;--panel-r:clamp(28px,3vw,44px);--glass-bg:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));--glass-line:rgba(255,255,255,.16)}
+
+/* --- white panels --- */
+html body.home-club .sec.is-white,html body.home-club .sec.is-white:not(.light):not(.blue):not(.has-bg){
+  background:#fff!important;background-image:none!important;
+  margin:clamp(28px,4vw,64px) clamp(10px,1.4vw,20px)!important;border-radius:var(--panel-r)!important;
+  padding-top:clamp(72px,8vw,112px)!important;padding-bottom:clamp(72px,8vw,112px)!important;
+  box-shadow:0 50px 90px -70px rgba(0,0,0,.7)!important;position:relative;overflow:hidden}
+.home-club .is-white::before{content:none!important}
+
+/* --- logomania: removed from cards, kept once on the founder panel --- */
+.home-club .c-upcoming .c-card article::after,.e-program::after{content:none!important}
+.v3page .founder-sec::before{content:""!important;position:absolute;inset:0;z-index:0;pointer-events:none;background:url('logomania.png') center/1100px auto repeat!important;filter:invert(1);opacity:.045!important;-webkit-mask-image:radial-gradient(120% 90% at 50% 50%,#000 40%,transparent 100%)!important;mask-image:radial-gradient(120% 90% at 50% 50%,#000 40%,transparent 100%)!important}
+
+/* --- footer: just the wordmark --- */
+.foot-balls{display:none!important}
+
+/* --- glass card on green, used by every card on the page colour --- */
+.e-program,.v3page li.arc,html body .cal-row,.e-series,.v3page :is(div.ar,div.aw,article.cs,div.tier,div.connect-letter){
+  background:var(--glass-bg)!important;border:1px solid var(--glass-line)!important;border-radius:var(--r3,28px)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 48px -34px rgba(0,0,0,.6)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* --- Events: What's coming on green, same calendar layout --- */
+.coming-sec{background:transparent!important}
+.cal-list::before{content:none!important}
+html body .cal-row{grid-template-columns:96px 156px minmax(0,1.25fr) minmax(0,1.9fr) auto!important;gap:24px!important;padding:16px 24px 16px 16px!important;color:#fff!important;
+  background:linear-gradient(135deg,color-mix(in srgb,var(--sc) 24%,rgba(255,255,255,.05)) 0%,rgba(255,255,255,.05) 55%,color-mix(in srgb,var(--sc) 10%,rgba(255,255,255,.03)) 100%)!important;
+  border-color:color-mix(in srgb,var(--sc) 35%,rgba(255,255,255,.14))!important}
+html body .cal-row::before{background:var(--sc)!important}
+html body .cal-row .cal-date{background:linear-gradient(160deg,rgba(255,255,255,.16),color-mix(in srgb,var(--sc) 30%,rgba(255,255,255,.04)))!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)!important}
+html body .cal-row .cal-date span,html body .cal-row .cal-w{color:#fff!important}
+html body .cal-row .cal-w{opacity:.8!important}
+html body .cal-row .cal-series,html body .cal-row .cal-tag{color:rgba(255,255,255,.82)!important}
+html body .cal-row .cal-title a{color:#fff!important}
+html body .cal-row .cal-facts{grid-template-columns:1.25fr .85fr 1fr!important}
+html body .cal-row .cal-facts dt{color:rgba(255,255,255,.62)!important}
+html body .cal-row .cal-facts dd{color:#fff!important}
+html body .cal-row .cal-status{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;white-space:nowrap;box-shadow:none!important}
+html body .cal-row .cal-status i{background:#F6D24A}
+html body .cal-row .cal-sub{color:rgba(255,255,255,.7)!important;white-space:nowrap}
+html body .cal-row .cal-act .c-link{color:#fff!important;border-color:#fff!important}
+@media (max-width:1100px){html body .cal-row{grid-template-columns:88px minmax(0,1fr) auto!important}}
+@media (max-width:640px){html body .cal-row{grid-template-columns:76px minmax(0,1fr)!important;gap:14px!important}}
+/* filter chips on green */
+.v3page .coming-sec :is(.ev-filter,.filter-btn,.chip){background:rgba(255,255,255,.08)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22)!important}
+.v3page .coming-sec :is(.ev-filter,.filter-btn)[aria-pressed="true"]{background:#fff!important;color:#14382B!important;border-color:#fff!important}
+
+/* --- event pages: FAQ on green, notice never covers the hero links --- */
+.evp #faq .e-faq details{background:var(--glass-bg)!important;border:1px solid var(--glass-line)!important}
+.evp #faq .e-faq summary,.evp #faq .e-faq summary::after{color:#fff!important}
+.evp #faq .e-faq .a,.evp #faq .e-faq .a *{color:rgba(255,255,255,.86)!important}
+@media (max-width:900px){.evp .e-notice{margin-top:16px!important}}
+/* recap stats and partner labels readable */
+.evp .e-stats span,.evp .e-album-h .count,.evp .e-partners span{color:rgba(255,255,255,.78)!important}
+.evp .e-fine{color:rgba(255,255,255,.72)}
+
+/* --- About: founder panel content --- */
+html body.v3page .founder-sec div.founder{background:#fff!important;border:1px solid #E6EBE8!important;backdrop-filter:none;box-shadow:0 30px 60px -40px rgba(20,56,43,.45)!important;position:relative;z-index:1}
+/* calendar: give the facts room; the photo column only when there's space */
+@media (max-width:1400px){html body .cal-row{grid-template-columns:96px minmax(0,1.2fr) minmax(0,1.9fr) auto!important}html body .cal-row .cal-img{display:none!important}}
+html body .cal-row .cal-facts{gap:20px!important}
+html body .cal-row .cal-status{padding:5px 12px!important;font-size:13px!important}
+/* founder: content sits straight on the white panel, no card-in-a-card */
+html body.v3page .founder-sec div.founder{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+@media (max-width:1100px){html body .cal-row{grid-template-columns:88px minmax(0,1fr) auto!important}html body .cal-row .cal-facts{grid-column:2/4!important;grid-row:2!important}html body .cal-row .cal-act{grid-column:3!important;grid-row:1!important}}
+@media (max-width:640px){html body .cal-row{grid-template-columns:76px minmax(0,1fr)!important}html body .cal-row .cal-main{grid-column:2!important;grid-row:1!important}html body .cal-row .cal-facts{grid-column:1/-1!important;grid-row:2!important;grid-template-columns:1fr 1fr!important}html body .cal-row .cal-facts>div:first-child{grid-column:1/-1}html body .cal-row .cal-act{grid-column:1/-1!important;grid-row:3!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important}}

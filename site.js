@@ -179,7 +179,7 @@
     pics.forEach((p) => { p.classList.add('rv-img'); io.observe(p); });
   }
   /* ---------- slow glide for photo rails (albums, timeline, event photos) ---------- */
-  $$('.album-rail, .tlh-track, .evp [data-rail], .brick-rail').forEach((r) => {
+  $$('.album-rail, .tlh-track, .evp [data-rail], .brick-rail, .ig-rail').forEach((r) => {
     if (r.dataset.glide) return; r.dataset.glide = '1';
     let pos = r.scrollLeft, wait = 0;
     r.classList.add('is-gliding');
@@ -196,6 +196,7 @@
   const tlh = $('.tlh');
   if (tlh) {
     const tr = $('.tlh-track', tlh), prev = $('.prev', tlh), next = $('.next', tlh);
+    const tds = $$('.tlh-dot', tr); if (tds.length > 1) { const step = () => tr.style.setProperty('--tl-step', `${tds[1].getBoundingClientRect().left - tds[0].getBoundingClientRect().left}px`); step(); addEventListener('resize', step); }
     const step = () => (tr.firstElementChild?.getBoundingClientRect().width || 300) * 2;
     const upd = () => { const max = tr.scrollWidth - tr.clientWidth; prev.disabled = tr.scrollLeft < 5; next.disabled = tr.scrollLeft > max - 5; };
     prev.addEventListener('click', () => tr.scrollBy({ left: -step() })); next.addEventListener('click', () => tr.scrollBy({ left: step() }));
