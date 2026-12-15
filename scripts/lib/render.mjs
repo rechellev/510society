@@ -14,8 +14,8 @@ export const setNavEvents = (list) => { NAV_EVENTS = list || []; };
 
 export const navHtml = (b, active) => {
   const link = (href, label, key, cls = '') => `<li><a${cls ? ` class="${cls}"` : ''} href="${b}${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a></li>`;
-  const sub = NAV_EVENTS.length ? `<button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-events"><span aria-hidden="true">▾</span><span class="sr-only">Upcoming events</span></button><ul class="nav-sub" id="nav-sub-events" hidden>${NAV_EVENTS.map((e) => `<li><a href="${b}${e.path}"><span class="ns-t">${esc(e.title)}</span><span class="ns-d">${esc(e.when)}</span></a></li>`).join('')}<li><a class="ns-all" href="${b}events.html">All events</a></li></ul>` : '';
-  const events = `<li class="has-sub"><a href="${b}events.html"${active === 'events' ? ' aria-current="page"' : ''}>Events</a>${sub}</li>`;
+  const short = (t) => String(t).replace(/\s+at\s+.*$/i, '').replace(/:.*$/, '');
+  const events = `<li><a href="${b}events.html"${active === 'events' ? ' aria-current="page"' : ''}>Events</a></li>` + NAV_EVENTS.map((e) => `<li class="nav-ev"><a href="${b}${e.path}" aria-label="${esc(e.title)}, ${esc(e.when)}"><span class="nav-ev-dot" aria-hidden="true"></span>${esc(short(e.title))}</a></li>`).join('');
   return `<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
 <nav class="nav" aria-label="Main">
@@ -125,7 +125,7 @@ const shortStatus = (ev) => (ev.status.code === 'on-sale' ? 'On sale' : ev.statu
 
 export const homeUpcoming = (model, b, config) => {
   const list = model.upcoming;
-  const head = `<header class="c-sec-head"><h2 class="c-display c-h2" id="upnext-h">Your next <em>Saturday</em></h2><div class="c-head-end"><a class="c-link" href="${b}events.html">Full calendar</a>${list.length > 1 ? `<div class="c-rail-ctrl" data-feature-ctrl><button type="button" class="c-rail-btn" data-feature-pause aria-pressed="false"><span class="fp-ic" aria-hidden="true">❚❚</span><span class="fp-lab sr-only">Pause event highlights</span></button><button type="button" class="c-rail-btn" data-feature-prev aria-controls="upcoming-rail"><span aria-hidden="true">←</span><span class="sr-only">Highlight the previous event</span></button><button type="button" class="c-rail-btn" data-feature-next aria-controls="upcoming-rail"><span aria-hidden="true">→</span><span class="sr-only">Highlight the next event</span></button></div>` : ''}</div></header>`;
+  const head = `<header class="c-sec-head"><h2 class="c-display c-h2" id="upnext-h">Your next <em>Saturday</em></h2><div class="c-head-end"><a class="c-link" href="${b}events.html">Full calendar</a>${list.length > 1 ? `<div class="c-rail-ctrl" data-feature-ctrl><button type="button" class="c-rail-btn" data-feature-pause aria-pressed="false"><span class="fp-ic" aria-hidden="true">❚❚</span><span class="fp-lab sr-only">Pause event highlights</span></button>${list.map((e, i) => `<button type="button" class="c-fdot" data-feature-dot aria-current="${i === 0}"><span class="sr-only">Show ${esc(e.title)}</span></button>`).join('')}<button type="button" class="c-rail-btn" data-feature-prev aria-controls="upcoming-rail"><span aria-hidden="true">←</span><span class="sr-only">Previous event</span></button><button type="button" class="c-rail-btn" data-feature-next aria-controls="upcoming-rail"><span aria-hidden="true">→</span><span class="sr-only">Next event</span></button></div>` : ''}</div></header>`;
   if (!list.length) return `<section class="c-upcoming" id="upcoming" aria-labelledby="upnext-h"><div class="c-wrap">${head}<p class="c-empty">New dates drop to our list first, and they sell out fast. <a class="c-link" href="#list">Join the list</a></p></div></section>`;
   const card = (e, i) => {
     const img = evImg(e);
