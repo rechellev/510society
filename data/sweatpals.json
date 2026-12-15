@@ -4,7 +4,7 @@
     "id": "eb74dd15-6c51-4878-af51-2467c65e86d9",
     "username": "510society_",
     "name": "510 Society",
-    "members": 1282,
+    "members": 1284,
     "eventsCount": 18,
     "rsvps": 1705
   },
@@ -793,7 +793,7 @@
       "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
       "eventStatus": "scheduled",
       "availability": null,
-      "updatedAt": "2026-11-13T13:01:01.792Z",
+      "updatedAt": "2026-12-14T13:00:47.526Z",
       "firstSeen": "2026-12-11T19:50:59.824Z",
       "state": "listed"
     },
@@ -1036,7 +1036,7 @@
       "privacyId": "48c3ebc3-4668-4bc9-85fc-598e54b4ce7b",
       "eventStatus": "scheduled",
       "availability": null,
-      "updatedAt": "2026-11-13T13:02:08.422Z",
+      "updatedAt": "2026-12-14T13:01:24.054Z",
       "firstSeen": "2026-12-11T19:50:59.824Z",
       "state": "listed"
     },
@@ -1497,5 +1497,5 @@
       "state": "listed"
     }
   },
-  "updated": "2026-12-12T18:50:57.724Z"
+  "updated": "2026-12-15T21:46:48.413Z"
 }
