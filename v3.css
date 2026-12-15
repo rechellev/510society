@@ -399,3 +399,208 @@ body.home-club .display em,body.home-club .c-display em,body.club .c-display em,
 .home-club .band::before{opacity:.05}
 @media (max-width:760px){.home-club .fx-sec::before,.home-club .band::before,.home-club .gal-sec::before,.home-club .c-past::before{background-size:900px auto}}
 body.home-club section.gal-sec .gal-head h2.display em.acc{background-image:var(--hl-g)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+
+/* =====================================================================
+   v3.5: text on the photos, buttons with depth, rotating highlight,
+   calmer print, Events menu
+   ===================================================================== */
+/* header: photos fill the whole header, copy sits on them. No green fade */
+.c-hero,.c-hero.c-hero{background:#0B1F18!important;min-height:min(100svh,940px)!important;align-items:flex-end!important;flex-direction:row!important}
+.c-hero .hero-slides,.c-hero .c-hero-img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;left:0!important;right:0!important}
+.c-hero-shade{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;left:0!important;top:0!important;background:radial-gradient(70% 75% at 0% 100%,rgba(0,0,0,.62) 0%,rgba(0,0,0,.36) 40%,rgba(0,0,0,0) 72%),linear-gradient(180deg,rgba(0,0,0,.38) 0%,rgba(0,0,0,0) 20%)!important}
+.c-hero::after{display:none!important}
+.c-hero-copy{position:relative;z-index:2;margin-top:0!important;padding:140px 0 clamp(56px,9vh,104px)!important}
+.c-hero-copy>*{max-width:min(620px,92vw)}
+.c-hero .c-kicker,.c-hero .c-lede{text-shadow:0 1px 16px rgba(0,0,0,.55)!important}
+.c-hero h1{text-shadow:0 2px 28px rgba(0,0,0,.45)!important}
+.c-hero .slide-dots{right:calc(var(--c-gutter) + 170px)!important;left:auto!important}
+.c-hero .slide-ctrl{right:calc(var(--c-gutter) + 170px)!important;left:auto!important;top:auto!important;bottom:clamp(14px,3vh,40px)!important}
+.c-hero-badge{top:auto!important;bottom:clamp(40px,7vh,88px)!important}
+@media (max-width:999px){
+  .c-hero,.c-hero.c-hero{min-height:88svh!important}
+  .c-hero-shade{background:linear-gradient(0deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 35%,rgba(0,0,0,0) 62%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 18%)!important}
+  .c-hero-copy{padding:120px 0 40px!important}
+  .c-hero .slide-ctrl{right:auto!important;left:var(--edge3)!important;top:96px!important;bottom:auto!important}
+  .c-hero-badge{top:90px!important;bottom:auto!important;right:14px!important}
+}
+
+/* buttons with depth: soft gradient, light edge on top, shadow underneath */
+.c-btn,.btn,.home-club .btn-blue,.evp .btn-blue,.signup .btn,.club-nav .nav-links a.nav-cta{background:linear-gradient(180deg,#E6F8B0 0%,#CFEA8F 55%,#B9DA72 100%)!important;color:#0F2C22!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(15,44,34,.15),0 10px 22px -10px rgba(0,0,0,.6),0 2px 6px -2px rgba(0,0,0,.35)!important;transition:transform .2s,box-shadow .2s,filter .2s}
+.c-btn:hover,.btn:hover,.signup .btn:hover,.club-nav .nav-links a.nav-cta:hover{transform:translateY(-1px);filter:brightness(1.04);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(15,44,34,.15),0 14px 28px -10px rgba(0,0,0,.65),0 3px 8px -2px rgba(0,0,0,.35)!important}
+.c-btn:active,.btn:active{transform:translateY(0);box-shadow:inset 0 2px 4px rgba(15,44,34,.25)!important}
+.btn-glass,.teaser .btn:not(.btn-blue),.c-rail-btn,.sc-btn,.c-dot-btn{background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -10px rgba(0,0,0,.6)!important;color:#fff!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.c-rail-btn:hover:not(:disabled),.sc-btn:hover{background:#fff!important;color:#0F2C22!important}
+.evp:not(.ink-dark) .e-hero-panel .c-btn{background:linear-gradient(180deg,#fff,#EEF3EF)!important}
+.ink-dark .e-hero-panel .c-btn{background:linear-gradient(180deg,#2A2A27,#141412)!important;color:#fff!important;border-color:rgba(0,0,0,.3)!important}
+@media (prefers-reduced-motion:reduce){.c-btn,.btn{transition:none}}
+
+/* upcoming: one event highlighted at a time; the highlighted card is the wide one */
+.home-club .c-card,.home-club .c-card.is-next{flex:0 0 min(400px,80vw)!important;transition:flex-basis .6s var(--ease),transform .6s var(--ease),opacity .6s}
+.home-club .c-card.is-active{flex-basis:min(640px,86vw)!important}
+.home-club .c-card article{transition:box-shadow .6s,border-color .6s}
+.home-club .c-card.is-active article{border-color:color-mix(in srgb,var(--ec) 70%,#fff 10%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 0 1px color-mix(in srgb,var(--ec) 60%,transparent),0 24px 60px -24px color-mix(in srgb,var(--ec) 70%,#000)!important}
+.home-club .c-card:not(.is-active) article{opacity:.88}
+.home-club .c-card .c-card-img{aspect-ratio:4/3!important;transition:aspect-ratio .6s}
+.home-club .c-card.is-active .c-card-img{aspect-ratio:16/10!important}
+@media (prefers-reduced-motion:reduce){.home-club .c-card,.home-club .c-card article{transition:none}}
+
+/* logomania: only behind Five ways to play and the Sweat first band, and much softer */
+.home-club .gal-sec::before,.home-club .c-past::before{content:none!important}
+.home-club .fx-sec::before{opacity:.028!important}
+.home-club .band::before{opacity:.022!important}
+
+/* manifesto slide: no stretched words, no clipped letters */
+.c-slide .mfp,.c-slide .mf .mfp,.c-slide .mf.in .mfp{transform:none!important;padding:0 .08em!important;margin:0 -.02em!important;display:inline-block}
+.c-slide.is-mf .wrap-wide{padding:clamp(28px,5vw,72px) clamp(28px,5vw,80px)!important}
+
+/* Events menu: upcoming event pages */
+.has-sub{position:relative;display:flex;align-items:center;gap:2px}
+.nav-sub-toggle{background:none;border:0;color:#fff;width:28px;height:36px;cursor:pointer;font:600 14px/1 var(--body);border-radius:999px}
+.nav-sub-toggle:hover{background:rgba(255,255,255,.12)}
+.nav-sub-toggle[aria-expanded="true"] span[aria-hidden]{display:inline-block;transform:rotate(180deg)}
+.nav-sub{position:absolute;top:calc(100% + 10px);left:-14px;min-width:280px;list-style:none;margin:0;padding:8px;background:rgba(14,42,32,.92);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);border:1px solid rgba(255,255,255,.16);border-radius:20px;box-shadow:0 24px 50px -20px rgba(0,0,0,.7);z-index:50}
+.nav-sub[hidden]{display:none}
+.nav-sub li{display:block}
+.club-nav .nav-sub a,.nav-sub a{display:flex!important;flex-direction:column;gap:2px;padding:10px 14px!important;border-radius:14px!important;color:#fff!important;text-decoration:none;font:600 14px/1.3 var(--body)!important;letter-spacing:0!important;text-transform:none!important;font-style:normal!important}
+.nav-sub a::after{display:none!important}
+.nav-sub a:hover,.nav-sub a:focus-visible{background:rgba(255,255,255,.1)!important}
+.nav-sub .ns-d{font-weight:500;font-size:12.5px;color:rgba(255,255,255,.72)}
+.nav-sub .ns-all{border-top:1px solid rgba(255,255,255,.12);border-radius:0 0 14px 14px!important;margin-top:4px;color:var(--acc)!important}
+@media (max-width:900px){
+  .has-sub{flex-wrap:wrap}
+  .nav-sub-toggle{display:none}
+  .nav-sub,.nav-sub[hidden]{display:block!important;position:static;min-width:0;width:100%;background:none;border:0;box-shadow:none;padding:0 0 10px 0;backdrop-filter:none}
+  .club-nav .nav-sub a{padding:8px 0 8px 14px!important;font:600 16px/1.3 var(--body)!important}
+  .nav-sub .ns-all{display:none!important}
+}
+@media (min-width:1000px){.c-hero .c-h1{font-size:clamp(52px,5vw,84px)!important}}
+
+/* =====================================================================
+   v3.6: Events, About, Partners and the one-pager get the same look
+   ===================================================================== */
+/* page headers: photo with neutral shade only, no green ombre, no fade-out mask */
+.v3page .hero::before,.v3page .hero-full::before{background:radial-gradient(70% 80% at 0% 100%,rgba(0,0,0,.6) 0%,rgba(0,0,0,.32) 42%,rgba(0,0,0,0) 72%),linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 20%)!important}
+.v3page .hero .wrap::before{display:none!important}
+.v3page .hero-bg,.v3page .hero-slides,.v3page .page-hero.hero-full .hero-bg{-webkit-mask-image:none!important;mask-image:none!important;inset:0!important;width:100%!important}
+.v3page .hero{border-radius:0 0 var(--r3) var(--r3);overflow:hidden}
+.v3page .hero h1,.v3page .hero .lede,.v3page .hero .eyebrow{text-shadow:0 2px 20px rgba(0,0,0,.45)}
+
+/* no cream, no bright blue: every light panel becomes deep-green glass */
+.v3page .sec.light,.v3page .sec.blue,.v3page .sec.light.invest{background:rgba(255,255,255,.055)!important;background-image:none!important;border:1px solid var(--line3)!important;border-radius:var(--r3)!important;color:#fff!important;box-shadow:none!important}
+.v3page .sec.light::before,.v3page .sec.blue::before,.v3page .sec.light::after,.v3page .sec.blue::after{display:none!important}
+.v3page :is(li.arc,div.date-chip,div.founder,div.ar,div.aw,article.cs,article.ea,div.fl,div.tier,div.connect-letter,span.tag.light,.ev-filter,.filter-btn,.chip){background:rgba(255,255,255,.08)!important;background-image:none!important;border:1px solid var(--line3)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 16px 36px -22px rgba(0,0,0,.55)!important;border-radius:var(--r3)}
+.v3page :is(.sec.light,.sec.blue) :is(h1,h2,h3,h4,h5,p,li,dt,dd,span,a,small,b,strong,time,summary,label,div,figcaption,td,th,caption,legend):not(.btn):not(.btn *):not(.c-btn):not(.c-btn *){color:#fff}
+.v3page :is(.sec.light,.sec.blue) :is(p,li,small,dd,.lede,.arc-meta,.arc-when,.cs-p,.t-d,.best,.aw-note):not(.btn *){color:rgba(255,255,255,.84)}
+.v3page :is(.sec.light,.sec.blue) .tlink{border-color:#fff!important}
+.v3page select option{color:#111}
+.v3page :is(.sec.light,.sec.blue) :is(input,select,textarea){background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.28)!important;color:#fff!important;border-radius:16px!important}
+.v3page .aw-ring{background:conic-gradient(var(--acc) calc(var(--p,84.2) * 1%),rgba(255,255,255,.12) 0)!important}
+.v3page :is(.sec.light,.sec.blue) :focus-visible{--focus:#fff!important;--focus-ring:var(--green)!important}
+
+/* labels and script lettering, same rules as Home */
+.v3page :is(.eyebrow,.kicker,.case-k,.hw-k,.ar-k,.soc-l){text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important}
+.v3page :is(.script,.cl-sign){font-family:var(--display)!important;font-style:italic!important;text-transform:uppercase!important;font-size:1em!important;line-height:inherit!important;transform:none!important;display:inline!important;-webkit-text-stroke:0!important}
+.v3page .cl-sign{font-family:var(--body)!important;text-transform:none!important;font-weight:600;font-size:16px!important}
+.v3page .display .script,.v3page .h1 .script,.v3page .display em,.v3page .display em.acc,.v3page .display em.lime,.v3page .display em.acc.hl{background:var(--hl-g)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;padding:.06em .16em .06em .02em!important;margin:-.06em -.12em -.06em 0!important;display:inline-block!important}
+
+/* one radius, no hard section seams */
+.v3page :is(.ev-card,.alb,.teaser,.fx-card,.rc-pola,.tl-card,.tlh-card,.cs img,.photo-btn img){border-radius:var(--r3)!important}
+.v3page .sec{padding-top:clamp(56px,6vw,96px)!important;padding-bottom:clamp(56px,6vw,96px)!important}
+/* leftovers on Partners and About */
+.v3page :is(.hw-k b,.cat-chips span,.invest-facts li){background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid var(--line3)!important;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)!important}
+.v3page .invest-facts li{border-radius:var(--r3)!important}
+.v3page .invest-facts li *{color:#fff!important}
+.v3page :is(.founder,.connect-letter,.cs,.tier) :is(h1,h2,h3,h4,p,span,b,a,li,small,em,strong,div):not(.btn):not(.btn *){color:#fff}
+.v3page :is(.founder,.connect-letter) :is(p,li){color:rgba(255,255,255,.86)}
+.v3page :is(.founder,.connect-letter) .display em,.v3page .tier b{-webkit-text-fill-color:currentColor}
+.v3page .display em,.v3page .display .script{-webkit-text-fill-color:transparent!important}
+/* gradient words never carry a shadow (it showed through as a dark smudge) */
+.v3page .display em,.v3page .display .script,.v3page .h1 .script,.c-hero .c-script,.c-hero h1 em,body.home-club .display em{text-shadow:none!important;filter:drop-shadow(0 2px 14px rgba(0,0,0,.35))}
+.v3page .founder :is(.eyebrow,h2,.founder-quote,.cl-sign,p,span):not(.btn *){color:#fff!important}
+.v3page .founder .founder-quote{color:rgba(255,255,255,.9)!important}
+/* logomania, very faint, behind the footer */
+.foot{position:relative;isolation:isolate}
+.foot::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('logomania.png') center top/1400px auto repeat;opacity:.025;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 35%);mask-image:linear-gradient(180deg,transparent 0%,#000 35%)}
+@media (max-width:760px){.foot::before{background-size:900px auto}}
+.v3page :is(h1,h2,h3) em{background:var(--hl-g)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;padding:.06em .16em .06em .02em;margin:-.06em -.12em -.06em 0;display:inline-block}
+
+/* =====================================================================
+   v3.7: less green, fewer boxes, quieter labels, print behind calm areas
+   ===================================================================== */
+/* base is a near-black with only a hint of green; green stays as an accent */
+:root{--green:#111816;--green-dn:#0B100E;--c-club:#111816}
+body.home-club,body.club{background-color:#111816!important;background-image:radial-gradient(1100px 700px at 85% -10%,rgba(207,234,143,.06),transparent 60%),radial-gradient(900px 600px at -10% 45%,rgba(46,125,80,.10),transparent 62%)!important}
+.club-nav .nav.scrolled{background:rgba(14,20,18,.78)!important;backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+.nav-sub{background:rgba(14,20,18,.94)}
+.foot{background:transparent!important}
+
+/* not everything is a box: sections sit straight on the page */
+.v3page .sec.light,.v3page .sec.blue,.v3page .sec.light.invest{background:transparent!important;border:0!important;border-radius:0!important}
+.evp .e-sec,.evp .e-list,.evp .e-gallery{background:transparent!important;border-radius:0!important}
+.evp .e-sec{border-top:1px solid rgba(255,255,255,.07)!important}
+.home-club .c-card article{backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* small section labels read as template filler: keep them only in page headers */
+.v3page main .sec .eyebrow,.v3page main .sec .kicker,.v3page main section:not(.hero) > .wrap > .eyebrow{display:none!important}
+.home-club .c-card .c-series::before{display:none}
+
+/* logomania: barely there, behind the calm parts only (footer, the bands, Five ways, the gallery) */
+.foot,.home-club .fx-sec,.home-club .band,.home-club .gal-sec,.v3page .marquee-sec{position:relative;isolation:isolate}
+.foot::before,.home-club .fx-sec::before,.home-club .band::before,.home-club .gal-sec::before{content:""!important;position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('logomania.png') center/1400px auto repeat!important;opacity:.022!important;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#000 20%,#000 80%,transparent 100%)}
+.foot::before{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 35%);mask-image:linear-gradient(180deg,transparent 0%,#000 35%)}
+@media (max-width:760px){.foot::before,.home-club .fx-sec::before,.home-club .band::before,.home-club .gal-sec::before{background-size:900px auto!important}}
+.v3page .founder .display em,.v3page .founder h2 em{background:var(--hl-g)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+.v3page .founder,.v3page .connect-letter{background:rgba(255,255,255,.05)!important}
+.evp .e-series .c-kicker{display:none}
+
+/* =====================================================================
+   v3.8: white bands for the country club feel + readable page headers
+   ===================================================================== */
+.is-white{--wink:#121A17;background:#FFFFFF!important;color:var(--wink)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+body .is-white :is(h1,h2,h3,h4,h5,p,li,dt,dd,span,a,small,b,strong,time,summary,label,div,figcaption,legend):not(.btn):not(.btn *):not(.c-btn):not(.c-btn *):not(.fx-card *):not(.ev-card *):not(.fx *):not(.bc *){color:var(--wink)!important}
+body .is-white :is(p,.lede,li,dd,.arc-meta,.arc-when):not(.fx-card *):not(.ev-card *):not(.fx *){color:#3E4743!important}
+body .is-white .display em,body .is-white .c-display em,body .is-white .display em.acc,body .is-white .display em.lime,body .is-white .display .script{background:linear-gradient(100deg,#1F6B43 0%,#4E9B3A 55%,#8CC63F 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;filter:none!important}
+body .is-white .display em.hl-b,body .is-white .display em.acc.hl-b,body.home-club .fx-sec.is-white .fx-head h2 em.acc.hl-b{background:linear-gradient(100deg,#1D5E95 0%,#3E8FCB 55%,#78BDE8 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+body.home-club section.gal-sec.is-white .gal-head h2.display em.acc{background:linear-gradient(100deg,#1F6B43 0%,#4E9B3A 55%,#8CC63F 100%)!important;-webkit-background-clip:text!important;background-clip:text!important}
+body .is-white .tlink,body .is-white .c-link{color:var(--wink)!important;border-color:var(--wink)!important}
+body .is-white :focus-visible{--focus:#121A17!important;--focus-ring:#fff!important}
+.home-club .is-white::before{filter:invert(1);opacity:.035!important}
+.home-club .fx-sec.is-white{margin:0!important}
+.home-club .fx-sec.is-white,.home-club .gal-sec.is-white{padding-top:clamp(64px,7vw,104px)!important;padding-bottom:clamp(64px,7vw,104px)!important}
+/* event page FAQ on white: light grey pills */
+.evp .e-sec.is-white{width:100%!important;margin:0!important;border-radius:0!important}
+.evp .is-white .e-faq details{background:#F1F4F2!important}
+.evp .is-white .e-faq summary,.evp .is-white .e-faq summary::after{color:var(--wink)!important}
+.evp .is-white .e-faq .a,.evp .is-white .e-faq .a *{color:#3E4743!important}
+/* Events and About on white: cards keep their own look */
+.v3page .is-white .ev-filter,.v3page .is-white .filter-btn,.v3page .is-white .chip{background:#F1F4F2!important;color:var(--wink)!important;border-color:#DCE2DE!important;box-shadow:none!important}
+.v3page .is-white .ev-filter[aria-pressed="true"],.v3page .is-white .filter-btn[aria-pressed="true"]{background:var(--wink)!important;color:#fff!important}
+.v3page .is-white .rc-pola,.v3page .is-white .pola{box-shadow:0 20px 40px -20px rgba(0,0,0,.35)!important}
+
+/* page headers on Events, About and Partners: a soft dark pool behind the words so they stay readable */
+.v3page .hero::before,.v3page .hero-full::before{background:radial-gradient(90% 95% at 0% 72%,rgba(0,0,0,.8) 0%,rgba(0,0,0,.6) 40%,rgba(0,0,0,.2) 70%,rgba(0,0,0,0) 85%),linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 22%)!important}
+.v3page .hero::before,.v3page .hero-full::before{background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.74) 45%,rgba(0,0,0,.5) 60%,rgba(0,0,0,0) 82%),linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 22%)!important}
+@media (max-width:760px){.v3page .hero::before,.v3page .hero-full::before{background:linear-gradient(0deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.7) 55%,rgba(0,0,0,.35) 85%,rgba(0,0,0,.4) 100%)!important}}
+.v3page .hero .wrap>.eyebrow,.v3page .hero .wrap>h1,.v3page .hero .hero-row>.lede,.v3page .hero .wrap>.lede,.v3page .hero .wrap>p{max-width:min(640px,52vw)}
+@media (max-width:760px){.v3page .hero .wrap>.eyebrow,.v3page .hero .wrap>h1,.v3page .hero .hero-row>.lede,.v3page .hero .wrap>.lede,.v3page .hero .wrap>p{max-width:none}}
+.v3page .hero .tlink{text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.v3page .hero .hero-row,.v3page .hero .hero-links,.v3page .hero .hero-ctas,.v3page .hero .stats-row{max-width:min(660px,54vw)}
+@media (max-width:760px){.v3page .hero .hero-row,.v3page .hero .hero-links,.v3page .hero .hero-ctas,.v3page .hero .stats-row{max-width:none}
+  .v3page .hero::before,.v3page .hero-full::before{background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.76) 50%,rgba(0,0,0,.66) 100%)!important}}
+.v3page .hero .hero-btns,.v3page .hero .hero-stats{max-width:min(660px,54vw)}@media (max-width:760px){.v3page .hero .hero-btns,.v3page .hero .hero-stats{max-width:none}}
+/* scrim lives inside the photo layer so it always sits right on top of the photos */
+.v3page .hero-bg::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,.74) 45%,rgba(0,0,0,.5) 60%,rgba(0,0,0,0) 82%),linear-gradient(180deg,rgba(0,0,0,.4) 0%,rgba(0,0,0,0) 22%)}
+@media (max-width:760px){.v3page .hero-bg::after{background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.76) 50%,rgba(0,0,0,.66) 100%)}}
+.v3page .hero::before,.v3page .hero-full::before{background:none!important}
+@media (min-width:761px){.v3page .hero .hh-long{max-width:54vw}}
+/* white bands: kill the older green section gradients */
+body .is-white,body .sec.is-white,body .fx-sec.is-white,body .gal-sec.is-white{background:#fff!important;background-image:none!important;color:var(--wink,#121A17)}
+/* less green: drop the old green section wash everywhere; white bands stay white */
+.home-club .sec:not(.light):not(.blue):not(.has-bg),.home-club .connect{background-image:none!important}
+.home-club .sec.is-white:not(.light):not(.blue):not(.has-bg),.home-club .sec.is-white{background:#fff!important;background-image:none!important}
+.home-club .foot{background:transparent!important}
+.home-club .sec.light.is-white{margin-left:0!important;margin-right:0!important;max-width:none!important;width:auto!important;border-radius:0!important}
+/* soft fade into and out of the white bands, no hard lines */
+.home-club .sec.is-white,.home-club .sec.is-white:not(.light):not(.blue):not(.has-bg){background:linear-gradient(180deg,#111816 0,#3a403d 30px,#c9cdcb 90px,#fff 150px,#fff calc(100% - 150px),#c9cdcb calc(100% - 90px),#3a403d calc(100% - 30px),#111816 100%)!important;padding-top:clamp(120px,12vw,170px)!important;padding-bottom:clamp(120px,12vw,170px)!important}
+.home-club .is-white::before{opacity:.012!important;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 160px,#000 calc(100% - 160px),transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 160px,#000 calc(100% - 160px),transparent 100%)!important}
+.home-club .band::before{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 70%,transparent 100%)!important}

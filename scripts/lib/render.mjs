@@ -8,14 +8,20 @@ const NEW_TAB = '<span class="sr-only"> (opens SweatPals in a new tab)</span>';
 const ext = (href, label, cls = '', extra = '') => `<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener"${extra}>${label}${NEW_TAB}</a>`;
 
 // ---------- shared chrome ----------
+// Upcoming event pages listed under Events in the menu (set by the build).
+let NAV_EVENTS = [];
+export const setNavEvents = (list) => { NAV_EVENTS = list || []; };
+
 export const navHtml = (b, active) => {
   const link = (href, label, key, cls = '') => `<li><a${cls ? ` class="${cls}"` : ''} href="${b}${href}"${active === key ? ' aria-current="page"' : ''}>${label}</a></li>`;
+  const sub = NAV_EVENTS.length ? `<button class="nav-sub-toggle" type="button" aria-expanded="false" aria-controls="nav-sub-events"><span aria-hidden="true">▾</span><span class="sr-only">Upcoming events</span></button><ul class="nav-sub" id="nav-sub-events" hidden>${NAV_EVENTS.map((e) => `<li><a href="${b}${e.path}"><span class="ns-t">${esc(e.title)}</span><span class="ns-d">${esc(e.when)}</span></a></li>`).join('')}<li><a class="ns-all" href="${b}events.html">All events</a></li></ul>` : '';
+  const events = `<li class="has-sub"><a href="${b}events.html"${active === 'events' ? ' aria-current="page"' : ''}>Events</a>${sub}</li>`;
   return `<a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
 <nav class="nav" aria-label="Main">
   <a class="nav-logo" href="${b}index.html"><img src="${b}logo-white.png" alt="510 Society home" width="120" height="38"></a>
   <button class="burger" type="button" aria-expanded="false" aria-controls="nav-links"><span aria-hidden="true">☰</span><span class="sr-only">Menu</span></button>
-  <ul class="nav-links" id="nav-links">${link('index.html', 'Home', 'home')}${link('events.html', 'Events', 'events')}${link('about.html', 'About', 'about')}${link('partners.html', 'Partner with 510', 'partners', 'nav-cta')}</ul>
+  <ul class="nav-links" id="nav-links">${link('index.html', 'Home', 'home')}${events}${link('about.html', 'About', 'about')}${link('partners.html', 'Partner with 510', 'partners', 'nav-cta')}</ul>
 </nav>
 </header>`;
 };
@@ -119,11 +125,11 @@ const shortStatus = (ev) => (ev.status.code === 'on-sale' ? 'On sale' : ev.statu
 
 export const homeUpcoming = (model, b, config) => {
   const list = model.upcoming;
-  const head = `<header class="c-sec-head"><h2 class="c-display c-h2" id="upnext-h">Your next <em>Saturday</em></h2><div class="c-head-end"><a class="c-link" href="${b}events.html">Full calendar</a>${list.length > 1 ? `<div class="c-rail-ctrl" data-rail-ctrl hidden><button type="button" class="c-rail-btn" data-rail-prev aria-controls="upcoming-rail"><span aria-hidden="true">←</span><span class="sr-only">Previous events</span></button><button type="button" class="c-rail-btn" data-rail-next aria-controls="upcoming-rail"><span aria-hidden="true">→</span><span class="sr-only">More events</span></button></div>` : ''}</div></header>`;
+  const head = `<header class="c-sec-head"><h2 class="c-display c-h2" id="upnext-h">Your next <em>Saturday</em></h2><div class="c-head-end"><a class="c-link" href="${b}events.html">Full calendar</a>${list.length > 1 ? `<div class="c-rail-ctrl" data-feature-ctrl><button type="button" class="c-rail-btn" data-feature-pause aria-pressed="false"><span class="fp-ic" aria-hidden="true">❚❚</span><span class="fp-lab sr-only">Pause event highlights</span></button><button type="button" class="c-rail-btn" data-feature-prev aria-controls="upcoming-rail"><span aria-hidden="true">←</span><span class="sr-only">Highlight the previous event</span></button><button type="button" class="c-rail-btn" data-feature-next aria-controls="upcoming-rail"><span aria-hidden="true">→</span><span class="sr-only">Highlight the next event</span></button></div>` : ''}</div></header>`;
   if (!list.length) return `<section class="c-upcoming" id="upcoming" aria-labelledby="upnext-h"><div class="c-wrap">${head}<p class="c-empty">New dates drop to our list first, and they sell out fast. <a class="c-link" href="#list">Join the list</a></p></div></section>`;
   const card = (e, i) => {
     const img = evImg(e);
-    return `<li class="c-card${i === 0 ? ' is-next' : ''}" style="--ec:${e.campaign.color};--et:${e.campaign.text}" data-end="${esc(e.end || e.start)}"><article aria-labelledby="up-${e.slug}">
+    return `<li class="c-card${i === 0 ? ' is-next is-active' : ''}" style="--ec:${e.campaign.color};--et:${e.campaign.text}" data-end="${esc(e.end || e.start)}"><article aria-labelledby="up-${e.slug}">
       <a class="c-card-img${isFlyerImg(e) ? ' is-flyer' : e.campaign.tint ? ' is-tint' : ''}" href="${b}${e.path}" tabindex="-1" aria-hidden="true">${isFlyerImg(e) ? `<span class="c-card-blur" style="background-image:url('${b}${esc(img)}')"></span>` : ''}<img src="${b}${esc(img)}" alt="" loading="${i < 2 ? 'eager' : 'lazy'}" style="object-position:${esc(e.campaign.position)}"></a>
       <div class="c-card-body">
         <p class="c-series">${i === 0 ? 'Next up · ' : ''}${esc(e.series.name)}</p>
@@ -141,7 +147,7 @@ export const homeUpcoming = (model, b, config) => {
   };
   return `<section class="c-upcoming" id="upcoming" aria-labelledby="upnext-h" data-upcoming style="--up-a:${list[0].campaign.color};--up-b:${(list[1] || list[0]).campaign.color}">
   <div class="c-wrap">${head}</div>
-  <div class="c-rail" id="upcoming-rail" data-rail tabindex="0" role="region" aria-label="Upcoming events. Scroll sideways to see more.">
+  <div class="c-rail" id="upcoming-rail" data-rail data-feature tabindex="0" role="region" aria-label="Upcoming events. Scroll sideways to see more.">
     <ol class="c-rail-list" data-next-slot>${list.map(card).join('')}</ol>
   </div>
 </section>`;
@@ -348,7 +354,7 @@ export function eventPage(ev, ctx) {
     </div>
   </div></section>`);
 
-  if (ev.faq.length) S.push(`<section class="e-sec" id="faq" aria-labelledby="faq-h"><div class="c-wrap"><div class="e-sec-head"><h2 class="c-display c-h2" id="faq-h">Before you <em>book</em></h2></div><div class="e-faq">${ev.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="a"><p>${f.email ? esc(f.a).replace(esc(f.email), `<a href="mailto:${f.email}">${f.email}</a>`) : esc(f.a)}</p></div></details>`).join('')}</div></div></section>`);
+  if (ev.faq.length) S.push(`<section class="e-sec is-white" id="faq" aria-labelledby="faq-h"><div class="c-wrap"><div class="e-sec-head"><h2 class="c-display c-h2" id="faq-h">Before you <em>book</em></h2></div><div class="e-faq">${ev.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="a"><p>${f.email ? esc(f.a).replace(esc(f.email), `<a href="mailto:${f.email}">${f.email}</a>`) : esc(f.a)}</p></div></details>`).join('')}</div></div></section>`);
 
   const nxt = ev.nextInSeries;
   const closing = past

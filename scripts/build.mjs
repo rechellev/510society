@@ -11,7 +11,7 @@
 import { readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { readJSON, writeJSON, writeText, exists } from './lib/util.mjs';
 import { buildModel } from './lib/model.mjs';
-import { eventPage, withdrawnPage, icsFile, homeUpcoming, homePast, eventsUpcoming, archive, roadmapHtml, formatsSection, navHtml, footerHtml, listSignup } from './lib/render.mjs';
+import { eventPage, withdrawnPage, icsFile, homeUpcoming, homePast, eventsUpcoming, archive, roadmapHtml, formatsSection, navHtml, setNavEvents, footerHtml, listSignup } from './lib/render.mjs';
 
 export async function build({ root = new URL('..', import.meta.url).pathname, now = new Date(process.env.BUILD_NOW || Date.now()), log = console.log } = {}) {
   const config = await readJSON(root + 'data/config.json', {});
@@ -26,6 +26,7 @@ export async function build({ root = new URL('..', import.meta.url).pathname, no
   delete notes._about;
 
   const model = buildModel({ store, team, slugs, notes, alts, config, now, flyerColors });
+  setNavEvents(model.upcoming.map((e) => ({ title: e.title, when: e.when.card || e.when.short, path: e.path })));
 
   // 1. One page per edition. URLs never change once assigned (data/slugs.json).
   for (const ev of model.events) {

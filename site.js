@@ -68,6 +68,20 @@
     timers.add(t); t.sync(); return t;
   };
 
+  /* ---------- Events submenu (upcoming event pages) ---------- */
+  $$('.has-sub').forEach((li) => {
+    const btn = $('.nav-sub-toggle', li), menu = $('.nav-sub', li);
+    if (!btn || !menu) return;
+    const set = (open, back) => { btn.setAttribute('aria-expanded', String(open)); menu.hidden = !open; if (!open && back) btn.focus(); };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    li.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { e.stopPropagation(); set(false, true); } });
+    li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget)) set(false); });
+    const fine = matchMedia('(hover: hover) and (min-width: 901px)');
+    li.addEventListener('mouseenter', () => { if (fine.matches) set(true); });
+    li.addEventListener('mouseleave', () => { if (fine.matches) set(false); });
+    document.addEventListener('click', (e) => { if (!li.contains(e.target)) set(false); });
+  });
+
   /* ---------- hero slideshow with controls ---------- */
   $$('.hero, .c-hero').forEach((hero) => {
     const slides = $$('.hero-slides .slide', hero), dots = $$('.slide-dots i', hero);
@@ -199,8 +213,29 @@
     pb?.addEventListener('click', () => { auto.paused = !auto.paused; auto.sync(); plabel(); });
     const s0 = auto.sync; auto.sync = () => { s0(); plabel(); }; plabel();
   });
+
+  /* ---------- upcoming events: highlight one at a time, the highlighted card grows ---------- */
+  $$('[data-feature]').forEach((rail) => {
+    const sec = rail.closest('section'), cards = $$('.c-card', rail), list = $('.c-rail-list', rail);
+    if (cards.length < 2) return;
+    const pb = $('[data-feature-pause]', sec);
+    let a = 0;
+    const show = (i, user) => {
+      a = (i + cards.length) % cards.length;
+      cards.forEach((c, k) => c.classList.toggle('is-active', k === a));
+      const pad = parseFloat(getComputedStyle(list).paddingLeft) || 0;
+      if (rail.scrollWidth > rail.clientWidth + 4) rail.scrollTo({ left: Math.max(0, cards[a].offsetLeft - pad), behavior: motionOff() ? 'auto' : 'smooth' });
+    };
+    $('[data-feature-prev]', sec)?.addEventListener('click', () => show(a - 1, true));
+    $('[data-feature-next]', sec)?.addEventListener('click', () => show(a + 1, true));
+    cards.forEach((c, k) => c.addEventListener('focusin', () => { if (k !== a) show(k, true); }));
+    const auto = ticker(() => show(a + 1), 6000, rail);
+    const lab = () => { if (!pb) return; const p = auto.paused || motionOff(); pb.setAttribute('aria-pressed', String(p)); $('.fp-lab', pb).textContent = p ? 'Play event highlights' : 'Pause event highlights'; $('.fp-ic', pb).textContent = p ? '▶' : '❚❚'; };
+    pb?.addEventListener('click', () => { auto.paused = !auto.paused; auto.sync(); lab(); });
+    const s0 = auto.sync; auto.sync = () => { s0(); lab(); }; lab();
+  });
   /* ---------- upcoming rail (horizontal scroll with buttons) ---------- */
-  $$('[data-rail]').forEach((rail) => {
+  $$('[data-rail]:not([data-feature])').forEach((rail) => {
     const sec = rail.closest('section'), ctrl = sec && $('[data-rail-ctrl]', sec);
     if (!ctrl) return;
     const prev = $('[data-rail-prev]', ctrl), next = $('[data-rail-next]', ctrl);
