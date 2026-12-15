@@ -11,7 +11,7 @@
 import { readdir, readFile, writeFile, rm } from 'node:fs/promises';
 import { readJSON, writeJSON, writeText, exists } from './lib/util.mjs';
 import { buildModel } from './lib/model.mjs';
-import { eventPage, withdrawnPage, icsFile, homeUpcoming, homePast, eventsUpcoming, archive, roadmapHtml, formatsSection, navHtml, setNavEvents, footerHtml, listSignup } from './lib/render.mjs';
+import { eventPage, withdrawnPage, icsFile, homeUpcoming, homePast, homeNext, eventsUpcoming, archive, roadmapHtml, formatsSection, navHtml, setNavEvents, footerHtml, listSignup } from './lib/render.mjs';
 
 export async function build({ root = new URL('..', import.meta.url).pathname, now = new Date(process.env.BUILD_NOW || Date.now()), log = console.log } = {}) {
   const config = await readJSON(root + 'data/config.json', {});
@@ -49,7 +49,7 @@ export async function build({ root = new URL('..', import.meta.url).pathname, no
 
   // 3. Generated regions inside the hand-written pages.
   const regions = {
-    'index.html': { nav: navHtml('', 'home'), footer: footerHtml('', config), 'home-upcoming': homeUpcoming(model, '', config), 'home-past': homePast(model, ''), 'list-signup': listSignup({ config, source: 'Home', id: 'list' }) },
+    'index.html': { nav: navHtml('', 'home'), footer: footerHtml('', config), 'home-upcoming': homeUpcoming(model, '', config), 'home-past': homePast(model, ''), 'home-next': homeNext(model, ''), 'list-signup': listSignup({ config, source: 'Home', id: 'list' }) },
     'events.html': { nav: navHtml('', 'events'), footer: footerHtml('', config), 'events-upcoming': eventsUpcoming(model, '', config), 'events-archive': archive(model, ''), 'photo-alt': `<script type="application/json" id="photo-alt">${JSON.stringify(alts)}</script>`, 'list-signup': listSignup({ config, source: 'Events', id: 'list' }) },
     'about.html': { nav: navHtml('', 'about'), footer: footerHtml('', config), 'list-signup': listSignup({ config, source: 'About', id: 'list' }) },
     'partners.html': { nav: navHtml('', 'partners'), footer: footerHtml('', config), roadmap: roadmapHtml(roadmap), 'list-signup': listSignup({ config, source: 'Partners', id: 'list', heading: 'Not a brand? Join the guest list', lede: 'Come see it for yourself. Presales and new dates go to the list first.' }) },

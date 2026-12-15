@@ -667,3 +667,151 @@ html body.home-club .c-upcoming .c-rail .c-rail-list{width:100%!important;max-wi
 .v3page .hero:has(+ .is-white) .slide-ctrl{bottom:250px!important;z-index:6}
 /* gliding rails: no snapping while they drift */
 .is-gliding{scroll-snap-type:none!important;scroll-behavior:auto!important}
+
+/* ===================================================================
+   v4 — Brand system (Dec 15 direction)
+   One system: wordmark in the nav, ball marks for compact and editorial
+   moments (rotating through the five ball colours), Racing Sans display,
+   Sloop Script only as a rare accent, ball colours carried by each series.
+   =================================================================== */
+:root{--b-tennis:#BEDD20;--b-pickle:#F08A3C;--b-pilates:#F28DB2;--b-yoga:#61C5F4;--b-henny:#D92F26}
+
+/* logomania: no longer a wallpaper. One cropped accent on the featured event. */
+.foot::before,.home-club .fx-sec::before,.home-club .band::before,.home-club .gal-sec::before,.home-club .c-past::before,.home-club .is-white::before{background:none!important;content:none!important}
+.home-club .c-upcoming .c-card article{position:relative;overflow:hidden}
+.home-club .c-upcoming .c-card-body{position:relative;z-index:1}
+.home-club .c-upcoming .c-card article::after{content:"";position:absolute;right:-90px;bottom:-120px;width:420px;height:420px;z-index:0;pointer-events:none;background:url('logomania.png') 0 0/760px auto no-repeat;opacity:.14;transform:rotate(-12deg);-webkit-mask-image:radial-gradient(circle at 60% 60%,#000 30%,transparent 70%);mask-image:radial-gradient(circle at 60% 60%,#000 30%,transparent 70%)}
+
+/* Sloop Script: a rare accent, never a heading */
+.script-accent{font-family:var(--script);font-weight:400;font-size:1.55em;line-height:1;color:#F7C6D9;text-transform:none;letter-spacing:0;margin-right:.35em;vertical-align:-.12em}
+
+/* Home: the next event pinned in the hero */
+.hero-next{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:10px 20px 10px 10px;border-radius:999px;background:rgba(10,20,16,.55);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;text-decoration:none;max-width:100%;transition:background .3s,border-color .3s}
+.hero-next:hover{background:rgba(10,20,16,.75);border-color:var(--sc)}
+.hn-ball{width:44px;height:44px;flex:none}
+.hn-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.hn-k{font:700 11px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--sc)}
+.hn-t{font:400 20px/1.1 var(--display);text-transform:uppercase;font-style:italic}
+.hn-d{font:500 13px/1.3 var(--body);color:rgba(255,255,255,.86)}
+.hn-arr{font-size:20px;margin-left:6px}
+@media (max-width:600px){.hn-t{font-size:17px}.hn-d{font-size:12px}}
+
+/* Events: a sharp, scannable calendar */
+.cal-list{display:flex;flex-direction:column;gap:14px;margin-top:28px}
+.cal-row{display:grid!important;grid-template-columns:92px 150px minmax(0,1.4fr) minmax(0,1.6fr) auto;align-items:center;gap:22px;padding:14px 22px 14px 14px!important;border-radius:var(--r3,28px)!important;background:#fff!important;border:1px solid #E3E8E5!important;box-shadow:0 18px 40px -28px rgba(0,0,0,.35)!important;position:relative;min-height:0!important;color:#121A17!important}
+.cal-row::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:5px;border-radius:0 6px 6px 0;background:var(--sc)}
+.cal-row .bg{display:none}
+.cal-date{display:flex;flex-direction:column;align-items:center;justify-content:center;height:92px;border-radius:20px;background:color-mix(in srgb,var(--sc) 22%,#fff);color:#121A17}
+.cal-m{font:800 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.cal-d{font:400 40px/1 var(--display)}
+.cal-w{font:600 12px/1 var(--body);color:#3E4743}
+.cal-img{display:block;height:92px;border-radius:18px;overflow:hidden}
+.cal-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.cal-row:hover .cal-img img{transform:scale(1.05)}
+.cal-series{display:flex;align-items:center;gap:8px;margin:0 0 4px;font:700 12px/1.2 var(--body);letter-spacing:.04em;text-transform:uppercase;color:#3E4743!important}
+.cal-ball{width:18px;height:18px}
+.cal-title{margin:0;font:400 clamp(22px,2vw,28px)/1.05 var(--display);font-style:italic;text-transform:uppercase}
+.cal-title a{color:#121A17!important;text-decoration:none}
+.cal-title a:hover{text-decoration:underline}
+.cal-tag{margin:6px 0 0;font:500 14px/1.35 var(--body);color:#3E4743!important}
+.cal-facts{display:grid;grid-template-columns:1.3fr .8fr 1fr;gap:16px;margin:0}
+.cal-facts dt{font:700 11px/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase;color:#5A645F!important;margin-bottom:4px}
+.cal-facts dd{margin:0;font:600 14px/1.35 var(--body);color:#121A17!important}
+.cal-status{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;background:#F1F4F2;font:700 13px/1.2 var(--body);color:#121A17}
+.cal-status i{width:8px;height:8px;border-radius:50%;background:#2F8F5B}
+.cal-status.st-presale i{background:#E3A400}.cal-status.st-sold-out i{background:#C8312A}
+.cal-sub{display:block;margin-top:5px;font:500 12px/1.3 var(--body);color:#5A645F}
+.cal-act{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.cal-act .c-btn{min-height:46px;padding:0 22px;font-size:14px;white-space:nowrap}
+.cal-act .c-link{color:#121A17!important;border-color:#121A17!important}
+@media (max-width:1100px){.cal-row{grid-template-columns:84px minmax(0,1fr) auto}.cal-img{display:none}.cal-facts{grid-column:2/4;grid-row:2}.cal-act{grid-column:3;grid-row:1}}
+@media (max-width:640px){.cal-row{grid-template-columns:72px minmax(0,1fr);gap:14px;padding:12px 14px 16px 12px!important}.cal-date{height:84px}.cal-facts{grid-column:1/-1;grid-template-columns:1fr 1fr}.cal-facts>div:first-child{grid-column:1/-1}.cal-act{grid-column:1/-1;grid-row:auto;flex-direction:row;align-items:center;justify-content:space-between}}
+/* the What's coming band holds the calendar full width */
+.v3page .is-white .cal-list{width:100%}
+
+/* Past events list: series colour edge + ball */
+.v3page li.arc{position:relative}
+.v3page li.arc::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--sc)}
+
+/* Event details: an invitation, with a program card */
+.e-program{position:relative;overflow:hidden;padding:30px 30px 26px;border-radius:var(--r3,28px);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#fff}
+.e-program::after{content:"";position:absolute;right:-110px;top:-110px;width:300px;height:300px;pointer-events:none;background:url('logomania.png') 0 0/620px auto no-repeat;opacity:.1;transform:rotate(14deg);-webkit-mask-image:radial-gradient(circle at 40% 60%,#000 25%,transparent 70%);mask-image:radial-gradient(circle at 40% 60%,#000 25%,transparent 70%)}
+.e-series-ball{display:block;width:56px;height:56px;margin-bottom:14px}
+.e-program-h{font:400 26px/1 var(--display);font-style:italic;text-transform:uppercase;margin:0 0 16px;color:#fff}
+.e-prog{list-style:none;margin:0 0 20px;padding:0;position:relative}
+.e-prog li{display:grid;grid-template-columns:18px 1fr;column-gap:14px;padding:0 0 16px;position:relative}
+.e-prog li::before{content:"";grid-row:1/3;width:12px;height:12px;margin-top:4px;border-radius:50%;background:var(--sc);box-shadow:0 0 0 4px color-mix(in srgb,var(--sc) 30%,transparent)}
+.e-prog li:not(:last-child)::after{content:"";position:absolute;left:5px;top:22px;bottom:2px;width:2px;background:rgba(255,255,255,.2)}
+.e-prog b{font:700 15px/1.3 var(--body);color:#fff}
+.e-prog span{grid-column:2;font:500 14px/1.45 var(--body);color:rgba(255,255,255,.82)}
+.e-prog-cta{margin-bottom:14px}
+.e-presents{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px}
+
+/* Recaps: editorial photo story */
+.evp .e-photos{display:grid!important;grid-template-columns:repeat(6,1fr)!important;grid-auto-rows:clamp(110px,11vw,170px)!important;grid-auto-flow:dense;gap:12px!important}
+.evp .e-photos li{grid-column:span 2;grid-row:span 2}
+.evp .e-photos li:nth-child(7n+1){grid-column:span 4;grid-row:span 3}
+.evp .e-photos li:nth-child(7n+4){grid-column:span 2;grid-row:span 3}
+.evp .e-photos li:nth-child(7n+6){grid-column:span 3;grid-row:span 2}
+.evp .e-photos li:nth-child(7n+7){grid-column:span 3;grid-row:span 2}
+.evp .e-photos li,.evp .e-photos .photo-btn,.evp .e-photos img{height:100%!important;width:100%!important}
+.evp .e-photos img{object-fit:cover;border-radius:var(--r3,28px)}
+.evp .e-photos .photo-btn{border-radius:var(--r3,28px);overflow:hidden;aspect-ratio:auto!important}
+@media (max-width:700px){.evp .e-photos{grid-template-columns:repeat(2,1fr)!important;grid-auto-rows:42vw!important}.evp .e-photos li,.evp .e-photos li:nth-child(n){grid-column:span 1;grid-row:span 1}.evp .e-photos li:nth-child(5n+1){grid-column:span 2;grid-row:span 1}}
+.evp .e-stats b{color:var(--acc,#CFF56B)}
+
+/* Footer: wordmark plus a rotating ball mark */
+.foot-marks{display:flex;align-items:center;justify-content:center;gap:16px}
+.foot-balls{position:relative;width:52px;height:52px;flex:none}
+/* ticket bar: the series ball as the compact mark */
+.tb-ball{width:40px;height:40px;flex:none}
+.tb-in{display:flex;align-items:center;gap:14px}
+
+/* Motion: real photos carry the energy. Slow drift on the hero, soft reveals on big images. */
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+html:not(.motion-off) .hero-slides .slide.on,html:not(.motion-off) .c-hero-img .slide.on{animation:kb 9s ease-out both}
+.rv-img{clip-path:inset(6% 6% 6% 6% round var(--r3,28px));opacity:.001;transform:scale(1.03);transition:clip-path 1.1s cubic-bezier(.2,.7,.1,1),opacity .9s ease,transform 1.4s cubic-bezier(.2,.7,.1,1)}
+.rv-img.in{clip-path:inset(0 0 0 0 round var(--r3,28px));opacity:1;transform:none}
+html.motion-off .rv-img,html:not(.js) .rv-img{clip-path:none;opacity:1;transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){.rv-img{clip-path:none!important;opacity:1!important;transform:none!important;transition:none!important}.hero-slides .slide.on{animation:none!important}}
+html body .cal-row .cal-date span{color:#121A17!important;opacity:1!important}
+html body .cal-row .cal-w{color:#3E4743!important}
+html body .cal-row .cal-status{color:#121A17!important;background:#F1F4F2!important}
+html body .cal-row .cal-sub{color:#5A645F!important}
+.e-presents .script-accent{color:#fff!important;font-size:2em;opacity:.95}
+/* recap mosaic that tiles cleanly: lead photo 2x2, then a rhythm of singles and wides */
+.evp .e-photos{grid-template-columns:repeat(4,1fr)!important;grid-auto-rows:clamp(150px,16vw,240px)!important}
+.evp .e-photos li,.evp .e-photos li:nth-child(n){grid-column:span 1!important;grid-row:span 1!important}
+.evp .e-photos li:nth-child(8n+1){grid-column:span 2!important;grid-row:span 2!important}
+.evp .e-photos li:nth-child(8n+6){grid-column:span 2!important}
+@media (max-width:700px){.evp .e-photos{grid-template-columns:repeat(2,1fr)!important;grid-auto-rows:44vw!important}.evp .e-photos li:nth-child(8n+1){grid-column:span 2!important;grid-row:span 1!important}.evp .e-photos li:nth-child(8n+6){grid-column:span 2!important}}
+
+/* ===== brick galleries: two offset rows of mixed widths that glide slowly ===== */
+.brick-rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:6px 0 18px;outline-offset:4px}
+.brick-rail::-webkit-scrollbar{display:none}
+.brick-row{display:flex;gap:12px;list-style:none;margin:0;padding:0 clamp(22px,4vw,64px);width:max-content}
+.brick-row+.brick-row{margin-top:12px;padding-left:calc(clamp(22px,4vw,64px) + 150px)}
+.brick-row li{flex:none;height:clamp(170px,19vw,260px);width:clamp(240px,24vw,360px);border-radius:var(--r3,28px);overflow:hidden;margin:0}
+.brick-row li:nth-child(3n+2){width:clamp(180px,17vw,250px)}
+.brick-row li:nth-child(3n){width:clamp(300px,31vw,460px)}
+.brick-row+.brick-row li:nth-child(3n+1){width:clamp(300px,31vw,460px)}
+.brick-row+.brick-row li:nth-child(3n){width:clamp(240px,24vw,360px)}
+.brick-row img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s ease}
+.brick-row li:hover img{transform:scale(1.04)}
+.brick-row .photo-btn{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:inherit;overflow:hidden}
+.evp .brick-rail .rv-img,.brick-rail .rv-img{clip-path:none;opacity:1;transform:none}
+.evp .e-gallery .brick-rail{margin-top:18px}
+#recap .brick-rail{margin:8px calc(-1 * clamp(22px,4vw,64px)) 0}
+@media (max-width:700px){.brick-row li{height:150px;width:210px}.brick-row li:nth-child(3n+2){width:150px}.brick-row li:nth-child(3n),.brick-row+.brick-row li:nth-child(3n+1){width:260px}.brick-row+.brick-row{padding-left:calc(clamp(22px,4vw,64px) + 70px)}}
+
+/* ===== glassy calendar rows, tinted by the event's own colour ===== */
+.v3page .is-white:has(.cal-list){position:relative;overflow:hidden}
+.cal-list{position:relative}
+.cal-list::before{content:"";position:absolute;inset:-60px -40px;z-index:0;pointer-events:none;background:radial-gradient(40% 70% at 12% 30%,rgba(97,197,244,.35),transparent 70%),radial-gradient(35% 70% at 85% 70%,rgba(190,221,32,.35),transparent 70%),radial-gradient(30% 60% at 50% 100%,rgba(242,141,178,.28),transparent 70%);filter:blur(10px)}
+.cal-row{z-index:1;background:linear-gradient(135deg,color-mix(in srgb,var(--sc) 20%,rgba(255,255,255,.62)) 0%,rgba(255,255,255,.5) 55%,color-mix(in srgb,var(--sc) 10%,rgba(255,255,255,.55)) 100%)!important;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.85)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,0,0,.04),0 24px 50px -30px color-mix(in srgb,var(--sc) 60%,rgba(0,0,0,.5))!important}
+.cal-date{background:linear-gradient(160deg,rgba(255,255,255,.85),color-mix(in srgb,var(--sc) 35%,rgba(255,255,255,.5)))!important;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 10px 22px -14px rgba(0,0,0,.35)}
+html body .cal-row .cal-status{background:rgba(255,255,255,.7)!important;border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 0 #fff}
+.cal-img{box-shadow:0 12px 26px -16px rgba(0,0,0,.45)}
+/* only the title link is the stretched hit area; actions sit above it */
+.cal-row .ev-link::after{z-index:1}
+.cal-row .cal-act,.cal-row .cal-act *{position:relative;z-index:3}

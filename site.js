@@ -172,8 +172,14 @@
     ctl.addEventListener('click', () => { t.paused = !t.paused; t.sync(); lab(); });
     const s = t.sync; t.sync = () => { s(); lab(); }; lab();
   });
+  /* ---------- soft reveals on the big photos (never on nav, tickets or forms) ---------- */
+  if ('IntersectionObserver' in window && !motionOff()) {
+    const pics = $$('.e-band img, .gal-sec img, .teaser img, .cs-img, .e-photos img, .c-past img, .founder img, .story img');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    pics.forEach((p) => { p.classList.add('rv-img'); io.observe(p); });
+  }
   /* ---------- slow glide for photo rails (albums, timeline, event photos) ---------- */
-  $$('.album-rail, .tlh-track, .evp [data-rail]').forEach((r) => {
+  $$('.album-rail, .tlh-track, .evp [data-rail], .brick-rail').forEach((r) => {
     if (r.dataset.glide) return; r.dataset.glide = '1';
     let pos = r.scrollLeft, wait = 0;
     r.classList.add('is-gliding');

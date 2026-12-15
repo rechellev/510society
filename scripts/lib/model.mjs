@@ -6,12 +6,12 @@ import { parseLink } from './sweatpals.mjs';
 // Colors are the Studio's. `cat` drives the Events page filter.
 export const SERIES = [
   { re: /henny|tenny|black joy|510 day|culture/i, name: 'Henny & Tenny', color: '#D92F26', ball: 'b-henny.png', photo: 'x-henny-ball.jpg', cat: 'Culture', blurb: "Tennis, music, and culture, timed to Oakland's Black Joy Parade and Juneteenth." },
-  { re: /pickle/i, name: 'Pickle & Palomas', color: '#E3913A', ball: 'b-pickle.png', photo: 'pickle-pink-rail.jpg', cat: 'Racquet', blurb: 'Pickleball for every level, a Paloma bar, and a vendor market. Easy to pick up, impossible to leave.' },
+  { re: /pickle/i, name: 'Pickle & Palomas', color: '#F08A3C', ball: 'b-pickle.png', photo: 'pickle-pink-rail.jpg', cat: 'Racquet', blurb: 'Pickleball for every level, a Paloma bar, and a vendor market. Easy to pick up, impossible to leave.' },
   { re: /canvas|cabernet|paint/i, name: 'Canvas & Cabernet', color: '#7B3FF2', ball: 'b-tennis.png', photo: 'g-canvas.jpg', cat: 'Socials', blurb: 'Mats swapped for paintbrushes and wine glasses. A sip-and-paint with a DJ and 510 energy.' },
   { re: /santa|holiday/i, name: 'Holiday', color: '#D8CFD6', ball: 'b-tennis.png', photo: 'g-marquee.jpg', cat: 'Socials', blurb: 'Holiday socials to close out the year.' },
   { re: /wellness weekend/i, name: 'Wellness Weekend', color: '#F2C230', text: '#6E5200', ball: 'b-pilates.png', photo: 'pilates-room.jpg', cat: 'Movement', blurb: 'Three days to move, recover and connect.' },
   { re: /pilates|prosecco|wellness/i, name: 'Pilates & Prosecco', color: '#F28DB2', ball: 'b-pilates.png', photo: 'pilates-room.jpg', cat: 'Movement', blurb: 'Mat Pilates with a live DJ, then bubbles and conversation. Our most shared format, and it fills up fast.' },
-  { re: /tennis|courtside|tees|us open/i, name: 'Tennis & Tequila', color: '#2F8F5B', ball: 'b-tennis.png', photo: 'tennis-friends.jpg', cat: 'Racquet', blurb: 'Rotating court games for every level, a full bar, a DJ, and the best-dressed crowd in the Bay.' },
+  { re: /tennis|courtside|tees|us open/i, name: 'Tennis & Tequila', color: '#BEDD20', ball: 'b-tennis.png', photo: 'tennis-friends.jpg', cat: 'Racquet', blurb: 'Rotating court games for every level, a full bar, a DJ, and the best-dressed crowd in the Bay.' },
   { re: /yoga/i, name: 'Trap Yoga', color: '#61C5F4', ball: 'b-yoga.png', photo: 'ty-overhead.jpg', cat: 'Movement', blurb: 'Real flow set to trap and R&B with Bay Fit Co., then a social so you can meet the mat next to you.' },
   { re: /./, name: '510 Originals', color: '#E2B26E', ball: 'b-tennis.png', photo: 'g-marquee.jpg', cat: 'Socials', blurb: 'Sweat first, sip second. Every 510 event is beginner friendly and made for meeting new people.' },
 ];
@@ -31,6 +31,22 @@ export const readable = (color, ink) => {
   return { color: c, ink: '#FFFFFF' };
 };
 export const textOn = (color, bg = '#F5F0E6') => { let c = color; for (let i = 0; i < 20 && ratio(c, bg) < 4.6; i++) c = darken(c, 0.9); return c; };
+
+// The five ball marks. An event wears the ball whose colour its flyer hints at.
+export const BALLS = [
+  { ball: 'b-tennis.png', color: '#BEDD20' }, { ball: 'b-pickle.png', color: '#F08A3C' },
+  { ball: 'b-pilates.png', color: '#F28DB2' }, { ball: 'b-yoga.png', color: '#61C5F4' }, { ball: 'b-henny.png', color: '#D92F26' },
+];
+const hsl = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn; let h = 0;
+  if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360; const l = (mx + mn) / 2; const sat = d ? d / (1 - Math.abs(2 * l - 1)) : 0; return [h, sat, l]; };
+export const ballFor = (hex, fallback) => {
+  if (!/^#[0-9a-f]{6}$/i.test(hex || '')) return fallback;
+  const [h, sat] = hsl(hex); if (sat < 0.18) return fallback;
+  let best = BALLS[0], bd = 999;
+  for (const x of BALLS) { const bh = hsl(x.color)[0]; const dd = Math.min(Math.abs(h - bh), 360 - Math.abs(h - bh)); if (dd < bd) { bd = dd; best = x; } }
+  return best;
+};
+
 export const seriesOf = (title) => SERIES.find((s) => s.re.test(title || ''));
 
 // The price a tier is selling at right now (a timed offer if one is running).
@@ -212,6 +228,7 @@ export function buildModel({ store, team, slugs, notes, alts, config, now, flyer
     merged.where = merged.venue.announced
       ? [merged.venue.name, merged.venue.address].filter(Boolean).join(', ')
       : `${merged.venue.city || 'Bay Area'}. Exact location announced closer to the date.`;
+    { const hint = (rec.imageId && flyerColors[`${rec.imageId}.webp`]) || t.campaign?.color || null; const sb = BALLS.find((x) => x.ball === merged.series.ball) || BALLS[0]; merged.accent = hint ? ballFor(hint, { ball: merged.series.ball, color: merged.series.color }) : { ball: merged.series.ball, color: sb.ball === merged.series.ball ? merged.series.color : merged.series.color }; }
     merged.whereShort = merged.venue.announced ? (merged.venue.name || merged.venue.address.split(',')[0]) + (merged.venue.city ? `, ${merged.venue.city}` : '') : `${merged.venue.city || 'Bay Area'} · location TBA`;
     events.push(merged);
   }
