@@ -5,7 +5,7 @@
     "username": "510society_",
     "name": "510 Society",
     "members": 1284,
-    "eventsCount": 18,
+    "eventsCount": 19,
     "rsvps": 1705
   },
   "events": {
@@ -1434,7 +1434,7 @@
       "availability": "available",
       "updatedAt": "2026-12-11T04:56:53.098Z",
       "firstSeen": "2026-12-11T19:50:59.824Z",
-      "state": "listed"
+      "state": "withdrawn"
     },
     "sp:a6817b40-6bff-4ec9-aeeb-a2628e00a764": {
       "key": "sp:a6817b40-6bff-4ec9-aeeb-a2628e00a764",
@@ -1497,5 +1497,5 @@
       "state": "listed"
     }
   },
-  "updated": "2026-12-15T21:46:48.413Z"
+  "updated": "2026-12-16T22:18:32.034Z"
 }

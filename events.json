@@ -1,33 +1,13 @@
 {
   "source": "sweatpals",
-  "updated": "2026-12-15T21:46:48.413Z",
+  "updated": "2026-12-16T22:18:32.034Z",
   "stats": {
-    "events": 18,
+    "events": 19,
     "rsvps": 1705,
     "members": 1284,
     "activations": 19
   },
   "events": [
-    {
-      "slug": "pilates-and-prosecco-january-2027",
-      "page": "events/pilates-and-prosecco-january-2027/",
-      "title": "Pilates & Prosecco",
-      "series": "Pilates & Prosecco",
-      "start": "2027-01-09T19:00:00.000Z",
-      "end": "2027-01-09T23:00:00.000Z",
-      "date": "2027-01-09",
-      "venue": "Oakland · location TBA",
-      "city": "Oakland",
-      "url": "https://sweatpals.com/event/pilates-prosecco-1e/2027-01-09",
-      "ticket": "https://sweatpals.com/event/pilates-prosecco-1e/2027-01-09",
-      "status": "presale",
-      "statusLabel": "On sale Fri, Dec 18, 10 AM PT",
-      "price": "$29.99",
-      "image": "d002c342-d894-4c70-9ca2-bc6f9bc807f6.webp",
-      "going": 1,
-      "summary": "New Pilates & Prosecco date. Mat Pilates with a live DJ, then bubbles and conversation. Our most shared format, and it fills up fast.",
-      "sponsors": []
-    },
     {
       "slug": "wellness-weekend-w-san-francisco-january-2027",
       "page": "events/wellness-weekend-w-san-francisco-january-2027/",
