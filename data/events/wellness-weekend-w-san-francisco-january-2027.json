@@ -1,37 +1,4 @@
 {
   "sweatpals": "https://sweatpals.com/retreat/w-wellness-weekend/2027-01-22",
-  "tagline": "Three days to move, recover and connect",
-  "artwork": {
-    "alt": "Wellness Weekend flyer: Get ready for Wellness Weekend, with guests high-fiving during an outdoor workout. Presented by Over The Top, 510 Society and W San Francisco"
-  },
-  "campaign": {},
-  "title": "Pilates & Prosecco at W Wellness Weekend",
-  "series": "Pilates & Prosecco",
-  "schedule": [
-    {
-      "time": "Fri, Jan 22, 6 PM",
-      "item": "The weekend kicks off"
-    },
-    {
-      "time": "",
-      "item": "Pilates & Prosecco"
-    },
-    {
-      "time": "",
-      "item": "Morning run club and group fitness"
-    },
-    {
-      "time": "",
-      "item": "Recovery and reset treatments"
-    },
-    {
-      "time": "",
-      "item": "Dance classes, socials and a local wellness market"
-    },
-    {
-      "time": "Sun, Jan 24, 6 PM",
-      "item": "Wrap"
-    }
-  ],
-  "navLabel": "Wellness Weekend"
+  "hide": true
 }

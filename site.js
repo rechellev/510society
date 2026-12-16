@@ -173,6 +173,12 @@
     ctl.addEventListener('click', () => { t.paused = !t.paused; t.sync(); lab(); });
     const s = t.sync; t.sync = () => { s(); lab(); }; lab();
   });
+  /* ---------- Get on the list: a different real event photo on every visit ---------- */
+  {
+    const POOL = ['ty-five-laugh.jpg', 'g-hugs.jpg', 'g-trap-grp.jpg', 'pk-crowd.jpg', 'g-ttt-court.jpg', 'g-canvas-toast.jpg', 'g-henny-bar.jpg', 'pickle-pals.jpg', 'g-tt-lineup.jpg', 'pp-balloons.jpg', 'courtside-laughs.jpg', 'g-potc-a.jpg', 'pk2-crowd.jpg', 'g-bcc-balloons.jpg'];
+    const me = document.querySelector('script[src*="site.js"]'); const base = me ? me.getAttribute('src').replace(/site\.js.*$/, '') : '';
+    $$('#list > .bg, .e-list > .bg').forEach((bg) => { const pick = POOL[Math.floor(Math.random() * POOL.length)]; bg.style.backgroundImage = `url('${base}${pick}')`; bg.style.backgroundPosition = '50% 45%'; });
+  }
   /* ---------- hero slideshow: dots live inside the control pill ---------- */
   $$('.slide-ctrl').forEach((ctrl) => {
     const hero = ctrl.closest('.hero, .c-hero'); const dots = hero && $('.slide-dots', hero);
@@ -406,4 +412,22 @@
 
   const yr = $('[data-year]'); if (yr) yr.textContent = new Date().getFullYear();
   applyMotion();
+})();
+
+/* count-up on partner stats (respects reduced motion) */
+(() => {
+  if (!document.querySelector('.hero-stats, .invest-facts')) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const els = [...document.querySelectorAll('.hero-stats b, .invest-facts b')];
+  const run = (el) => {
+    const final = el.textContent.trim(); const n = parseInt(final.replace(/,/g, ''), 10);
+    if (!n || el.dataset.counted) return; el.dataset.counted = '1';
+    const t0 = performance.now(), dur = 1400;
+    const step = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = p < 1 ? Math.round(n * e).toLocaleString('en-US') : el.textContent.replace(/^[\d,]+$/, '') || final;
+      if (p >= 1) el.textContent = final; else requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { io.unobserve(en.target); setTimeout(() => run(en.target), 250); } }), { threshold: 0.6 });
+  els.forEach((el) => io.observe(el));
 })();

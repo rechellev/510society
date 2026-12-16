@@ -78,6 +78,7 @@ export function statusOf(ev, now) {
   const ended = new Date(ev.end || ev.start).getTime() <= t;
   if (ev.state === 'withdrawn') return { code: 'withdrawn', label: 'No longer listed' };
   if (ev.eventStatus === 'canceled') return { code: 'canceled', label: 'Canceled' };
+  if (ev.notPublic && !(new Date(ev.end || ev.start).getTime() <= t)) return { code: 'soon', label: 'Tickets open soon', short: 'Tickets soon' };
   if (ended) return { code: 'past', label: 'Past event' };
   if (ev.eventStatus === 'postponed') return { code: 'postponed', label: 'Postponed' };
   const soldOut = ev.availability === 'sold-out' || (ev.capacity && ev.going >= ev.capacity);
@@ -94,6 +95,7 @@ export function ticketOf(ev, status) {
     case 'presale': return { href: listing, label: ev.presaleList ? 'Get presale access' : 'See it on SweatPals', primary: true };
     case 'sold-out': return { href: listing, label: ev.waitlist ? 'Join the waitlist' : 'See it on SweatPals', primary: !!ev.waitlist };
     case 'postponed': return { href: listing, label: 'See the update on SweatPals', primary: false };
+    case 'soon': return { href: 'https://sweatpals.com/510society_', label: 'Follow on SweatPals', primary: true, soon: true };
     default: return null;
   }
 }
@@ -191,7 +193,7 @@ export function buildModel({ store, team, slugs, notes, alts, config, now, flyer
       tagline: t.tagline || '',
       status,
       phase: status.code === 'past' || (status.code === 'canceled' && new Date(rec.end || rec.start) <= new Date(now)) ? 'past' : 'upcoming',
-      public: rec.state !== 'withdrawn',
+      public: rec.state !== 'withdrawn' && !t.hide,
       artwork: {
         src: t.artwork?.src || (rec.imageId ? `${rec.imageId}.webp` : series.photo),
         alt: t.artwork?.alt || (rec.imageId ? `${title} event flyer` : alts[series.photo] || ''),

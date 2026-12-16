@@ -56,7 +56,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}<meta property="og:
 <link rel="icon" type="image/png" href="${b}favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${b}site.css?v=20261216c">
+<link rel="stylesheet" href="${b}site.css?v=20261216d">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('510-motion')==='off')document.documentElement.classList.add('motion-off')}catch(e){}</script>
 <script data-goatcounter="https://510society.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`;
@@ -301,7 +301,7 @@ export function eventPage(ev, ctx) {
         <div><dt>Tickets</dt><dd>${past ? 'This event has ended' : canceled ? 'Canceled' : esc(ev.price.text)}</dd></div>
       </dl>
       <div class="c-actions">${past ? `<a class="c-btn" href="#recap">See the recap</a>` : btn}${!past && !canceled && ev.tiers.length ? '<a class="c-link" href="#tickets">See ticket options</a>' : ''}${!past && !canceled ? `<a class="c-link" href="event.ics" download>Add to calendar<span class="sr-only"> (downloads a calendar file)</span></a>` : ''}</div>
-      ${t && !past ? `<p class="e-note">Tickets are sold securely on SweatPals. ${ev.url ? `<a class="c-link" href="${esc(ev.url)}" target="_blank" rel="noopener">Continue on SweatPals<span class="sr-only"> (opens in a new tab)</span></a>` : ''}</p>` : ''}
+      ${t && !past && !t.soon ? `<p class="e-note">Tickets are sold securely on SweatPals. ${ev.url ? `<a class="c-link" href="${esc(ev.url)}" target="_blank" rel="noopener">Continue on SweatPals<span class="sr-only"> (opens in a new tab)</span></a>` : ''}</p>` : ''}
     </div>`;
   // a real 510 photo behind type-led headers (same series first)
   const heroPhoto = (() => { if (!ctx.model) return null; const ps = [...ctx.model.past].sort((x, y) => new Date(y.start) - new Date(x.start));
@@ -371,15 +371,14 @@ export function eventPage(ev, ctx) {
     </div>
   </div></section>`);
 
-  if (ev.faq.length) S.push(`<section class="e-sec" id="faq" aria-labelledby="faq-h"><div class="c-wrap"><div class="e-sec-head"><h2 class="c-display c-h2" id="faq-h">Before you <em>book</em></h2></div><div class="e-faq">${ev.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="a"><p>${f.email ? esc(f.a).replace(esc(f.email), `<a href="mailto:${f.email}">${f.email}</a>`) : esc(f.a)}</p></div></details>`).join('')}</div></div></section>`);
+  if (ev.faq.length) S.push(`<section class="e-sec" id="faq" aria-labelledby="faq-h"><div class="c-wrap"><div class="e-sec-head"><h2 class="c-display c-h2" id="faq-h">Know before <em>you go</em></h2></div><div class="e-faq">${ev.faq.map((f) => `<details><summary>${esc(f.q)}</summary><div class="a"><p>${f.email ? esc(f.a).replace(esc(f.email), `<a href="mailto:${f.email}">${f.email}</a>`) : esc(f.a)}</p></div></details>`).join('')}</div></div></section>`);
 
   const nxt = ev.nextInSeries;
   const closing = past
     ? `${nxt ? `<p class="c-kicker">Next ${esc(ev.series.name)}</p><h2 class="c-display c-h2" id="close-h">Catch the <em>next one</em></h2><p class="c-lede">${esc(nxt.title)}: ${esc(nxt.when.date)}.</p><div class="c-actions"><a class="c-btn" href="${b}${nxt.path}">See ${esc(nxt.title)}</a></div>` : `<h2 class="c-display c-h2" id="close-h">Get the <em>next date</em> first</h2>`}`
     : `<p class="c-kicker">${esc(ev.when.short)} · ${esc(ev.whereShort)}</p><h2 class="c-display c-h2" id="close-h">See you <em class="hl-p">there</em></h2>${t ? `<div class="c-actions">${btn}</div>` : ''}`;
-  S.push(`<div class="e-duo"><section class="e-close" aria-labelledby="close-h"><div class="c-wrap">${closing}</div></section>`);
-  S.push(`<section class="e-pitch" id="partner" aria-labelledby="pitch-h"><div class="c-wrap e-split"><h2 class="c-display c-h2" id="pitch-h">Bring your brand to <em>this event</em></h2><div><p class="c-lede">Put your product in guests’ hands at ${esc(ev.series.name)}. Sampling, a bar, the mats, the goodie bags: we design the moment around your brand and send the recap after.</p><div class="c-actions"><a class="c-btn" href="${b}partners.html?event=${encodeURIComponent(ev.title + ', ' + ev.when.short)}#connect">Start a partner inquiry</a><a class="c-link" href="${b}partners.html">See the 2027 season</a></div></div></div></section></div>`);
-  S.push(`<section class="e-list" aria-labelledby="list-h"><div class="c-wrap">${listSignup({ b, config, source: ev.title, light: true, heading: past ? 'Never miss another one' : 'Get on the list', lede: past ? `Hear about the next ${ev.series.name} before anyone else.` : 'Presales, new dates and recaps go to the list first.' })}</div></section>`);
+  S.push(`<div class="e-duo"><section class="e-close" aria-labelledby="close-h"><div class="c-wrap">${closing}</div></section>` + `<section class="e-pitch" id="partner" aria-labelledby="pitch-h"><div class="c-wrap e-split"><h2 class="c-display c-h2" id="pitch-h">Bring your brand to <em>this event</em></h2><div><p class="c-lede">Put your product in guests’ hands at ${esc(ev.series.name)}. Sampling, a bar, the mats, the goodie bags: we design the moment around your brand and send the recap after.</p><div class="c-actions"><a class="c-btn" href="${b}partners.html?event=${encodeURIComponent(ev.title + ', ' + ev.when.short)}#connect">Start a partner inquiry</a><a class="c-link" href="${b}partners.html">See the 2027 season</a></div></div></div></section></div>`);
+  S.push(`<section class="e-list cta cta-form" aria-labelledby="list-h"><div class="bg" aria-hidden="true"></div><div class="c-wrap">${listSignup({ b, config, source: ev.title, light: true, heading: past ? 'Never miss another one' : 'Get on the list', lede: past ? `Hear about the next ${ev.series.name} before anyone else.` : 'Presales, new dates and recaps go to the list first.' })}</div></section>`);
 
   const IG = [];
   // Instagram strip: real 510 photos gliding sideways, each opening @510society_ on Instagram.
@@ -396,8 +395,17 @@ export function eventPage(ev, ctx) {
   }
 
   S.push(...IG);
+  // Page order: header, about + program, tickets + venue, know before you go, past photos,
+  // see you there + bring your brand, on the gram, get on the list.
+  const ORDER = [/id="about"/, /id="recap"/, /id="tickets"|id="venue"|e-tv/, /id="lineup"|id="partners"/, /id="faq"/, /class="e-gallery"/, /class="e-duo"/, /e-ig/, /class="e-list"/];
+  const rankOf = (h) => { const i = ORDER.findIndex((re) => re.test(h)); return i < 0 ? 99 : i; };
+  const ordered = S.filter((h) => !/class="e-band/.test(h) || past).map((h, i) => [h, i]).sort((a, b) => rankOf(a[0]) - rankOf(b[0]) || a[1] - b[1]).map(([h]) => h);
+  // tickets and venue sit side by side
+  const ti = ordered.findIndex((h) => /id="tickets"/.test(h)), vi = ordered.findIndex((h) => /id="venue"/.test(h));
+  if (ti > -1 && vi > -1) { const tv = `<div class="e-tv">${ordered[ti]}${ordered[vi]}</div>`; ordered.splice(Math.max(ti, vi), 1); ordered.splice(Math.min(ti, vi), 1, tv); }
+  S.length = 0; S.push(...ordered);
 
-  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css?v=20261216c">', '<link rel="stylesheet" href="' + b + 'site.css?v=20261216c">\n<link rel="stylesheet" href="' + b + 'club.css?v=20261216c">\n<link rel="stylesheet" href="' + b + 'v3.css?v=20261216c">')}
+  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css?v=20261216d">', '<link rel="stylesheet" href="' + b + 'site.css?v=20261216d">\n<link rel="stylesheet" href="' + b + 'club.css?v=20261216d">\n<link rel="stylesheet" href="' + b + 'v3.css?v=20261216d">')}
 <body class="club club-nav home-club evp ${past ? 'is-past' : ''}${/^#(0|1|2)/i.test(c.ink) ? ' ink-dark' : ''}" style="--ec:${c.color};--et:${c.text}">
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1">
@@ -407,7 +415,7 @@ ${S.join('\n')}
 </main>
 ${t && !past ? `<aside class="ticket-bar" aria-label="Tickets for ${esc(ev.title)}" data-ticket-bar hidden><div class="tb-in"><img class="tb-ball" src="${b}${esc(ev.accent.ball)}" alt="" width="40" height="40"><p class="tb-t"><span class="tb-name">${esc(ev.title)}</span><span class="tb-meta">${esc(ev.when.short)} · ${esc(ev.price.short)} · ${esc(ev.status.short || ev.status.label)}</span></p>${ext(t.href, `${esc(t.label)}`, 'btn btn-blue btn-sm')}</div></aside>` : ''}
 ${footerHtml(b, config)}
-<script src="${b}site.js?v=20261216c"></script>
+<script src="${b}site.js?v=20261216d"></script>
 </body>
 </html>
 `;
@@ -420,7 +428,7 @@ export function withdrawnPage(slug, ctx) {
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1"><section class="evp-hero is-simple" aria-labelledby="evp-title"><div class="wrap"><p class="eyebrow">510 Society</p><h1 class="display h1" id="evp-title">This event is no longer listed</h1><p class="lede">It may have moved or been taken down. See what’s coming up next.</p><div class="hero-btns"><a class="btn btn-blue" href="${b}events.html">See upcoming events <span class="arr" aria-hidden="true">→</span></a></div></div></section></main>
 ${footerHtml(b, config)}
-<script src="${b}site.js?v=20261216c"></script>
+<script src="${b}site.js?v=20261216d"></script>
 </body>
 </html>
 `;

@@ -15,7 +15,7 @@
 import { readdir } from 'node:fs/promises';
 import { writeFile } from 'node:fs/promises';
 import { readJSON, writeJSON, exists } from './lib/util.mjs';
-import { fetchHost, searchEvents, fetchEventPage, normalizeApiEvent, normalizeLdEvent, parseLink, EDGE } from './lib/sweatpals.mjs';
+import { fetchHost, searchEvents, fetchEventPage, normalizeApiEvent, normalizeLdEvent, parseLink, EDGE, API } from './lib/sweatpals.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const STORE = ROOT + 'data/sweatpals.json';
@@ -60,6 +60,29 @@ export async function sync({ fetchImpl = fetch, now = new Date(), root = ROOT, l
         const prev = events[rec.key];
         events[rec.key] = { ...rec, firstSeen: prev?.firstSeen || now.toISOString(), state: 'listed' };
       }
+    }
+  }
+
+  // 1b. Events the team pins by SweatPals id (data/events/*.json "sweatpalsId"). Featured even before
+  //     the listing is switched to public; the page then shows "Tickets open soon" instead of a dead link.
+  {
+    const teamFilesPin = (await exists(root + 'data/events/')) ? (await readdir(root + 'data/events/')).filter((f) => f.endsWith('.json')) : [];
+    for (const f of teamFilesPin) {
+      const team = await readJSON(root + 'data/events/' + f, {});
+      if (!team.sweatpalsId) continue;
+      try {
+        const res = await fetchImpl(`${API}/events/public/${team.sweatpalsId}`);
+        if (!res.ok) { log(`Pinned event ${team.sweatpalsId} not found (${res.status}).`); continue; }
+        const e = await res.json();
+        if (e.deletedAt || e.publishingState !== 'published') { log(`Pinned event ${e.name} is not published.`); continue; }
+        const local = new Date(e.startDate).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+        const rec = normalizeApiEvent({ ...e, actualFrom: null, actualTo: null, instance: null, instanceEndDate: null, shortLocalInstance: local }, null);
+        if (seen.has(rec.key)) continue;
+        const pub = !publicIds.size || publicIds.has(e.privacyId);
+        seen.add(rec.key);
+        const prev = events[rec.key];
+        events[rec.key] = { ...rec, pinned: true, notPublic: !pub, firstSeen: prev?.firstSeen || now.toISOString(), state: 'listed' };
+      } catch (err) { log(`Pinned event ${team.sweatpalsId} unavailable (${err.message}).`); }
     }
   }
 

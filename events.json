@@ -1,6 +1,6 @@
 {
   "source": "sweatpals",
-  "updated": "2026-12-16T22:18:32.034Z",
+  "updated": "2026-12-16T23:05:21.235Z",
   "stats": {
     "events": 19,
     "rsvps": 1705,
@@ -9,23 +9,23 @@
   },
   "events": [
     {
-      "slug": "wellness-weekend-w-san-francisco-january-2027",
-      "page": "events/wellness-weekend-w-san-francisco-january-2027/",
-      "title": "Pilates & Prosecco at W Wellness Weekend",
+      "slug": "pilates-and-prosecco-w-wellness-weekend-january-2027",
+      "page": "events/pilates-and-prosecco-w-wellness-weekend-january-2027/",
+      "title": "Pilates & Prosecco: W Wellness Weekend Edition",
       "series": "Pilates & Prosecco",
-      "start": "2027-01-23T02:00:00.000Z",
-      "end": "2027-01-25T02:00:00.000Z",
+      "start": "2027-01-22T20:00:00.000Z",
+      "end": "2027-01-22T22:00:46.000Z",
       "date": "2027-01-22",
-      "venue": "W San Francisco, San Francisco",
+      "venue": "181 3rd St, San Francisco",
       "city": "San Francisco",
-      "url": "https://sweatpals.com/retreat/w-wellness-weekend/2027-01-22",
-      "ticket": "https://sweatpals.com/retreat/w-wellness-weekend/2027-01-22",
-      "status": "presale",
-      "statusLabel": "On sale Mon, Dec 21, 10 AM PT",
+      "url": "https://sweatpals.com/event/pilates-prosecco-w-wellness-weekend-edition/2027-01-22",
+      "ticket": "https://sweatpals.com/510society_",
+      "status": "soon",
+      "statusLabel": "Tickets open soon",
       "price": "Pricing soon",
-      "image": "0771f5a8-1119-4126-b5ea-773cfb7ae481.webp",
+      "image": "d7e8dcbb-6843-49e3-8594-e77e25ce01b3.webp",
       "going": 2,
-      "summary": "Wellness Weekend with W Presented by Over The Top, 510 Society and W San Francisco Three days to move, recover and connect at W San Francisco, January 22 to 24. Tickets go live the week of Christmas.",
+      "summary": "Pilates & Prosecco: The W Edition New year, fresh energy, same good vibes. We’re kicking off 2027 at the W San Francisco with our signature Pilates & Prosecco experience! Join 510 Society as we",
       "sponsors": []
     }
   ],
