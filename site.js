@@ -431,3 +431,27 @@
   const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { io.unobserve(en.target); setTimeout(() => run(en.target), 250); } }), { threshold: 0.6 });
   els.forEach((el) => io.observe(el));
 })();
+
+/* audience: numbers count in, bars grow, ring fills (respects reduced motion) */
+(() => {
+  const sec = document.querySelector('#audience');
+  if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const nums = [...sec.querySelectorAll('b')].filter((b) => /^\s*[\d.,]+\s*[%KM+]*\s*$/.test(b.textContent));
+  const parse = (s) => { const m = s.trim().match(/^([\d.,]+)(.*)$/); return { n: parseFloat(m[1].replace(/,/g, '')), dec: (m[1].split('.')[1] || '').length, comma: m[1].includes(','), suf: m[2] }; };
+  const fmt = (v, p) => { const s = v.toFixed(p.dec); return (p.comma ? Number(s).toLocaleString('en-US', { minimumFractionDigits: p.dec }) : s) + p.suf; };
+  nums.forEach((b) => { b.dataset.final = b.textContent; });
+  const bars = [...sec.querySelectorAll('i[style*="--w"]')];
+  const ring = sec.querySelector('.aw-ring');
+  sec.classList.add('aud-pre');
+  const io = new IntersectionObserver((es) => es.forEach((en) => {
+    if (!en.isIntersecting) return; io.unobserve(en.target);
+    sec.classList.remove('aud-pre'); sec.classList.add('aud-in');
+    const t0 = performance.now(), dur = 1500;
+    const step = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      nums.forEach((b) => { const q = parse(b.dataset.final); b.textContent = p < 1 ? fmt(q.n * e, q) : b.dataset.final; });
+      if (ring) ring.style.setProperty('--pp', (parseFloat(ring.style.getPropertyValue('--p')) * e).toFixed(1));
+      if (p < 1) requestAnimationFrame(step); else if (ring) ring.style.removeProperty('--pp'); };
+    requestAnimationFrame(step);
+  }), { threshold: 0.25 });
+  io.observe(sec);
+})();
