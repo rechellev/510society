@@ -21,6 +21,7 @@ export async function build({ root = new URL('..', import.meta.url).pathname, no
   const alts = await readJSON(root + 'data/photo-alt.json', {});
   const flyerColors = await readJSON(root + 'data/flyer-colors.json', {});
   const roadmap = await readJSON(root + 'data/roadmap-2027.json', { properties: [], items: [] });
+  const planCount = roadmap.items.length;
   const team = {};
   if (await exists(root + 'data/events/')) for (const f of (await readdir(root + 'data/events/')).filter((f) => f.endsWith('.json'))) team[f.replace(/\.json$/, '')] = await readJSON(root + 'data/events/' + f, {});
   delete notes._about;
@@ -62,6 +63,8 @@ export async function build({ root = new URL('..', import.meta.url).pathname, no
       const re = new RegExp(`(<!-- build:${name} -->)[\\s\\S]*?(<!-- /build:${name} -->)`);
       if (re.test(html)) html = html.replace(re, (_, a, b) => `${a}\n${content}\n${b}`);
     }
+    // 2027 counts always follow the roadmap file
+    html = html.replace(/<b>\d+<\/b><span>Events planned for 2027/g, `<b>${planCount}</b><span>Events planned for 2027`).replace(/<b>\d+<\/b><span>moments on the 2027 board/g, `<b>${planCount}</b><span>moments on the 2027 board`).replace(/\d+ moments across (\d+) properties/g, `${planCount} moments across $1 properties`);
     await writeFile(root + file, html);
   }
   log(`Built ${model.events.filter((e) => e.public).length} event pages (${model.upcoming.length} upcoming, ${model.past.length} past, ${model.withdrawn.length} withdrawn).`);

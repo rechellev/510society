@@ -455,3 +455,11 @@
   }), { threshold: 0.25 });
   io.observe(sec);
 })();
+
+/* Who it fits: category tabs open an activation idea */
+(() => {
+  const list = document.querySelector('.fit-tabs'); if (!list) return;
+  const tabs = [...list.querySelectorAll('[role=tab]')];
+  const pick = (t, focus) => { tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); if (focus) t.focus(); };
+  tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); } if (e.key === 'Home') pick(tabs[0], true); if (e.key === 'End') pick(tabs[tabs.length - 1], true); }); });
+})();
