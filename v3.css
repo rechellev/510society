@@ -1056,3 +1056,41 @@ html body :is(.c-dot,.c-fdot)[aria-current="true"]{width:30px!important}
 html body :is(.c-dot,.c-fdot)[aria-current="true"]::before{width:20px;background:#fff}
 html body :is(.c-dot,.c-fdot):hover::before{background:#fff}
 html body .c-dots{gap:0!important;margin:0 2px!important}
+
+/* =====================================================================
+   v6 — two widths only: FULL (edge to edge) and CONTAINER.
+   Container = min(1296px, 100% - 2 × gutter), gutter = clamp(20px, 5vw, 72px).
+   ===================================================================== */
+:root{--c-gutter:clamp(20px,5vw,72px);--cw:min(1296px,calc(100% - 2 * var(--c-gutter)))}
+html body :is(.home-club,.evp) section :is(.wrap,.c-wrap):not(.no-w),
+html body.home-club :is(.wrap,.c-wrap),
+html body.home-club :is(section.fx-sec.is-white,section.founder-sec.is-white,section.c-slides,.e-notice,figure.e-band,section.e-close,section.e-pitch,section.connect,.c-upcoming .c-rail-list),
+html body.home-club .c-upcoming .c-rail .c-rail-list{
+  width:var(--cw)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}
+/* boxes that sit inside the container take its full width */
+html body.home-club :is(.wrap,.c-wrap) > :is(form.signup,.live-head,.rm-table-wrap,.flow,.tiers,.cal-list,.archive,.cases),
+html body.home-club .c-upcoming .c-card{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+html body.home-club .c-upcoming .c-rail{padding-left:0!important;padding-right:0!important;margin:0!important}
+/* panels: the box is container width; content gets inner padding */
+html body.home-club section.is-white > .wrap{width:auto!important;padding-left:clamp(24px,5vw,72px)!important;padding-right:clamp(24px,5vw,72px)!important}
+html body.home-club section.is-white{margin-top:clamp(28px,4vw,64px)!important;margin-bottom:clamp(28px,4vw,64px)!important}
+/* slides: container-wide viewport, each slide fills it */
+html body.home-club section.c-slides{overflow:visible}
+html body.home-club .c-slides .c-slides-track{width:100%!important;margin:0!important;padding:0!important;border-radius:var(--r3,28px)}
+html body.home-club .c-slides .c-slide{width:100%!important;min-width:100%!important;flex:0 0 100%!important;margin:0!important}
+html body.home-club .c-slides .c-slides-ctrl{margin-left:0!important}
+/* event page photo bands and notices: container */
+html body.evp :is(.e-notice,figure.e-band,section.e-close,section.e-pitch){width:var(--cw)!important;margin-left:auto!important;margin-right:auto!important}
+/* forms inside the container fill it */
+html body.home-club form.signup{width:100%!important;max-width:none!important}
+/* sections never carry their own side margins or widths; the container lives on the wrap */
+html body.home-club main > section:not(.is-white){margin-left:0!important;margin-right:0!important;width:auto!important;max-width:none!important;border-radius:0!important}
+html body.home-club main > section:not(.is-white):is(.blue,.light,.e-list){background:transparent!important;box-shadow:none!important;border:0!important}
+@media (max-width:900px){html body.evp .e-hero-panel{width:var(--cw)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}}
+#upcoming #upcoming-rail{padding:0!important;margin:0!important;width:100%!important}
+#upcoming #upcoming-rail > .c-rail-list{width:var(--cw)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;padding:0!important;box-sizing:border-box!important}
+html body.home-club section.is-white.is-white.is-white:not(.x1):not(.x2):not(.x3):not(.x4){width:var(--cw)!important;margin-left:auto!important;margin-right:auto!important}
+#upcoming #upcoming-rail > .c-rail-list{min-width:0!important}
+html body.home-club section.fx-sec > .fx{padding-left:clamp(24px,5vw,72px)!important;padding-right:clamp(24px,5vw,72px)!important;box-sizing:border-box;width:auto!important;margin:0!important}
+@media (max-width:1000px){html body.evp .e-hero-panel{width:var(--cw)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}}
+html body.home-club section.is-white > .wrap{margin-left:0!important;margin-right:0!important}
