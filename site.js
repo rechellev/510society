@@ -463,3 +463,14 @@
   const pick = (t, focus) => { tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }); if (focus) t.focus(); };
   tabs.forEach((t, i) => { t.addEventListener('click', () => pick(t)); t.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); } if (e.key === 'Home') pick(tabs[0], true); if (e.key === 'End') pick(tabs[tabs.length - 1], true); }); });
 })();
+
+/* event pages: logomania only between Know Before You Go and On the Gram, fading in and out */
+(() => {
+  const b = document.body; if (!b.classList.contains('evp')) return;
+  const a = document.getElementById('faq'), z = document.querySelector('.e-ig') || document.querySelector('.e-duo');
+  if (!a || !z) return;
+  const set = () => { const y = window.scrollY; const t = a.getBoundingClientRect().top + y; const e = z.getBoundingClientRect().bottom + y;
+    b.style.setProperty('--lm-a', Math.round(t) + 'px'); b.style.setProperty('--lm-b', Math.round(e) + 'px'); };
+  set(); addEventListener('load', set); addEventListener('resize', set);
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(b);
+})();
