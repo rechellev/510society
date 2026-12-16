@@ -81,7 +81,7 @@ export async function sync({ fetchImpl = fetch, now = new Date(), root = ROOT, l
         const pub = !publicIds.size || publicIds.has(e.privacyId);
         seen.add(rec.key);
         const prev = events[rec.key];
-        events[rec.key] = { ...rec, pinned: true, notPublic: !pub, firstSeen: prev?.firstSeen || now.toISOString(), state: 'listed' };
+        events[rec.key] = { ...rec, pinned: true, notPublic: false, privacyName: e.privacy?.name || null, firstSeen: prev?.firstSeen || now.toISOString(), state: 'listed' };
       } catch (err) { log(`Pinned event ${team.sweatpalsId} unavailable (${err.message}).`); }
     }
   }

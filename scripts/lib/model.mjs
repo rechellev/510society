@@ -104,7 +104,7 @@ export function priceOf(ev, now) {
   const tiers = ev.tiers || [];
   if (!ev.isPaid) return { text: 'Free', short: 'Free' };
   const prices = tiers.map((t) => t.price).filter((p) => p != null);
-  if (!prices.length || prices.every((p) => p === 0)) return { text: 'Pricing announced when tickets go live', short: 'Pricing soon', tbd: true };
+  if (!prices.length || prices.every((p) => p === 0)) return { text: 'See pricing on SweatPals', short: 'Pricing on SweatPals', tbd: true };
   const at = ev.salesStart && new Date(ev.salesStart) > new Date(now) ? ev.salesStart : now;
   const current = tiers.map((t) => ({ tier: t, ...priceAt(t, at) })).filter((x) => x.price > 0);
   const min = current.reduce((a, b) => (b.price < a.price ? b : a), current[0]);
@@ -202,7 +202,7 @@ export function buildModel({ store, team, slugs, notes, alts, config, now, flyer
       heroPhoto: t.heroPhoto || series.photo,
       campaign: {
         image: t.campaign?.image || null, alt: t.campaign?.alt || '', position: t.campaign?.position || '50% 50%',
-        ...readable(t.campaign?.color || (rec.imageId && flyerColors[`${rec.imageId}.webp`]) || series.color, t.campaign?.ink), text: t.campaign?.text || textOn(t.campaign?.color || (rec.imageId && flyerColors[`${rec.imageId}.webp`]) || series.color), tint: t.campaign?.tint ?? false,
+        ...readable(t.campaign?.color || (typeof t.accent === 'string' ? t.accent : t.accent?.color) || (rec.imageId && flyerColors[`${rec.imageId}.webp`]) || series.color, t.campaign?.ink), text: t.campaign?.text || textOn(t.campaign?.color || (typeof t.accent === 'string' ? t.accent : t.accent?.color) || (rec.imageId && flyerColors[`${rec.imageId}.webp`]) || series.color), tint: t.campaign?.tint ?? false,
         band: t.campaign?.band || null, crops: (t.campaign?.crops || []).map((src) => (typeof src === 'string' ? { src, alt: alts[src] || '' } : src)), cropsNote: t.campaign?.cropsNote || '',
       },
       descriptionHtml: t.about ? textToHtml(t.about) : textToHtml(rec.description),

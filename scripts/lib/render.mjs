@@ -56,7 +56,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}<meta property="og:
 <link rel="icon" type="image/png" href="${b}favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${b}site.css?v=20261216e">
+<link rel="stylesheet" href="${b}site.css?v=20261216f">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('510-motion')==='off')document.documentElement.classList.add('motion-off')}catch(e){}</script>
 <script data-goatcounter="https://510society.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`;
@@ -109,7 +109,7 @@ export const feature = (ev, b) => `<article class="feature reveal" data-end="${e
       <div><dt>Date</dt><dd>${esc(ev.when.date)}</dd></div>
       <div><dt>Time</dt><dd>${esc(ev.when.time)}</dd></div>
       <div><dt>Venue</dt><dd>${esc(ev.where)}</dd></div>
-      <div><dt>Tickets</dt><dd>${esc(ev.price.text)}. ${esc(ev.status.label)}.</dd></div>
+      <div><dt>Tickets</dt><dd>${esc(ev.price.text)}${ev.price.tbd ? '' : `. ${esc(ev.status.label)}.`}</dd></div>
     </dl>
     <div class="hero-btns">${ev.ticket ? ext(ev.ticket.href, `${esc(ev.ticket.label)} <span class="arr" aria-hidden="true">→</span>`, 'btn btn-blue') : ''}<a class="tlink" href="${b}${ev.path}">Event details<span class="sr-only">: ${esc(ev.title)}</span></a></div>
   </div>
@@ -139,7 +139,7 @@ export const homeUpcoming = (model, b, config) => {
           <div><dt>Date</dt><dd>${esc(e.when.date)}</dd></div>
           <div><dt>Time</dt><dd>${esc(e.when.time)}</dd></div>
           <div><dt>Venue</dt><dd>${esc(e.where)}</dd></div>
-          <div><dt>Tickets</dt><dd>${esc(e.price.text)}. ${esc(e.status.label)}.</dd></div>
+          <div><dt>Tickets</dt><dd>${esc(e.price.text)}${e.price.tbd ? '' : `. ${esc(e.status.label)}.`}</dd></div>
         </dl>
         <div class="c-actions">${e.ticket ? ext(e.ticket.href, `${esc(e.ticket.label)}<span class="sr-only"> for ${esc(e.title)}</span>`, 'c-btn') : ''}<a class="c-link" href="${b}${e.path}">Event details<span class="sr-only">: ${esc(e.title)}</span></a></div>
       </div>
@@ -216,7 +216,7 @@ const tierBlock = (ev, tier, now, h = 3) => {
   const isVip = /vip/i.test(tier.name);
   return `<article class="tier-card${isVip ? ' is-vip' : ''}" aria-labelledby="tier-${esc(tier.name.replace(/\W+/g, '-'))}">
   <h${h} id="tier-${esc(tier.name.replace(/\W+/g, '-'))}">${esc(tier.name)}</h${h}>
-  ${ev.price.tbd ? '<p class="tier-price">Price announced when tickets go live</p>' : `<p class="tier-price">${money(cur.price)}${cur.label ? `<span class="tier-offer"> ${esc(cur.label)}${ev.status.code === 'presale' ? ' price when sales open' : ''}</span>` : ''}</p>`}
+  ${ev.price.tbd ? '<p class="tier-price">See pricing on SweatPals</p>' : `<p class="tier-price">${money(cur.price)}${cur.label ? `<span class="tier-offer"> ${esc(cur.label)}${ev.status.code === 'presale' ? ' price when sales open' : ''}</span>` : ''}</p>`}
   ${tier.maxTickets && ev.phase === 'upcoming' ? `<p class="tier-note">Limited to ${tier.maxTickets} tickets.</p>` : ''}
   ${!includes.length && desc ? `<p class="tier-desc">${esc(desc)}</p>` : ''}${includes.length ? `<p class="tier-inc-h">Includes</p><ul class="tier-inc">${includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
   ${tier.note ? `<p class="tier-note">${esc(tier.note)}</p>` : ''}
@@ -233,7 +233,7 @@ const tierClub = (ev, tier, now) => {
   const includes = tier.includes || (desc && listy ? desc.replace(/^(VIP includes|Your ticket includes|Each ticket includes|Includes):?\s*/i, '').split(/,\s*(?:and\s+)?/).map((x) => x.replace(/[.!]+$/, '').trim()).filter((x) => x.length > 2 && x.length < 90) : []);
   return `<div class="e-tier">
     <h3>${esc(tier.name)}</h3>
-    ${ev.price.tbd ? '<p class="e-tier-price"><small>Price announced when tickets go live</small></p>' : `<p class="e-tier-price">${money(cur.price)}${cur.label ? `<small>${esc(cur.label)}${ev.status.code === 'presale' ? ' price when sales open' : ''}</small>` : ''}</p>`}
+    ${ev.price.tbd ? '<p class="e-tier-price"><small>See pricing on SweatPals</small></p>' : `<p class="e-tier-price">${money(cur.price)}${cur.label ? `<small>${esc(cur.label)}${ev.status.code === 'presale' ? ' price when sales open' : ''}</small>` : ''}</p>`}
     ${!includes.length && desc ? `<p>${esc(desc)}</p>` : ''}
     ${includes.length ? `<ul>${includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
     ${tier.note ? `<p class="e-fine">${esc(tier.note)}</p>` : ''}
@@ -405,7 +405,7 @@ export function eventPage(ev, ctx) {
   if (ti > -1 && vi > -1) { const tv = `<div class="e-tv">${ordered[ti]}${ordered[vi]}</div>`; ordered.splice(Math.max(ti, vi), 1); ordered.splice(Math.min(ti, vi), 1, tv); }
   S.length = 0; S.push(...ordered);
 
-  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css?v=20261216e">', '<link rel="stylesheet" href="' + b + 'site.css?v=20261216e">\n<link rel="stylesheet" href="' + b + 'club.css?v=20261216e">\n<link rel="stylesheet" href="' + b + 'v3.css?v=20261216e">')}
+  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css?v=20261216f">', '<link rel="stylesheet" href="' + b + 'site.css?v=20261216f">\n<link rel="stylesheet" href="' + b + 'club.css?v=20261216f">\n<link rel="stylesheet" href="' + b + 'v3.css?v=20261216f">')}
 <body class="club club-nav home-club evp ${past ? 'is-past' : ''}${/^#(0|1|2)/i.test(c.ink) ? ' ink-dark' : ''}" style="--ec:${c.color};--et:${c.text}">
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1">
@@ -415,7 +415,7 @@ ${S.join('\n')}
 </main>
 ${t && !past ? `<aside class="ticket-bar" aria-label="Tickets for ${esc(ev.title)}" data-ticket-bar hidden><div class="tb-in"><img class="tb-ball" src="${b}${esc(ev.accent.ball)}" alt="" width="40" height="40"><p class="tb-t"><span class="tb-name">${esc(ev.title)}</span><span class="tb-meta">${esc(ev.when.short)} · ${esc(ev.price.short)} · ${esc(ev.status.short || ev.status.label)}</span></p>${ext(t.href, `${esc(t.label)}`, 'btn btn-blue btn-sm')}</div></aside>` : ''}
 ${footerHtml(b, config)}
-<script src="${b}site.js?v=20261216e"></script>
+<script src="${b}site.js?v=20261216f"></script>
 </body>
 </html>
 `;
@@ -428,7 +428,7 @@ export function withdrawnPage(slug, ctx) {
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1"><section class="evp-hero is-simple" aria-labelledby="evp-title"><div class="wrap"><p class="eyebrow">510 Society</p><h1 class="display h1" id="evp-title">This event is no longer listed</h1><p class="lede">It may have moved or been taken down. See what’s coming up next.</p><div class="hero-btns"><a class="btn btn-blue" href="${b}events.html">See upcoming events <span class="arr" aria-hidden="true">→</span></a></div></div></section></main>
 ${footerHtml(b, config)}
-<script src="${b}site.js?v=20261216e"></script>
+<script src="${b}site.js?v=20261216f"></script>
 </body>
 </html>
 `;

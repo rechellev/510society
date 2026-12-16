@@ -1487,7 +1487,8 @@
       "availability": null,
       "updatedAt": "2026-12-16T23:03:32.835Z",
       "pinned": true,
-      "notPublic": true,
+      "notPublic": false,
+      "privacyName": "Only me",
       "firstSeen": "2026-12-16T22:55:33.835Z",
       "state": "listed"
     },
@@ -1552,5 +1553,5 @@
       "state": "listed"
     }
   },
-  "updated": "2026-12-16T23:05:21.235Z"
+  "updated": "2026-12-16T23:11:20.612Z"
 }
