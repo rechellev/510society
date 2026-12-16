@@ -17,5 +17,9 @@
       "h-ty-mats.jpg",
       "h-ty-five.jpg"
     ]
+  },
+  "accent": {
+    "color": "#2350D8",
+    "ball": "b-yoga.png"
   }
 }

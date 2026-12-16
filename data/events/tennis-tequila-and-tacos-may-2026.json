@@ -10,5 +10,9 @@
       "x-drink.jpg",
       "c-dobel.jpg"
     ]
+  },
+  "accent": {
+    "color": "#CFF56B",
+    "ball": "b-tennis.png"
   }
 }

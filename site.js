@@ -87,7 +87,8 @@
     const slides = $$('.hero-slides .slide', hero), dots = $$('.slide-dots i', hero);
     if (slides.length < 2) { $('.slide-ctrl', hero)?.remove(); return; }
     let i = 0;
-    const go = (n) => { slides[i].classList.remove('on'); dots[i]?.classList.remove('on'); i = (n + slides.length) % slides.length; slides[i].classList.add('on'); dots[i]?.classList.add('on'); };
+    const copies = $$('[data-copy]', hero);
+    const go = (n) => { slides[i].classList.remove('on'); dots[i]?.classList.remove('on'); i = (n + slides.length) % slides.length; slides[i].classList.add('on'); dots[i]?.classList.add('on'); if (copies.length > 1) copies.forEach((c, k) => c.classList.toggle('is-on', k === i % copies.length)); };
     const t = ticker(() => go(i + 1), 5500);
     const tog = $('[data-slide-toggle]', hero);
     const label = () => { if (!tog) return; const paused = t.paused || motionOff(); tog.setAttribute('aria-pressed', String(paused)); $('.sc-lab', tog).textContent = paused ? 'Play slideshow' : 'Pause slideshow'; $('.sc-ic', tog).textContent = paused ? '▶' : '❚❚'; };

@@ -10,5 +10,9 @@
       "g-tt-players.jpg",
       "n-green.jpg"
     ]
+  },
+  "accent": {
+    "color": "#CFF56B",
+    "ball": "b-tennis.png"
   }
 }

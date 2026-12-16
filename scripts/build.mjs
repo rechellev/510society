@@ -26,7 +26,7 @@ export async function build({ root = new URL('..', import.meta.url).pathname, no
   delete notes._about;
 
   const model = buildModel({ store, team, slugs, notes, alts, config, now, flyerColors });
-  setNavEvents(model.upcoming.map((e) => ({ title: e.title, when: e.when.card || e.when.short, path: e.path })));
+  setNavEvents(model.upcoming.map((e) => ({ label: e.navLabel, title: e.title, when: e.when.card || e.when.short, path: e.path })));
 
   // 1. One page per edition. URLs never change once assigned (data/slugs.json).
   for (const ev of model.events) {

@@ -11,5 +11,9 @@
       "p-pickle.jpg",
       "c-selfie.jpg"
     ]
+  },
+  "accent": {
+    "color": "#F08A3C",
+    "ball": "b-pickle.png"
   }
 }

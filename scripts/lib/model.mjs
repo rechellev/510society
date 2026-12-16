@@ -209,6 +209,7 @@ export function buildModel({ store, team, slugs, notes, alts, config, now, flyer
       access: t.access || null,
       tiers: (rec.tiers || []).map((tier) => ({ ...tier, includes: t.tiers?.[tier.name]?.includes || null, note: t.tiers?.[tier.name]?.note || '' })),
       schedule: t.schedule || [],
+      navLabel: t.navLabel || '',
       lineup: [
         ...(rec.instructor ? [{ role: 'Instructor', name: rec.instructor.name }] : []),
         ...(rec.leaders || []).map((l) => ({ role: 'Host', name: l.name })),
@@ -228,6 +229,7 @@ export function buildModel({ store, team, slugs, notes, alts, config, now, flyer
     merged.where = merged.venue.announced
       ? [merged.venue.name, merged.venue.address].filter(Boolean).join(', ')
       : `${merged.venue.city || 'Bay Area'}. Exact location announced closer to the date.`;
+    if (t.accent) { const ac = typeof t.accent === 'string' ? { color: t.accent } : t.accent; merged.accent = { color: ac.color, ball: ac.ball || ballFor(ac.color, { ball: merged.series.ball }).ball }; } else
     { const hint = (rec.imageId && flyerColors[`${rec.imageId}.webp`]) || t.campaign?.color || null; const sb = BALLS.find((x) => x.ball === merged.series.ball) || BALLS[0]; merged.accent = hint ? ballFor(hint, { ball: merged.series.ball, color: merged.series.color }) : { ball: merged.series.ball, color: sb.ball === merged.series.ball ? merged.series.color : merged.series.color }; }
     merged.whereShort = merged.venue.announced ? (merged.venue.name || merged.venue.address.split(',')[0]) + (merged.venue.city ? `, ${merged.venue.city}` : '') : `${merged.venue.city || 'Bay Area'} · location TBA`;
     events.push(merged);

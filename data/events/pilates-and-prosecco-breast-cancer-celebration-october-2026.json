@@ -22,5 +22,9 @@
   "artwork": {
     "alt": "Pilates and Prosecco flyer with Black Girl Cancer Club: two glasses of Prosecco clinking over pink mats. Saturday, October 24, 12 to 3 PM, 2342 Valdez St, Oakland. Supporting Breast Cancer Awareness."
   },
-  "tagline": "Breast Cancer Awareness edition, with Black Girl Cancer Club"
+  "tagline": "Breast Cancer Awareness edition, with Black Girl Cancer Club",
+  "accent": {
+    "color": "#F28DB2",
+    "ball": "b-pilates.png"
+  }
 }

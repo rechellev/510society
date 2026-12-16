@@ -7,5 +7,9 @@
       "g-ccdp-b.jpg",
       "x-cc.jpg"
     ]
+  },
+  "accent": {
+    "color": "#3F9A63",
+    "ball": "b-tennis.png"
   }
 }
