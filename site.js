@@ -172,6 +172,21 @@
     ctl.addEventListener('click', () => { t.paused = !t.paused; t.sync(); lab(); });
     const s = t.sync; t.sync = () => { s(); lab(); }; lab();
   });
+  /* ---------- hero slideshow: dots live inside the control pill ---------- */
+  $$('.slide-ctrl').forEach((ctrl) => {
+    const hero = ctrl.closest('.hero, .c-hero'); const dots = hero && $('.slide-dots', hero);
+    const tog = $('[data-slide-toggle]', ctrl);
+    if (dots && tog && !ctrl.contains(dots)) { dots.setAttribute('aria-hidden', 'true'); ctrl.insertBefore(dots, tog); }
+  });
+  /* ---------- every control group reads the same: prev, dots, pause, next ---------- */
+  $$('.c-rail-ctrl, .c-slides-ctrl, .slide-ctrl').forEach((g) => {
+    const pick = (sel) => [...g.children].filter((c) => c.matches(sel));
+    const prev = pick('[data-feature-prev],[data-rail-prev],[data-slide-prev],.prev');
+    const dots = pick('.c-dots,.slide-dots,.c-fdot');
+    const pause = pick('[data-feature-pause],[data-rail-pause],[data-slide-pause],[data-slide-toggle]');
+    const next = pick('[data-feature-next],[data-rail-next],[data-slide-next],.next');
+    [...prev, ...dots, ...pause, ...next].forEach((c) => g.appendChild(c));
+  });
   /* ---------- soft reveals on the big photos (never on nav, tickets or forms) ---------- */
   if ('IntersectionObserver' in window && !motionOff()) {
     const pics = $$('.e-band img, .gal-sec img, .teaser img, .cs-img, .e-photos img, .c-past img, .founder img, .story img');

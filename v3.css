@@ -957,3 +957,102 @@ html body .cal-row .cal-status{padding:5px 12px!important;font-size:13px!importa
 html body.v3page .founder-sec div.founder{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
 @media (max-width:1100px){html body .cal-row{grid-template-columns:88px minmax(0,1fr) auto!important}html body .cal-row .cal-facts{grid-column:2/4!important;grid-row:2!important}html body .cal-row .cal-act{grid-column:3!important;grid-row:1!important}}
 @media (max-width:640px){html body .cal-row{grid-template-columns:76px minmax(0,1fr)!important}html body .cal-row .cal-main{grid-column:2!important;grid-row:1!important}html body .cal-row .cal-facts{grid-column:1/-1!important;grid-row:2!important;grid-template-columns:1fr 1fr!important}html body .cal-row .cal-facts>div:first-child{grid-column:1/-1}html body .cal-row .cal-act{grid-column:1/-1!important;grid-row:3!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important}}
+
+/* ===== v5.1 — Dec 16 fixes ===== */
+/* event hero: the fade belongs at the bottom only */
+.evp .e-hero::after{top:auto!important;bottom:0!important;height:38%!important;background:linear-gradient(180deg,rgba(20,56,43,0) 0%,rgba(20,56,43,.6) 55%,#14382B 100%)!important}
+.evp .e-hero{background:#14382B!important}
+/* hero slideshow controls: one tidy glass pill, same spot on every page */
+html body :is(.c-hero,.hero) .slide-ctrl{position:absolute!important;z-index:6!important;display:flex!important;align-items:center!important;gap:6px!important;padding:6px!important;border-radius:999px!important;
+  right:var(--c-gutter,64px)!important;left:auto!important;top:auto!important;bottom:36px!important;
+  background:rgba(10,24,18,.42)!important;border:1px solid rgba(255,255,255,.22)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html body :is(.c-hero,.hero) .slide-ctrl .sc-btn{width:40px!important;height:40px!important;min-width:40px;border-radius:50%!important;background:transparent!important;border:0!important;color:#fff;display:grid;place-items:center;font-size:15px;box-shadow:none!important}
+html body :is(.c-hero,.hero) .slide-ctrl .sc-btn:hover{background:rgba(255,255,255,.14)!important}
+html body :is(.c-hero,.hero) .slide-ctrl .slide-dots{position:static!important;display:flex!important;align-items:center;gap:5px;margin:0 6px!important;right:auto!important;left:auto!important;bottom:auto!important}
+html body :is(.c-hero,.hero) .slide-ctrl .slide-dots i{width:6px!important;height:6px!important;border-radius:99px;background:rgba(255,255,255,.45)!important;transition:width .35s ease,background .35s}
+html body :is(.c-hero,.hero) .slide-ctrl .slide-dots i.on{width:20px!important;background:#fff!important}
+@media (max-width:760px){html body :is(.c-hero,.hero) .slide-ctrl{right:auto!important;left:20px!important;top:auto!important;bottom:20px!important}html body :is(.c-hero,.hero) .slide-ctrl .sc-btn{width:36px!important;height:36px!important;min-width:36px}}
+/* no hairline rules between sections */
+.home-club :is(section,.sec,.e-sec){border-top:0!important;border-bottom:0!important}
+/* marquee: back to a slight slant, clean flat lime, no bevel */
+.home-club .marquee{background:#CFF56B!important;box-shadow:0 22px 40px -24px rgba(0,0,0,.6)!important;transform:rotate(-1.8deg) scale(1.03);transform-origin:center;margin:-14px 0 -6px!important;position:relative;z-index:4;border:0!important}
+.home-club .marquee::before{content:none!important}
+.home-club .marquee .mq-item{text-shadow:none!important}
+.home-club .marquee .mq-ic svg{filter:none!important}
+.home-club .marquee{transform:none!important;rotate:-1.8deg;scale:1.03}
+/* section controls: the same glass pill as the hero */
+.home-club :is(.c-rail-ctrl,.c-slides-ctrl){display:inline-flex!important;align-items:center!important;gap:6px!important;padding:6px!important;border-radius:999px!important;background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.home-club :is(.c-rail-ctrl,.c-slides-ctrl)[hidden]{display:none!important}
+.home-club :is(.c-rail-ctrl,.c-slides-ctrl) .c-rail-btn{width:40px!important;height:40px!important;min-width:40px;border-radius:50%!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important;display:grid;place-items:center}
+.home-club :is(.c-rail-ctrl,.c-slides-ctrl) .c-rail-btn:hover{background:rgba(255,255,255,.14)!important}
+.home-club :is(.c-rail-ctrl,.c-slides-ctrl) .c-rail-btn:disabled{opacity:.35}
+.home-club .c-dots{display:flex;align-items:center;gap:5px;margin:0 6px}
+.home-club :is(.c-dot,.c-fdot){width:6px!important;height:6px!important;min-width:0;padding:0!important;border-radius:99px!important;border:0!important;background:rgba(255,255,255,.45)!important;margin:0 2px!important;box-shadow:none!important}
+.home-club :is(.c-dot,.c-fdot)[aria-current="true"]{width:20px!important;background:#fff!important}
+/* make small dots still easy to hit */
+.home-club :is(.c-dot,.c-fdot){position:relative}
+.home-club :is(.c-dot,.c-fdot)::after{content:"";position:absolute;inset:-12px -4px}
+.home-club .marquee{margin:-44px 0 0!important}
+.home-club .c-hero{padding-bottom:0}
+html body :is(.c-rail-ctrl,.c-slides-ctrl,.slide-ctrl) :is(.sp-ic,.sc-ic,.rp-ic,[class$="-ic"]){font-size:12px!important;letter-spacing:-1px;line-height:1}
+@media (min-width:761px){html body .c-hero .slide-ctrl{bottom:86px!important}}
+/* timeline: the line stops at each date label so the dates read cleanly */
+.tlh-when{position:relative;z-index:3;background:#14382B;padding:4px 12px!important;margin-left:6px;border-radius:999px;border:1px solid rgba(255,255,255,.16);color:#fff!important;font-weight:700}
+.tlh-track li:not(:last-child) .tlh-dot::after{background:rgba(207,245,107,.55)!important}
+.tlh-dot{background:#14382B;border:2px solid #CFF56B!important}
+.tlh-card h3,.tlh-card p{padding-left:18px!important;padding-right:18px!important;margin-left:0!important}
+.tlh-card h3{margin-top:14px!important;font-size:18px}
+.tlh-card p{padding-bottom:18px!important}
+.tlh-card{overflow:hidden;background:var(--glass-bg)!important;border:1px solid var(--glass-line)!important}
+
+/* ===== Partners cleanup ===== */
+/* hero stats: one tidy row */
+.v3page .hero .hero-stats{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;max-width:620px!important;width:100%}
+.v3page .hero .hero-stats>*{min-width:0!important;padding:14px 16px!important;border-radius:20px!important;background:rgba(10,24,18,.42)!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+@media (max-width:760px){.v3page .hero .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* sub-headings in "How partnering": plain, no pill labels */
+.v3page .hw-k{display:flex!important;align-items:baseline;gap:14px;flex-wrap:wrap;margin:40px 0 16px!important;padding:0!important;background:none!important;border:0!important;color:rgba(255,255,255,.75)!important;font:500 15px/1.4 var(--body)!important;letter-spacing:0!important;text-transform:none!important}
+.v3page .hw-k b{font:400 24px/1 var(--display)!important;font-style:italic!important;text-transform:uppercase!important;letter-spacing:0!important;color:#fff!important;background:none!important;border:0!important;padding:0!important;border-radius:0!important}
+/* package cards: calmer */
+.v3page .tier .best{background:none!important;border:0!important;padding:0!important;margin:10px 0 8px!important;color:rgba(255,255,255,.85)!important;font-size:14px}
+.v3page .tier .best b{display:inline!important;color:#CFF56B!important;font:700 13px/1.3 var(--body)!important;letter-spacing:0!important;text-transform:none!important;margin-right:4px}
+.v3page .tier .num{font:700 12px/1 var(--body)!important;letter-spacing:.02em!important;text-transform:none!important;color:rgba(255,255,255,.7)!important}
+/* roadmap table sits in the same column as everything else */
+.v3page .rm-table-wrap{max-width:none}
+.v3page section:has(.rm-table-wrap) > .wrap{width:min(1296px,calc(100% - 2*var(--c-gutter,64px)))!important;margin-inline:auto!important}
+/* Grow with us: heading words line up, button has room */
+.v3page #invest-h em{margin-left:0!important;padding-left:0!important;display:inline}
+.v3page section:has(#invest-h) .lede{margin-bottom:24px!important}
+/* founder note: no cropped logo in the corner */
+.v3page .connect-letter::before,.v3page .connect-letter::after{content:none!important;display:none!important}
+.v3page .connect-letter > img[src*="logo"],.v3page .connect-letter .cl-mark{display:none!important}
+.v3page .connect{align-items:stretch!important}
+/* kicker / eyebrow labels: sentence case, no tracking */
+.v3page :is(.kicker,.eyebrow){letter-spacing:0!important;text-transform:none!important;font:600 14px/1.3 var(--body)!important;color:rgba(255,255,255,.72)!important}
+html body.v3page .connect-letter .cl-sign{display:block!important;text-align:right;font-family:var(--script)!important;font-size:clamp(32px,3vw,44px)!important;font-style:normal!important;font-weight:400!important;text-transform:none!important;letter-spacing:0!important;color:#CFF56B!important;-webkit-text-fill-color:#CFF56B!important;background:none!important;margin:8px 0 2px!important;line-height:1.1}
+html body.v3page .connect-letter .cl-who{display:block;text-align:right}
+/* one content width on every page (matches Home) */
+html body.v3page .wrap{width:min(1296px,calc(100% - 2 * var(--c-gutter,64px)))!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
+@media (max-width:760px){html body.v3page .wrap{width:calc(100% - 40px)!important}}
+/* founder note + form: same glass, content starts at the top */
+html body.v3page .connect-letter{justify-content:flex-start!important;padding:40px!important}
+html body.v3page .connect-form{background:var(--glass-bg)!important;border:1px solid var(--glass-line)!important;border-radius:var(--r3,28px)!important}
+html body.home-club :is(.wrap,.c-wrap){width:min(1296px,calc(100% - 2 * var(--c-gutter,64px)))!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box}
+html body.home-club .sec.light{margin-left:0!important;margin-right:0!important;width:auto!important;max-width:none!important;border-radius:0!important;box-shadow:none!important}
+html body.home-club .sec.is-white > .wrap{width:min(1256px,calc(100% - 2 * var(--c-gutter,64px) + 40px))!important}
+@media (max-width:760px){html body.home-club :is(.wrap,.c-wrap){width:calc(100% - 40px)!important}}
+html body.home-club section :is(.wrap,.c-wrap):not(.no-w){width:min(1296px,calc(100% - 2 * var(--c-gutter,64px)))!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
+html body.evp .e-sec{margin-left:0!important;margin-right:0!important;width:auto!important;max-width:none!important}
+@media (max-width:760px){html body.home-club section :is(.wrap,.c-wrap):not(.no-w){width:calc(100% - 40px)!important}}
+html body.evp section :is(.wrap,.c-wrap),html body.evp .e-hero ~ * .c-wrap{width:min(1296px,calc(100% - 2 * var(--c-gutter,64px)))!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important;box-sizing:border-box!important}
+@media (max-width:760px){html body.evp section :is(.wrap,.c-wrap){width:calc(100% - 40px)!important}}
+.evp .e-close{margin-bottom:28px!important}
+.v3page .tier .num{opacity:1!important;color:rgba(255,255,255,.82)!important}
+/* dots: 24px tap targets, small visual dot inside */
+html body :is(.c-dot,.c-fdot){width:24px!important;height:24px!important;min-width:24px!important;background:none!important;margin:0!important;display:inline-grid;place-items:center;cursor:pointer}
+html body :is(.c-dot,.c-fdot)::after{content:none!important}
+html body :is(.c-dot,.c-fdot)::before{content:"";width:6px;height:6px;border-radius:99px;background:rgba(255,255,255,.45);transition:width .35s ease,background .35s}
+html body :is(.c-dot,.c-fdot)[aria-current="true"]{width:30px!important}
+html body :is(.c-dot,.c-fdot)[aria-current="true"]::before{width:20px;background:#fff}
+html body :is(.c-dot,.c-fdot):hover::before{background:#fff}
+html body .c-dots{gap:0!important;margin:0 2px!important}
