@@ -56,7 +56,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}<meta property="og:
 <link rel="icon" type="image/png" href="${b}favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${b}site.css?v=20261216v">
+<link rel="stylesheet" href="${b}site.css?v=20261216w">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('510-motion')==='off')document.documentElement.classList.add('motion-off')}catch(e){}</script>
 <script data-goatcounter="https://510society.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`;
@@ -413,7 +413,7 @@ export function eventPage(ev, ctx) {
   if (ti > -1 && vi > -1) { const tv = `<div class="e-tv">${ordered[ti]}${ordered[vi]}</div>`; ordered.splice(Math.max(ti, vi), 1); ordered.splice(Math.min(ti, vi), 1, tv); }
   S.length = 0; S.push(...ordered);
 
-  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css?v=20261216v">', '<link rel="stylesheet" href="' + b + 'site.css?v=20261216v">\n<link rel="stylesheet" href="' + b + 'club.css?v=20261216v">\n<link rel="stylesheet" href="' + b + 'v3.css?v=20261216v">')}
+  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css?v=20261216w">', '<link rel="stylesheet" href="' + b + 'site.css?v=20261216w">\n<link rel="stylesheet" href="' + b + 'club.css?v=20261216w">\n<link rel="stylesheet" href="' + b + 'v3.css?v=20261216w">')}
 <body class="club club-nav home-club evp ${past ? 'is-past' : ''}${/^#(0|1|2)/i.test(c.ink) ? ' ink-dark' : ''}" style="--ec:${c.color};--et:${c.text}">
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1">
@@ -423,7 +423,7 @@ ${S.join('\n')}
 </main>
 ${t && !past ? `<aside class="ticket-bar" aria-label="Tickets for ${esc(ev.title)}" data-ticket-bar hidden><div class="tb-in"><img class="tb-ball" src="${b}${esc(ev.accent.ball)}" alt="" width="40" height="40"><p class="tb-t"><span class="tb-name">${esc(ev.title)}</span><span class="tb-meta">${esc(ev.when.short)} · ${esc(ev.price.short)} · ${esc(ev.status.short || ev.status.label)}</span></p>${ext(t.href, `${esc(t.label)}`, 'btn btn-blue btn-sm')}</div></aside>` : ''}
 ${footerHtml(b, config)}
-<script src="${b}site.js?v=20261216v"></script>
+<script src="${b}site.js?v=20261216w"></script>
 </body>
 </html>
 `;
@@ -436,7 +436,7 @@ export function withdrawnPage(slug, ctx) {
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1"><section class="evp-hero is-simple" aria-labelledby="evp-title"><div class="wrap"><p class="eyebrow">510 Society</p><h1 class="display h1" id="evp-title">This event is no longer listed</h1><p class="lede">It may have moved or been taken down. See what’s coming up next.</p><div class="hero-btns"><a class="btn btn-blue" href="${b}events.html">See upcoming events <span class="arr" aria-hidden="true">→</span></a></div></div></section></main>
 ${footerHtml(b, config)}
-<script src="${b}site.js?v=20261216v"></script>
+<script src="${b}site.js?v=20261216w"></script>
 </body>
 </html>
 `;

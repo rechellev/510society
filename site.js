@@ -154,7 +154,7 @@
     $$('.lb-strip button', dlg).forEach((b, i) => b.addEventListener('click', () => show(i)));
     document.body.classList.add('lb-open'); dlg.showModal(); show(start || 0); $('.lb-x', dlg).focus();
   };
-  $$('.alb').forEach((a) => a.addEventListener('click', () => {
+  $$('button.alb').forEach((a) => a.addEventListener('click', () => {
     const photos = a.dataset.photos.split('|').map((src) => ({ src, alt: altMap[src] || '' }));
     openAlbum(a.dataset.title, a.dataset.when, photos, a.dataset.page || '', 0, a);
   }));
