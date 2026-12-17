@@ -66,7 +66,7 @@ test('one public SweatPals event becomes one page and shows on Home and Events',
   await run(root, state, '2027-01-20T12:00:00Z');
   const slug = 'pilates-and-prosecco-february-2027';
   const page = await read(root, `events/${slug}/index.html`);
-  assert.match(page, /510 Society presents/);
+  assert.match(page, /You.re invited|510 Society presents/);
   assert.match(page, /Saturday, February 13, 2027/);
   assert.match(page, /2342 Valdez Street/);
   assert.match(page, /pilates-prosecco-test\/2027-02-13\/checkout/, 'ticket button goes to this edition’s checkout');

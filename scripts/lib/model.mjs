@@ -84,7 +84,7 @@ export function statusOf(ev, now) {
   const soldOut = ev.availability === 'sold-out' || (ev.capacity && ev.going >= ev.capacity);
   if (soldOut) return { code: 'sold-out', label: ev.waitlist ? 'Sold out · Waitlist open' : 'Sold out' };
   if (ev.salesStart && new Date(ev.salesStart).getTime() > t) return { code: 'presale', label: `On sale ${shortDate(ev.salesStart)}, ${time(ev.salesStart)} PT`, short: `On sale ${monthDay(ev.salesStart)}` };
-  if (ev.availability === 'limited') return { code: 'limited', label: 'Limited spots' };
+  if (ev.availability === 'limited' || (ev.capacity && ev.going / ev.capacity >= 0.8)) return { code: 'limited', label: 'Selling fast', short: 'Selling fast' };
   return { code: 'on-sale', label: 'On sale' };
 }
 
@@ -93,7 +93,7 @@ export function ticketOf(ev, status) {
   switch (status.code) {
     case 'on-sale': case 'limited': return { href: `${listing}/checkout`, label: 'Get tickets', primary: true, checkout: true };
     case 'presale': return { href: listing, label: ev.presaleList ? 'Get presale access' : 'See it on SweatPals', primary: true };
-    case 'sold-out': return { href: listing, label: ev.waitlist ? 'Join the waitlist' : 'See it on SweatPals', primary: !!ev.waitlist };
+    case 'sold-out': return ev.waitlist ? { href: listing, label: 'Join the waitlist', primary: true } : { href: '#list', label: 'Join the waitlist', primary: true, waitlist: true };
     case 'postponed': return { href: listing, label: 'See the update on SweatPals', primary: false };
     case 'soon': return { href: 'https://sweatpals.com/510society_', label: 'Follow on SweatPals', primary: true, soon: true };
     default: return null;

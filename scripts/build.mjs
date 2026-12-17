@@ -21,12 +21,22 @@ export async function build({ root = new URL('..', import.meta.url).pathname, no
   const alts = await readJSON(root + 'data/photo-alt.json', {});
   const flyerColors = await readJSON(root + 'data/flyer-colors.json', {});
   const roadmap = await readJSON(root + 'data/roadmap-2027.json', { properties: [], items: [] });
-  const planCount = roadmap.items.length;
   const team = {};
   if (await exists(root + 'data/events/')) for (const f of (await readdir(root + 'data/events/')).filter((f) => f.endsWith('.json'))) team[f.replace(/\.json$/, '')] = await readJSON(root + 'data/events/' + f, {});
   delete notes._about;
 
   const model = buildModel({ store, team, slugs, notes, alts, config, now, flyerColors });
+  // keep the roadmap in step with SweatPals: listed 2027 events confirm (or join) the board
+  for (const ev of model.upcoming || []) {
+    if (!String(ev.start).startsWith(String(roadmap.year || 2027))) continue;
+    const d = new Date(ev.start), prop = ev.series?.name || '';
+    const near = roadmap.items.find((it) => it.date && Math.abs(new Date(it.date) - d) <= 3 * 864e5 && (it.property === prop || it.title === prop));
+    const local = d.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+    if (near) { near.date = local; near.month = d.getMonth() + 1; near.status = 'confirmed'; }
+    else roadmap.items.push({ title: prop || ev.title, edition: ev.title.replace(/^.*?:\s*/, ''), property: prop || '510 Originals', month: Number(local.slice(5, 7)), date: local, end: null, when: '', status: 'confirmed', partnerSlot: false, market: '', kind: '' });
+  }
+  roadmap.items.sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  const planCount = roadmap.items.length;
   setNavEvents(model.upcoming.map((e) => ({ label: e.navLabel, title: e.title, when: e.when.card || e.when.short, path: e.path })));
 
   // 1. One page per edition. URLs never change once assigned (data/slugs.json).

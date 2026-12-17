@@ -340,7 +340,9 @@
         if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'failed');
         form.reset(); $$('[aria-invalid]', form).forEach((i) => i.removeAttribute('aria-invalid'));
         msg.classList.add('ok');
-        msg.textContent = form.dataset.form === 'list' ? 'You’re on the list. Watch your inbox for the next drop.' : 'Thank you. Your inquiry is in, and we’ll reply within a few days.';
+        if (form.dataset.form === 'list') { msg.textContent = $('[name=waitlist]', form) ? 'You’re on the waitlist. We’ll email you the moment a spot opens.' : 'You’re on the list. Watch your inbox for the next drop.'; window.__510roll && window.__510roll(); }
+        else { const base = (document.querySelector('link[href*="v3.css"]')?.getAttribute('href') || '').replace(/v3\.css.*$/, '');
+          msg.innerHTML = 'Thank you. Your inquiry is in, and we’ll reply within a few days. While you wait, here’s our partner kit: <a class="c-link" href="' + base + '510-society-partner-one-pager.pdf" download>Download the one-pager (PDF)</a>.'; }
         track(form.dataset.form === 'list' ? 'list-signup' : 'partner-inquiry', form.dataset.form === 'list' ? 'Mailing list signup' : 'Partner inquiry sent');
       } catch (err) {
         const body = Object.entries(data).filter(([key]) => !key.startsWith('_')).map(([key, v]) => key + ': ' + v).join('\n');
@@ -474,3 +476,33 @@
   set(); addEventListener('load', set); addEventListener('resize', set);
   if ('ResizeObserver' in window) new ResizeObserver(set).observe(b);
 })();
+
+/* countdown to the featured event */
+(() => {
+  const els = document.querySelectorAll('[data-countdown]'); if (!els.length) return;
+  const draw = () => els.forEach((el) => {
+    const ms = new Date(el.dataset.countdown).getTime() - Date.now();
+    if (ms <= 0) { el.hidden = true; return; }
+    const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24;
+    el.textContent = d > 1 ? `Starts in ${d} days` : d === 1 ? `Starts tomorrow` : h > 0 ? `Starts in ${h} hour${h === 1 ? '' : 's'}` : 'Starting soon';
+    el.hidden = false;
+  });
+  draw(); setInterval(draw, 60000);
+})();
+
+/* share with a friend: native share sheet on phones, copy link elsewhere */
+(() => {
+  document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+    const url = location.href.split('#')[0];
+    if (navigator.share) { try { await navigator.share({ title: b.dataset.title, text: b.dataset.text, url }); } catch {} return; }
+    try { await navigator.clipboard.writeText(url); const t = b.textContent; b.textContent = 'Link copied'; setTimeout(() => { b.textContent = t; }, 2200); } catch { prompt('Copy this link', url); }
+  }));
+})();
+
+/* signature moment: the 510 ball rolls across when someone joins the list */
+window.__510roll = () => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const src = (document.querySelector('img[src*="b-tennis"]') || {}).src || 'b-tennis.png';
+  const ball = document.createElement('img'); ball.src = src; ball.alt = ''; ball.setAttribute('aria-hidden', 'true'); ball.className = 'roll-ball';
+  document.body.appendChild(ball); ball.addEventListener('animationend', () => ball.remove());
+};
