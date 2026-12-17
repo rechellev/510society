@@ -4,11 +4,11 @@ PRODID:-//510 Society//Events//EN
 BEGIN:VEVENT
 UID:sp:c87672a0-ca43-4759-8f6c-c7834bc585c1@510society
 DTSTAMP:20261216T230332Z
-DTSTART:20270122T200000Z
-DTEND:20270122T220046Z
+DTSTART:20270124T200000Z
+DTEND:20270124T220046Z
 SUMMARY:Pilates & Prosecco: W Wellness Weekend Edition · 510 Society
 LOCATION:181 3rd St\, San Francisco\, CA 94103
-DESCRIPTION:Tickets: https://sweatpals.com/event/pilates-prosecco-w-wellness-weekend-edition/2027-01-22\nDetails: https://rechellev.github.io/510society/events/pilates-and-prosecco-w-wellness-weekend-january-2027/
+DESCRIPTION:Tickets: https://sweatpals.com/event/pilates-prosecco-w-wellness-weekend-edition/2027-01-24\nDetails: https://rechellev.github.io/510society/events/pilates-and-prosecco-w-wellness-weekend-january-2027/
 URL:https://rechellev.github.io/510society/events/pilates-and-prosecco-w-wellness-weekend-january-2027/
 STATUS:CONFIRMED
 END:VEVENT

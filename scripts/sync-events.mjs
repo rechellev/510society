@@ -75,6 +75,8 @@ export async function sync({ fetchImpl = fetch, now = new Date(), root = ROOT, l
         if (!res.ok) { log(`Pinned event ${team.sweatpalsId} not found (${res.status}).`); continue; }
         const e = await res.json();
         if (e.deletedAt || e.publishingState !== 'published') { log(`Pinned event ${e.name} is not published.`); continue; }
+        // a repeating SweatPals event: the team file names which date (instance) is ours
+        if (team.instance) { const dur = new Date(e.endDate) - new Date(e.startDate); e.startDate = new Date(team.instance).toISOString(); e.endDate = new Date(new Date(team.instance).getTime() + dur).toISOString(); }
         const local = new Date(e.startDate).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
         const rec = normalizeApiEvent({ ...e, actualFrom: null, actualTo: null, instance: null, instanceEndDate: null, shortLocalInstance: local }, null);
         if (seen.has(rec.key)) continue;

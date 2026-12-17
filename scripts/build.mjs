@@ -9,7 +9,7 @@
 //         index.html, events.html, about.html, partners.html (<!-- build:name --> ... <!-- /build:name -->).
 // Everything outside the marked regions of the hand-written pages is left alone.
 import { readdir, readFile, writeFile, rm } from 'node:fs/promises';
-import { readJSON, writeJSON, writeText, exists } from './lib/util.mjs';
+import { readJSON, writeJSON, writeText, exists, esc } from './lib/util.mjs';
 import { buildModel } from './lib/model.mjs';
 import { eventPage, withdrawnPage, icsFile, homeUpcoming, homePast, homeNext, eventsUpcoming, archive, roadmapHtml, formatsSection, navHtml, setNavEvents, footerHtml, listSignup } from './lib/render.mjs';
 
@@ -72,6 +72,17 @@ export async function build({ root = new URL('..', import.meta.url).pathname, no
     for (const [name, content] of Object.entries(parts)) {
       const re = new RegExp(`(<!-- build:${name} -->)[\\s\\S]*?(<!-- /build:${name} -->)`);
       if (re.test(html)) html = html.replace(re, (_, a, b) => `${a}\n${content}\n${b}`);
+    }
+    // partner form: "Event or moment" lists what's actually on the 2027 board, soonest first
+    if (file === 'partners.html') {
+      const today = now.toISOString().slice(0, 10);
+      const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      const opts = roadmap.items.filter((it) => !it.date || it.date >= today).slice().sort((a, b) => (a.month || 13) - (b.month || 13) || String(a.date).localeCompare(String(b.date))).map((it) => {
+        const name = it.edition && it.edition !== it.title ? `${it.title}: ${it.edition}` : it.title;
+        const m = it.month ? MON[it.month - 1] : '';
+        return `<option>${esc(name)}${m ? ` (${m})` : ''}</option>`;
+      }).join('');
+      html = html.replace(/(<select id="pf-moment"[^>]*>)[\s\S]*?(<\/select>)/, `$1<option>Open to ideas</option>${opts}<option>A full season or property</option>$2`);
     }
     // 2027 counts always follow the roadmap file
     html = html.replace(/<b>\d+<\/b><span>Events planned for 2027/g, `<b>${planCount}</b><span>Events planned for 2027`).replace(/<b>\d+<\/b><span>moments on the 2027 board/g, `<b>${planCount}</b><span>moments on the 2027 board`).replace(/\d+ moments across (\d+) properties/g, `${planCount} moments across $1 properties`);

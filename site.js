@@ -32,6 +32,9 @@
   const obscurers = () => [$('.site-header .nav'), $('[data-ticket-bar]:not([hidden])')].filter(Boolean);
   document.addEventListener('focusin', (e) => {
     const el = e.target; if (!el.getBoundingClientRect || el === document.body || el.closest('.nav,[data-ticket-bar],dialog')) return;
+    /* keyboard focus only: a mouse click (Safari focuses the nearest container) must never move the page */
+    try { if (!el.matches(':focus-visible')) return; } catch {}
+    if (el.getAttribute('tabindex') === '-1' || el.getBoundingClientRect().height > innerHeight * 0.6) return;
     requestAnimationFrame(() => {
       let r = el.getBoundingClientRect();
       if (r.bottom < 0 || r.top > innerHeight) { el.scrollIntoView({ block: 'center' }); r = el.getBoundingClientRect(); }
@@ -335,7 +338,8 @@
       data._replyto = data.email; data._template = 'table'; data._captcha = 'false'; data.page = location.pathname;
       btn.disabled = true; msg.className = 'form-msg'; msg.textContent = 'Sending…';
       try {
-        const r = await fetch('https://formsubmit.co/ajax/' + form.dataset.to, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+        const ctl = new AbortController(); const tm = setTimeout(() => ctl.abort(), 15000);
+        const r = await fetch('https://formsubmit.co/ajax/' + form.dataset.to, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctl.signal }).finally(() => clearTimeout(tm));
         const j = await r.json().catch(() => ({}));
         if (!r.ok || String(j.success) === 'false') throw new Error(j.message || 'failed');
         form.reset(); $$('[aria-invalid]', form).forEach((i) => i.removeAttribute('aria-invalid'));
@@ -345,6 +349,7 @@
           msg.innerHTML = 'Thank you. Your inquiry is in, and we’ll reply within a few days. While you wait, here’s our partner kit: <a class="c-link" href="' + base + '510-society-partner-one-pager.pdf" download>Download the one-pager (PDF)</a>.'; }
         track(form.dataset.form === 'list' ? 'list-signup' : 'partner-inquiry', form.dataset.form === 'list' ? 'Mailing list signup' : 'Partner inquiry sent');
       } catch (err) {
+        console.warn('510 form:', err && err.message);
         const body = Object.entries(data).filter(([key]) => !key.startsWith('_')).map(([key, v]) => key + ': ' + v).join('\n');
         msg.classList.add('err');
         msg.innerHTML = `That didn’t go through. <a href="mailto:${form.dataset.to}?subject=${encodeURIComponent(form.dataset.form === 'list' ? 'Add me to the 510 list' : 'Partner inquiry')}&body=${encodeURIComponent(body)}">Send it by email instead</a>.`;
