@@ -1,0 +1,28 @@
+{
+  "_about": "510 team file for this edition. The SweatPals sync never writes here.",
+  "sweatpalsId": "277a4518-3395-4b91-bd22-4cc84bf97008",
+  "sweatpals": "https://sweatpals.com/event/canvas-cabernet-5612dc",
+  "accent": {
+    "color": "#7A1F3D",
+    "ball": "b-henny.png"
+  },
+  "checkout": {
+    "embed": true,
+    "embedSrc": "https://sweatpals.com/static/embed/event/checkout/script.js?priceMode=several&enableAutoEmbed=true&eventAlias=canvas-cabernet-5612dc&size=lg&colorHex=000000&fontFamily=Poppins&priceTiersJson=%255B%2522d49d3c85-100f-4914-b510-ae09771b3ef6%2522%255D",
+    "crop": {
+      "presale": {
+        "desktop": 232,
+        "mobile": 276
+      },
+      "onsale": {
+        "desktop": 408,
+        "mobile": 486
+      }
+    }
+  },
+  "campaign": {
+    "image": "g-canvas.jpg",
+    "alt": "Guests painting and sipping wine at a 510 Canvas & Cabernet",
+    "position": "50% 45%"
+  }
+}

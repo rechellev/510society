@@ -1637,6 +1637,72 @@
       "firstSeen": "2026-12-29T02:36:31.732Z",
       "state": "listed"
     },
+    "sp:277a4518-3395-4b91-bd22-4cc84bf97008": {
+      "key": "sp:277a4518-3395-4b91-bd22-4cc84bf97008",
+      "source": "api",
+      "id": "277a4518-3395-4b91-bd22-4cc84bf97008",
+      "alias": "canvas-cabernet-5612dc",
+      "kind": "EVENT",
+      "date": "2027-01-22",
+      "url": "https://sweatpals.com/event/canvas-cabernet-5612dc/2027-01-22",
+      "title": "Canvas & Cabernet",
+      "start": "2027-01-23T03:00:00.000Z",
+      "end": "2027-01-23T06:00:35.000Z",
+      "tz": "US/Pacific",
+      "venue": {
+        "name": "",
+        "address": "181 3rd St, San Francisco, CA 94103",
+        "city": "San Francisco",
+        "announced": true,
+        "raw": "181 3rd St, San Francisco, CA 94103, USA",
+        "lat": 37.7854161,
+        "lng": -122.4002069
+      },
+      "imageId": "afb5454b-026d-4d0b-b30e-1c1e16213ff7",
+      "imageAlt": "",
+      "gallery": [
+        "59c96a1d-4c70-41f4-b516-74fb06f6f54b",
+        "65ce4323-eff4-4fb7-b9ef-8d360df960fc",
+        "186a8aa0-05fe-4bf6-bc78-994fd5b73e1e",
+        "71f016db-8e0d-4c26-a417-40cba09f2f73",
+        "84df1dea-8ca6-45d7-ba4b-0ad48b99921b"
+      ],
+      "description": "Canvas & Cabernet: The W Edition 🍷🎨\n\nWe’re taking our signature Canvas & Cabernet experience to the W San Francisco! Join us in the Living Room for an evening of creativity, good wine, good music, and even better company.\n\nCome ready to sip, paint, unwind, and connect. No artistic experience necessary, just come for the vibes!\n\nDress Code: Happy Hour Chic ✨\n\nWhy not make it a weekend?\n\nCanvas & Cabernet is part of our three-day Wellness Weekend at the W, featuring The Blend on Saturday, Pilates & Prosecco on Sunday, a Red Bull Run, fitness classes, recovery experiences, DJ sets, a wellness market, and more!\n\nJoin us for the evening or treat yourself to an entire weekend of wellness, culture, and community.",
+      "subheader": "",
+      "fitness": "",
+      "host": "510society_",
+      "hostName": "510 Society",
+      "going": 1,
+      "capacity": null,
+      "isPaid": true,
+      "salesStart": "2027-01-01T20:00:29.000Z",
+      "presaleList": false,
+      "waitlist": true,
+      "refundPolicy": "no-refunds",
+      "tiers": [
+        {
+          "name": "General Admission",
+          "description": "",
+          "price": 5000,
+          "currency": "USD",
+          "maxTickets": null,
+          "offers": []
+        }
+      ],
+      "instructor": null,
+      "leaders": [],
+      "sponsors": [],
+      "publishingState": "published",
+      "privacyId": "8efa6217-a36f-4b5a-bd26-d84856444be3",
+      "eventStatus": "scheduled",
+      "availability": null,
+      "updatedAt": "2026-12-20T22:32:46.545Z",
+      "pinned": true,
+      "notPublic": false,
+      "privacyName": "Only me",
+      "firstSeen": "2026-12-29T12:28:01.888Z",
+      "state": "listed"
+    },
     "sp:c87672a0-ca43-4759-8f6c-c7834bc585c1": {
       "key": "sp:c87672a0-ca43-4759-8f6c-c7834bc585c1",
       "source": "api",
@@ -1703,5 +1769,5 @@
       "state": "listed"
     }
   },
-  "updated": "2026-12-29T12:19:35.900Z"
+  "updated": "2026-12-29T12:28:01.888Z"
 }

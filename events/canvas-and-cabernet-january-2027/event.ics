@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//510 Society//Events//EN
+BEGIN:VEVENT
+UID:sp:277a4518-3395-4b91-bd22-4cc84bf97008@510society
+DTSTAMP:20261220T223246Z
+DTSTART:20270123T030000Z
+DTEND:20270123T060035Z
+SUMMARY:Canvas & Cabernet · 510 Society
+LOCATION:181 3rd St\, San Francisco\, CA 94103
+DESCRIPTION:Tickets: https://sweatpals.com/event/canvas-cabernet-5612dc/2027-01-22\nDetails: https://510society.com/events/canvas-and-cabernet-january-2027/
+URL:https://510society.com/events/canvas-and-cabernet-january-2027/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

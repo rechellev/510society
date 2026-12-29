@@ -1,6 +1,6 @@
 {
   "source": "sweatpals",
-  "updated": "2026-12-29T12:19:35.900Z",
+  "updated": "2026-12-29T12:28:01.888Z",
   "stats": {
     "events": 19,
     "rsvps": 1707,
@@ -8,6 +8,26 @@
     "activations": 19
   },
   "events": [
+    {
+      "slug": "canvas-and-cabernet-january-2027",
+      "page": "events/canvas-and-cabernet-january-2027/",
+      "title": "Canvas & Cabernet",
+      "series": "Canvas & Cabernet",
+      "start": "2027-01-23T03:00:00.000Z",
+      "end": "2027-01-23T06:00:35.000Z",
+      "date": "2027-01-22",
+      "venue": "181 3rd St, San Francisco",
+      "city": "San Francisco",
+      "url": "https://sweatpals.com/event/canvas-cabernet-5612dc/2027-01-22",
+      "ticket": "https://sweatpals.com/event/canvas-cabernet-5612dc/2027-01-22",
+      "status": "presale",
+      "statusLabel": "On sale Fri, Jan 1, 12 PM PT",
+      "price": "$50",
+      "image": "afb5454b-026d-4d0b-b30e-1c1e16213ff7.webp",
+      "going": 1,
+      "summary": "Canvas & Cabernet: The W Edition We’re taking our signature Canvas & Cabernet experience to the W San Francisco! Join us in the Living Room for an evening of creativity, good wine, good music, and…",
+      "sponsors": []
+    },
     {
       "slug": "pilates-and-prosecco-w-wellness-weekend-january-2027",
       "page": "events/pilates-and-prosecco-w-wellness-weekend-january-2027/",

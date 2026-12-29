@@ -222,7 +222,7 @@ export function buildModel({ store, team, slugs, notes, alts, config, now, flyer
       faq: [...defaultFaq(rec, config).filter((d) => !(t.faq || []).some((x) => x.q === d.q)), ...(t.faq || [])],
       recap: t.recap ? { ...t.recap, photos: (t.recap.photos || []).map((p) => (typeof p === 'string' ? { src: p, alt: alts[p] || '' } : p)) } : null,
       banner: t.banner || null,
-      checkout: { embed: t.checkout?.embed ?? config.checkoutEmbedDefault ?? false, embedSrc: t.checkout?.embedSrc || '' },
+      checkout: { embed: t.checkout?.embed ?? config.checkoutEmbedDefault ?? false, embedSrc: t.checkout?.embedSrc || '', crop: t.checkout?.crop || null },
       team: t,
     };
     merged.ticket = ticketOf(merged, status);
