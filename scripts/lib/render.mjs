@@ -56,7 +56,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}<meta property="og:
 <link rel="icon" type="image/png" href="${b}favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${b}site.css?v=20261229g">
+<link rel="stylesheet" href="${b}site.css?v=20261229h">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('510-motion')==='off')document.documentElement.classList.add('motion-off')}catch(e){}</script>
 <script data-goatcounter="https://510society.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`;
@@ -319,7 +319,7 @@ export function eventPage(ev, ctx) {
   const aboutBody = past && ev.recap?.summary ? `<p>${esc(ev.recap.summary)}</p>` : ev.descriptionHtml || `<p>The full lineup for this date is on its way to SweatPals and will appear here automatically. Here is what a ${esc(ev.series.name)} usually looks like:</p><p>${esc(ev.series.blurb)}</p>`;
   S.push(`<section class="e-sec" id="about" aria-labelledby="about-h"><div class="c-wrap e-split">
     <div><h2 class="c-display c-h2" id="about-h">${past ? 'How it <em>went</em>' : 'What to <em>expect</em>'}</h2><div class="e-prose">${aboutBody}</div></div>
-    ${past ? `<aside class="e-series" aria-label="About ${esc(ev.series.name)}" style="--sc:${ev.accent.color}"><img class="e-series-ball" src="${b}${esc(ev.accent.ball)}" alt="" width="56" height="56"><p class="c-kicker">The series</p><p class="e-series-n">${esc(ev.series.name)}</p><p>${esc(ev.series.blurb)}</p><a class="c-link" href="${b}events.html">More 510 events</a></aside>` : `<aside class="e-program" aria-labelledby="prog-h" style="--sc:${ev.accent.color}"><div class="e-program-top"><img class="e-series-ball" src="${b}${esc(ev.accent.ball)}" alt="" width="56" height="56"><h3 class="e-program-h" id="prog-h">The program</h3></div>${ev.program.length ? `<ul class="e-prog-list">${ev.program.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<ol class="e-prog">${ev.schedule.length ? ev.schedule.map((x) => `<li${x.time ? '' : ' class="is-sub"'}><b>${esc(x.time || x.item)}</b><span>${esc(x.time ? x.item : (x.item === ev.series.name ? ev.series.blurb : ''))}</span></li>`).join('') : ''}${ev.schedule.length ? '' : (() => { const multi = ev.end && ymd(ev.start) !== ymd(ev.end); const at = (d) => multi ? `${fmt(d, { weekday: 'short', month: 'short', day: 'numeric' })}, ${time(d)}` : time(d); return `<li><b>${esc(at(ev.start))}</b><span>We start</span></li><li><b>${esc(ev.series.name)}</b><span>${esc(ev.series.blurb)}</span></li>${ev.end ? `<li><b>${esc(at(ev.end))}</b><span>Wrap</span></li>` : ''}`; })()}</ol>`}${btn ? `<div class="e-prog-cta">${btn}</div>` : ''}<a class="c-link" href="${b}events.html">More 510 events</a></aside>`}
+    ${past ? `<aside class="e-series" aria-label="About ${esc(ev.series.name)}" style="--sc:${ev.accent.color}"><img class="e-series-ball" src="${b}${esc(ev.accent.ball)}" alt="" width="56" height="56"><p class="c-kicker">The series</p><p class="e-series-n">${esc(ev.series.name)}</p><p>${esc(ev.series.blurb)}</p><div class="e-prog-cta"><a class="c-link" href="${b}events.html">More 510 events</a></div></aside>` : `<aside class="e-program" aria-labelledby="prog-h" style="--sc:${ev.accent.color}"><div class="e-program-top"><img class="e-series-ball" src="${b}${esc(ev.accent.ball)}" alt="" width="56" height="56"><h3 class="e-program-h" id="prog-h">The program</h3></div>${ev.program.length ? `<ul class="e-prog-list">${ev.program.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<ol class="e-prog">${ev.schedule.length ? ev.schedule.map((x) => `<li${x.time ? '' : ' class="is-sub"'}><b>${esc(x.time || x.item)}</b><span>${esc(x.time ? x.item : (x.item === ev.series.name ? ev.series.blurb : ''))}</span></li>`).join('') : ''}${ev.schedule.length ? '' : (() => { const multi = ev.end && ymd(ev.start) !== ymd(ev.end); const at = (d) => multi ? `${fmt(d, { weekday: 'short', month: 'short', day: 'numeric' })}, ${time(d)}` : time(d); return `<li><b>${esc(at(ev.start))}</b><span>We start</span></li><li><b>${esc(ev.series.name)}</b><span>${esc(ev.series.blurb)}</span></li>${ev.end ? `<li><b>${esc(at(ev.end))}</b><span>Wrap</span></li>` : ''}`; })()}</ol>`}<div class="e-prog-cta">${btn || ''}<a class="c-link" href="${b}events.html">More 510 events</a></div></aside>`}
   </div></section>`);
 
   // More photos: a sideways gallery from past editions of the same series (upcoming pages only).
@@ -410,7 +410,7 @@ export function eventPage(ev, ctx) {
   if (ti > -1 && vi > -1) { const tv = `<div class="e-tv">${ordered[ti]}${ordered[vi]}</div>`; ordered.splice(Math.max(ti, vi), 1); ordered.splice(Math.min(ti, vi), 1, tv); }
   S.length = 0; S.push(...ordered);
 
-  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css?v=20261229g">', '<link rel="stylesheet" href="' + b + 'site.css?v=20261229g">\n<link rel="stylesheet" href="' + b + 'club.css?v=20261229g">\n<link rel="stylesheet" href="' + b + 'v3.css?v=20261229g">')}
+  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css?v=20261229h">', '<link rel="stylesheet" href="' + b + 'site.css?v=20261229h">\n<link rel="stylesheet" href="' + b + 'club.css?v=20261229h">\n<link rel="stylesheet" href="' + b + 'v3.css?v=20261229h">')}
 <body class="club club-nav home-club evp ${past ? 'is-past' : ''}${/^#(0|1|2)/i.test(c.ink) ? ' ink-dark' : ''}" style="--ec:${c.color};--eink:${c.ink};--et:${c.text}">
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1">
@@ -420,7 +420,7 @@ ${S.join('\n')}
 </main>
 ${t && !past ? `<aside class="ticket-bar" aria-label="Tickets for ${esc(ev.title)}" data-ticket-bar hidden><div class="tb-in"><img class="tb-ball" src="${b}${esc(ev.accent.ball)}" alt="" width="40" height="40"><p class="tb-t"><span class="tb-name">${esc(ev.title)}</span><span class="tb-meta">${esc(ev.when.short)} · ${esc(ev.price.short)} · ${esc(ev.status.short || ev.status.label)}</span></p>${ext(t.href, `${esc(t.label)}`, 'btn btn-blue btn-sm')}</div></aside>` : ''}
 ${footerHtml(b, config)}
-<script src="${b}site.js?v=20261229g"></script>
+<script src="${b}site.js?v=20261229h"></script>
 </body>
 </html>
 `;
@@ -433,7 +433,7 @@ export function withdrawnPage(slug, ctx) {
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1"><section class="evp-hero is-simple" aria-labelledby="evp-title"><div class="wrap"><p class="eyebrow">510 Society</p><h1 class="display h1" id="evp-title">This event is no longer listed</h1><p class="lede">It may have moved or been taken down. See what’s coming up next.</p><div class="hero-btns"><a class="btn btn-blue" href="${b}events.html">See upcoming events <span class="arr" aria-hidden="true">→</span></a></div></div></section></main>
 ${footerHtml(b, config)}
-<script src="${b}site.js?v=20261229g"></script>
+<script src="${b}site.js?v=20261229h"></script>
 </body>
 </html>
 `;
