@@ -521,3 +521,10 @@ window.__510roll = () => {
   const ball = document.createElement('img'); ball.src = src; ball.alt = ''; ball.setAttribute('aria-hidden', 'true'); ball.className = 'roll-ball';
   document.body.appendChild(ball); ball.addEventListener('animationend', () => ball.remove());
 };
+
+/* packages: "What's included" opens and closes on all three cards together, so they stay even */
+(() => {
+  const ds = [...document.querySelectorAll('details.t-more')]; if (ds.length < 2) return;
+  let busy = false;
+  ds.forEach((d) => d.addEventListener('toggle', () => { if (busy) return; busy = true; ds.forEach((o) => { if (o !== d) o.open = d.open; }); busy = false; }));
+})();
