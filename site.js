@@ -154,6 +154,7 @@
     $$('.lb-strip button', dlg).forEach((b, i) => b.addEventListener('click', () => show(i)));
     document.body.classList.add('lb-open'); dlg.showModal(); show(start || 0); $('.lb-x', dlg).focus();
   };
+  { const want = new URLSearchParams(location.search).get('album'); if (want) { const [t, w] = want.split('|'); const btn = $$('button.alb').find((x) => x.dataset.title === t && (!w || (x.dataset.when || '').startsWith(w.split(' ')[0]))) || $$('button.alb').find((x) => x.dataset.title === t); if (btn) setTimeout(() => btn.click(), 400); } }
   $$('button.alb').forEach((a) => a.addEventListener('click', () => {
     const photos = a.dataset.photos.split('|').map((src) => ({ src, alt: altMap[src] || '' }));
     openAlbum(a.dataset.title, a.dataset.when, photos, a.dataset.page || '', 0, a);
@@ -178,7 +179,7 @@
   });
   /* ---------- Get on the list: a different real event photo on every visit ---------- */
   {
-    const POOL = ['ty-five-laugh.jpg', 'g-hugs.jpg', 'g-trap-grp.jpg', 'pk-crowd.jpg', 'g-ttt-court.jpg', 'g-canvas-toast.jpg', 'g-henny-bar.jpg', 'pickle-pals.jpg', 'g-tt-lineup.jpg', 'pp-balloons.jpg', 'courtside-laughs.jpg', 'g-potc-a.jpg', 'pk2-crowd.jpg', 'g-bcc-balloons.jpg'];
+    const POOL = ['ty-five-laugh.jpg', 'g-hugs.jpg', 'g-trap-grp.jpg', 'pk-crowd.jpg', 'g-ttt-court.jpg', 'g-canvas-toast.jpg', 'g-henny-bar.jpg', 'pickle-pals.jpg', 'g-tt-lineup.jpg', 'pp-balloons.jpg', 'g-potc-a.jpg', 'pk2-crowd.jpg', 'g-bcc-balloons.jpg'];
     const me = document.querySelector('script[src*="site.js"]'); const base = me ? me.getAttribute('src').replace(/site\.js.*$/, '') : '';
     $$('#list > .bg, .e-list > .bg').forEach((bg) => { const pick = POOL[Math.floor(Math.random() * POOL.length)]; bg.style.backgroundImage = `url('${base}${pick}')`; bg.style.backgroundPosition = '50% 45%'; });
   }
@@ -350,12 +351,21 @@
         track(form.dataset.form === 'list' ? 'list-signup' : 'partner-inquiry', form.dataset.form === 'list' ? 'Mailing list signup' : 'Partner inquiry sent');
       } catch (err) {
         console.warn('510 form:', err && err.message);
+        // Plan B: a plain form post (works when a browser or blocker stops the background request)
+        if (!form.dataset.retried) {
+          form.dataset.retried = '1';
+          const add = (n, v) => { let i = form.querySelector(`input[name="${n}"]`); if (!i) { i = document.createElement('input'); i.type = 'hidden'; i.name = n; form.appendChild(i); } i.value = v; };
+          add('_captcha', 'false'); add('_template', 'table'); add('_next', location.href.split('#')[0].split('?')[0] + '?sent=' + form.dataset.form + '#' + (form.closest('section')?.id || ''));
+          msg.textContent = 'Sending…'; HTMLFormElement.prototype.submit.call(form); return;
+        }
         const body = Object.entries(data).filter(([key]) => !key.startsWith('_')).map(([key, v]) => key + ': ' + v).join('\n');
         msg.classList.add('err');
         msg.innerHTML = `That didn’t go through. <a href="mailto:${form.dataset.to}?subject=${encodeURIComponent(form.dataset.form === 'list' ? 'Add me to the 510 list' : 'Partner inquiry')}&body=${encodeURIComponent(body)}">Send it by email instead</a>.`;
       } finally { btn.disabled = false; }
     });
   });
+
+  { const sent = params.get('sent'); const f = sent && $(`[data-form="${sent}"]`); if (f) { const m = $('.form-msg', f); m.className = 'form-msg ok'; m.textContent = sent === 'list' ? 'You’re on the list. Watch your inbox for the next drop.' : 'Thank you. Your inquiry is in, and we’ll reply within a few days.'; history.replaceState(null, '', location.pathname + location.hash); } }
 
   /* ---------- outbound click analytics (cookie-free) ---------- */
   document.addEventListener('click', (e) => {
@@ -489,7 +499,7 @@
     const ms = new Date(el.dataset.countdown).getTime() - Date.now();
     if (ms <= 0) { el.hidden = true; return; }
     const d = Math.floor(ms / 864e5), h = Math.floor(ms / 36e5) % 24;
-    el.textContent = d > 1 ? `Starts in ${d} days` : d === 1 ? `Starts tomorrow` : h > 0 ? `Starts in ${h} hour${h === 1 ? '' : 's'}` : 'Starting soon';
+    const pre = el.dataset.prefix || 'Starts'; el.textContent = d > 1 ? `${pre} in ${d} days` : d === 1 ? `${pre} tomorrow` : h > 0 ? `${pre} in ${h} hour${h === 1 ? '' : 's'}` : (el.dataset.prefix ? 'On sale soon' : 'Starting soon');
     el.hidden = false;
   });
   draw(); setInterval(draw, 60000);

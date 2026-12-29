@@ -82,6 +82,24 @@ export async function sync({ fetchImpl = fetch, now = new Date(), root = ROOT, l
         if (seen.has(rec.key)) continue;
         const pub = !publicIds.size || publicIds.has(e.privacyId);
         seen.add(rec.key);
+        // the public event page carries the instance's real times, price and sale start
+        try {
+          const pg = await fetch(rec.url, { headers: { 'User-Agent': 'Mozilla/5.0 (510 Society site sync)' } });
+          if (pg.ok) {
+            const html = await pg.text();
+            for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
+              let j; try { j = JSON.parse(m[1]); } catch { continue; }
+              if (j['@type'] !== 'Event') continue;
+              if (j.startDate) rec.start = new Date(j.startDate).toISOString();
+              if (j.endDate) rec.end = new Date(j.endDate).toISOString();
+              const offers = [].concat(j.offers || []).filter((o) => o && o.price != null);
+              if (offers.length) rec.tiers = offers.map((o) => ({ name: o.name || 'General Admission', description: '', price: Math.round(Number(o.price) * 100), currency: o.priceCurrency || 'USD', maxTickets: null, offers: [] }));
+              break;
+            }
+            const ss = html.match(/"ticketSalesStartUtcTimeIso":"([^"]+)"/);
+            if (ss) rec.salesStart = ss[1];
+          }
+        } catch (err) { log(`Event page for ${rec.title} unavailable (${err.message}).`); }
         const prev = events[rec.key];
         events[rec.key] = { ...rec, pinned: true, notPublic: false, privacyName: e.privacy?.name || null, firstSeen: prev?.firstSeen || now.toISOString(), state: 'listed' };
       } catch (err) { log(`Pinned event ${team.sweatpalsId} unavailable (${err.message}).`); }

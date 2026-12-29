@@ -92,7 +92,7 @@ export function ticketOf(ev, status) {
   const listing = ev.url;
   switch (status.code) {
     case 'on-sale': case 'limited': return { href: `${listing}/checkout`, label: 'Get tickets', primary: true, checkout: true };
-    case 'presale': return { href: listing, label: ev.presaleList ? 'Get presale access' : 'See it on SweatPals', primary: true };
+    case 'presale': return { href: listing, label: ev.presaleList ? 'Get presale access' : 'Get notified', primary: true };
     case 'sold-out': return ev.waitlist ? { href: listing, label: 'Join the waitlist', primary: true } : { href: '#list', label: 'Join the waitlist', primary: true, waitlist: true };
     case 'postponed': return { href: listing, label: 'See the update on SweatPals', primary: false };
     case 'soon': return { href: 'https://sweatpals.com/510society_', label: 'Follow on SweatPals', primary: true, soon: true };
@@ -172,8 +172,9 @@ export function buildModel({ store, team, slugs, notes, alts, config, now, flyer
 
   const events = [];
   for (const rec of records) {
-    const t = teamFor.get(rec.key) || {};
+    let t = teamFor.get(rec.key) || {};
     let slug = t.slug || registry[rec.key];
+    if (!t.slug && slug && teamBySlug[slug] && ![...teamFor.values()].some((x) => x.slug === slug)) t = { slug, ...teamBySlug[slug] };
     if (!slug) {
       slug = editionSlug(titleCase(stripEmoji(rec.title)), rec.start);
       if (used.has(slug)) slug = `${slug}-${ymd(rec.start).slice(8)}`;
@@ -211,7 +212,7 @@ export function buildModel({ store, team, slugs, notes, alts, config, now, flyer
       access: t.access || null,
       tiers: (rec.tiers || []).map((tier) => ({ ...tier, includes: t.tiers?.[tier.name]?.includes || null, note: t.tiers?.[tier.name]?.note || '' })),
       schedule: t.schedule || [],
-      navLabel: t.navLabel || '',
+      navLabel: t.navLabel || '', program: Array.isArray(t.program) ? t.program : [], heroImage: t.heroImage || '',
       lineup: [
         ...(rec.instructor ? [{ role: 'Instructor', name: rec.instructor.name }] : []),
         ...(rec.leaders || []).map((l) => ({ role: 'Host', name: l.name })),
