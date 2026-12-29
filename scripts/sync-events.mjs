@@ -90,6 +90,7 @@ export async function sync({ fetchImpl = fetch, now = new Date(), root = ROOT, l
             for (const m of html.matchAll(/<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g)) {
               let j; try { j = JSON.parse(m[1]); } catch { continue; }
               if (j['@type'] !== 'Event') continue;
+              if (j.name && String(j.name).trim()) rec.title = String(j.name).trim();
               if (j.startDate) rec.start = new Date(j.startDate).toISOString();
               if (j.endDate) rec.end = new Date(j.endDate).toISOString();
               const offers = [].concat(j.offers || []).filter((o) => o && o.price != null);
