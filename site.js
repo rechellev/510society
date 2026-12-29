@@ -179,7 +179,7 @@
   });
   /* ---------- Get on the list: a different real event photo on every visit ---------- */
   {
-    const POOL = ['ty-five-laugh.jpg', 'g-hugs.jpg', 'g-trap-grp.jpg', 'pk-crowd.jpg', 'g-ttt-court.jpg', 'g-canvas-toast.jpg', 'g-henny-bar.jpg', 'pickle-pals.jpg', 'g-tt-lineup.jpg', 'pp-balloons.jpg', 'g-potc-a.jpg', 'pk2-crowd.jpg', 'g-bcc-balloons.jpg'];
+    const POOL = ['ty-five-laugh.jpg', 'g-hugs.jpg', 'g-trap-grp.jpg', 'pk-crowd.jpg', 'g-ttt-court.jpg', 'g-canvas-toast.jpg', 'g-henny-bar.jpg', 'pickle-pals.jpg', 'g-tt-lineup.jpg', 'pp-balloons.jpg', 'g-potc-a.jpg', 'pk2-crowd.jpg', 'g-bcc-balloons.jpg', 'g-potc-b.jpg'];
     const me = document.querySelector('script[src*="site.js"]'); const base = me ? me.getAttribute('src').replace(/site\.js.*$/, '') : '';
     $$('#list > .bg, .e-list > .bg').forEach((bg) => { const pick = POOL[Math.floor(Math.random() * POOL.length)]; bg.style.backgroundImage = `url('${base}${pick}')`; bg.style.backgroundPosition = '50% 45%'; });
   }
