@@ -56,7 +56,7 @@ export const money = (cents) => {
 // Plain text with line breaks -> paragraphs and simple lists. Strips markdown and links but keeps the words.
 export const textToHtml = (txt) => {
   if (!txt) return '';
-  const clean = stripEmoji(decodeEntities(String(txt))).replace(/\s*[—–]\s*/g, ', ').replace(/\r/g, '').replace(/\\([&*_#>`])/g, '$1').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`#>]+/g, '');
+  const clean = stripEmoji(decodeEntities(String(txt))).replace(/^[\s—–\-_=~*·•]{3,}$/gm, '').replace(/\s*[—–]\s*/g, ', ').replace(/\r/g, '').replace(/\\([&*_#>`])/g, '$1').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`#>]+/g, '');
   const blocks = clean.split(/\n{2,}/).map((b) => b.trim()).filter(Boolean);
   const out = [];
   let list = [];
@@ -73,5 +73,7 @@ export const textToHtml = (txt) => {
 };
 
 export const decodeEntities = (s) => String(s || '').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
-export const stripEmoji = (s) => String(s || '').replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, '');
+export const stripEmoji = (s) => String(s || '')
+  .replace(/[\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\p{Regional_Indicator}\u{FE0E}\u{FE0F}\u{200D}\u{20E3}\u{E0020}-\u{E007F}]/gu, '')
+  .replace(/[ \t]{2,}/g, ' ').replace(/^[ \t]+|[ \t]+$/gm, '');
 export const titleCase = (s = '') => (s === s.toUpperCase() && /[A-Z]/.test(s) ? s.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace(/\bAnd\b/g, 'and') : s).replace(/\s+/g, ' ').trim();

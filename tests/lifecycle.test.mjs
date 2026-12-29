@@ -149,7 +149,7 @@ test('after the event: off upcoming lists, same URL becomes the recap', async ()
   const home = await read(root, 'index.html'), events = await read(root, 'events.html');
   assert.doesNotMatch(home, /data-next-slot>[\s\S]*Pilates &amp; Prosecco[\s\S]*<\/article>\s*<\/div>/);
   assert.equal(count(events, 'class="ev-card'), 0, 'not in upcoming');
-  assert.match(events, /class="archive"[\s\S]*pilates-and-prosecco-february-2027/, 'in the archive');
+  assert.match(events, /class="album-rail"[\s\S]*pilates-and-prosecco-february-2027/, 'in the past events strip');
 });
 
 test('team edits in data/events survive every sync', async () => {

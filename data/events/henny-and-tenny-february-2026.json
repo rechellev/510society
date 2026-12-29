@@ -3,5 +3,13 @@
     "color": "#C8102E",
     "ball": "b-henny.png"
   },
-  "heroImage": "g-henny-bar.jpg"
+  "heroImage": "g-henny-bar.jpg",
+  "recap": {
+    "photos": [
+      "g-henny-bar.jpg",
+      "x-henny-btl.jpg",
+      "x-henny-ball.jpg",
+      "g-henny-btl.jpg"
+    ]
+  }
 }

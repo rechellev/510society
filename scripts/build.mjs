@@ -61,7 +61,7 @@ export async function build({ root = new URL('..', import.meta.url).pathname, no
   // 3. Generated regions inside the hand-written pages.
   const regions = {
     'index.html': { nav: navHtml('', 'home'), footer: footerHtml('', config), 'home-upcoming': homeUpcoming(model, '', config), 'home-past': homePast(model, ''), 'home-next': homeNext(model, ''), 'list-signup': listSignup({ config, source: 'Home', id: 'list' }) },
-    'events.html': { nav: navHtml('', 'events'), footer: footerHtml('', config), 'events-upcoming': eventsUpcoming(model, '', config), 'events-archive': archive(model, ''), 'photo-alt': `<script type="application/json" id="photo-alt">${JSON.stringify(alts)}</script>`, 'list-signup': listSignup({ config, source: 'Events', id: 'list' }) },
+    'events.html': { nav: navHtml('', 'events'), footer: footerHtml('', config), 'events-upcoming': eventsUpcoming(model, '', config), 'photo-alt': `<script type="application/json" id="photo-alt">${JSON.stringify(alts)}</script>`, 'list-signup': listSignup({ config, source: 'Events', id: 'list' }) },
     'about.html': { nav: navHtml('', 'about'), footer: footerHtml('', config), 'list-signup': listSignup({ config, source: 'About', id: 'list' }) },
     'partners.html': { nav: navHtml('', 'partners'), footer: footerHtml('', config), 'list-signup': listSignup({ config, source: 'Partners', id: 'list', heading: 'Not a brand? Join the guest list', lede: 'Come see it for yourself. Presales and new dates go to the list first.' }) },
     'one-pager.html': { nav: navHtml('', 'partners'), footer: footerHtml('', config) },
@@ -83,6 +83,28 @@ export async function build({ root = new URL('..', import.meta.url).pathname, no
         return `<option>${esc(name)}${m ? ` (${m})` : ''}</option>`;
       }).join('');
       html = html.replace(/(<select id="pf-moment"[^>]*>)[\s\S]*?(<\/select>)/, `$1<option>Open to ideas</option>${opts}<option>A full season or property</option>$2`);
+    }
+    // Events page: the photo strip is the one list of past events. Every past edition gets a card,
+    // hand-made albums for dates without a page are kept, newest first.
+    if (file === 'events.html') {
+      html = html.replace(/(<div class="album-rail"[^>]*>)([\s\S]*?)(<\/div>\s*<\/div>\s*<\/section>)/, (all, open, inner, close) => {
+        const items = inner.match(/<(a|button) class="alb[\s\S]*?<\/\1>/g) || [];
+        const have = new Set(items.map((it) => (it.match(/href="(events\/[^"]*)"/) || [])[1]).filter(Boolean));
+        const dated = items.map((it) => ({ t: Date.parse((it.match(/data-when="([^"]*)"/) || [])[1] || '') || 0, h: it }));
+        for (const e of model.past) {
+          if (have.has(e.path)) continue;
+          const ph = [...(e.recap?.photos || []).map((x) => x.src)];
+          if (e.heroPhoto && !ph.includes(e.heroPhoto)) ph.push(e.heroPhoto);
+          if (!ph.length && e.artwork?.src) ph.push(e.artwork.src);
+          if (!ph.length) continue;
+          const when = new Date(e.start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Los_Angeles' });
+          const n = (e.recap?.photos || []).length;
+          const imgs = ph.slice(0, 3).map((src, i) => `<img${i ? ` class="alb-b${i - 1}"` : ''} src="${esc(src)}" alt="" loading="lazy">`).join('');
+          dated.push({ t: Date.parse(e.start), h: `<a class="alb reveal" href="${e.path}" data-photos="${esc(ph.join('|'))}" data-title="${esc(e.title)}" data-when="${when}" data-page="${e.path}"><span class="alb-stack">${imgs}</span><span class="alb-cap"><span class="when">${when}</span><b>${esc(e.title)}</b><span class="alb-n">${n ? `${n} photo${n > 1 ? 's' : ''} · ` : ''}See the event</span></span></a>` });
+        }
+        dated.sort((a, b) => b.t - a.t);
+        return open + dated.map((d) => d.h).join('') + close;
+      });
     }
     // 2027 counts always follow the roadmap file
     html = html.replace(/<b>\d+<\/b><span>Events planned for 2027/g, `<b>${planCount}</b><span>Events planned for 2027`).replace(/<b>\d+<\/b><span>moments on the 2027 board/g, `<b>${planCount}</b><span>moments on the 2027 board`).replace(/\d+ moments across (\d+) properties/g, `${planCount} moments across $1 properties`);
