@@ -56,7 +56,7 @@ ${robots ? `<meta name="robots" content="${robots}">\n` : ''}<meta property="og:
 <link rel="icon" type="image/png" href="${b}favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${b}site.css?v=20261229e">
+<link rel="stylesheet" href="${b}site.css?v=20261229f">
 <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('510-motion')==='off')document.documentElement.classList.add('motion-off')}catch(e){}</script>
 <script data-goatcounter="https://510society.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>`;
@@ -170,13 +170,8 @@ const calRow = (ev, b, i = 0) => `<article class="ev-card cal-row reveal d${i % 
   <div class="cal-main">
     <p class="cal-series"><img class="cal-ball" src="${b}${esc(ev.accent.ball)}" alt="" width="18" height="18">${esc(ev.series.name)}</p>
     <h3 class="cal-title"><a class="ev-link" href="${b}${ev.path}">${esc(ev.title)}</a></h3>
-    <p class="cal-tag">${esc(ev.tagline || '')}</p>
+    <p class="cal-meta"><span>${esc(ev.when.time)}</span><span>${esc(ev.venue.announced && ev.venue.name && !/^\d/.test(ev.venue.name) ? `${ev.venue.name}, ${ev.venue.city || 'Bay Area'}` : ev.venue.city || 'Bay Area')}</span><span class="cal-status st-${ev.status.code}"><i aria-hidden="true"></i>${esc(ev.status.code === 'presale' && ev.salesStart ? `On sale ${fmt(ev.salesStart, { weekday: 'short', month: 'short', day: 'numeric' })}, ${time(ev.salesStart)}` : shortStatus(ev))}</span></p>
   </div>
-  <dl class="cal-facts">
-    <div><dt>When</dt><dd>${esc(ev.when.card)}</dd></div>
-    <div><dt>City</dt><dd>${esc(ev.venue.city || 'Bay Area')}${ev.venue.announced && ev.venue.name && !ev.venue.name.includes(ev.venue.city || '~') ? `<span class="cal-sub">${esc(ev.venue.name)}</span>` : ''}</dd></div>
-    <div><dt>Tickets</dt><dd><span class="cal-status st-${ev.status.code}"><i aria-hidden="true"></i>${esc(shortStatus(ev))}</span>${ev.status.code === 'presale' && ev.salesStart ? `<span class="cal-sub">${esc(fmt(ev.salesStart, { weekday: 'short' }))}, ${esc(time(ev.salesStart))} PT</span>` : ''}</dd></div>
-  </dl>
   <div class="cal-act">${ev.ticket ? ext(ev.ticket.href, `${esc(ev.ticket.label)}<span class="sr-only"> for ${esc(ev.title)}</span>`, 'c-btn') : ''}<a class="c-link" href="${b}${ev.path}">Details<span class="sr-only"> for ${esc(ev.title)}</span></a></div>
 </article>`;
 
@@ -415,7 +410,7 @@ export function eventPage(ev, ctx) {
   if (ti > -1 && vi > -1) { const tv = `<div class="e-tv">${ordered[ti]}${ordered[vi]}</div>`; ordered.splice(Math.max(ti, vi), 1); ordered.splice(Math.min(ti, vi), 1, tv); }
   S.length = 0; S.push(...ordered);
 
-  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css?v=20261229e">', '<link rel="stylesheet" href="' + b + 'site.css?v=20261229e">\n<link rel="stylesheet" href="' + b + 'club.css?v=20261229e">\n<link rel="stylesheet" href="' + b + 'v3.css?v=20261229e">')}
+  return `${headHtml({ b, title: `${ev.title} · ${ev.when.short} · 510 Society`, desc, canonical, image: shareImg, imageAlt: c.image ? c.alt : ev.artwork.alt, jsonld }).replace('<link rel="stylesheet" href="' + b + 'site.css?v=20261229f">', '<link rel="stylesheet" href="' + b + 'site.css?v=20261229f">\n<link rel="stylesheet" href="' + b + 'club.css?v=20261229f">\n<link rel="stylesheet" href="' + b + 'v3.css?v=20261229f">')}
 <body class="club club-nav home-club evp ${past ? 'is-past' : ''}${/^#(0|1|2)/i.test(c.ink) ? ' ink-dark' : ''}" style="--ec:${c.color};--eink:${c.ink};--et:${c.text}">
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1">
@@ -425,7 +420,7 @@ ${S.join('\n')}
 </main>
 ${t && !past ? `<aside class="ticket-bar" aria-label="Tickets for ${esc(ev.title)}" data-ticket-bar hidden><div class="tb-in"><img class="tb-ball" src="${b}${esc(ev.accent.ball)}" alt="" width="40" height="40"><p class="tb-t"><span class="tb-name">${esc(ev.title)}</span><span class="tb-meta">${esc(ev.when.short)} · ${esc(ev.price.short)} · ${esc(ev.status.short || ev.status.label)}</span></p>${ext(t.href, `${esc(t.label)}`, 'btn btn-blue btn-sm')}</div></aside>` : ''}
 ${footerHtml(b, config)}
-<script src="${b}site.js?v=20261229e"></script>
+<script src="${b}site.js?v=20261229f"></script>
 </body>
 </html>
 `;
@@ -438,7 +433,7 @@ export function withdrawnPage(slug, ctx) {
 ${navHtml(b, 'events')}
 <main id="main" tabindex="-1"><section class="evp-hero is-simple" aria-labelledby="evp-title"><div class="wrap"><p class="eyebrow">510 Society</p><h1 class="display h1" id="evp-title">This event is no longer listed</h1><p class="lede">It may have moved or been taken down. See what’s coming up next.</p><div class="hero-btns"><a class="btn btn-blue" href="${b}events.html">See upcoming events <span class="arr" aria-hidden="true">→</span></a></div></div></section></main>
 ${footerHtml(b, config)}
-<script src="${b}site.js?v=20261229e"></script>
+<script src="${b}site.js?v=20261229f"></script>
 </body>
 </html>
 `;
