@@ -22,16 +22,7 @@
   ],
   "checkout": {
     "embed": true,
-    "embedSrc": "https://sweatpals.com/static/embed/event/checkout/script.js?priceMode=several&enableAutoEmbed=true&eventAlias=pilates-prosecco-san-francisco&size=lg&colorHex=000000&fontFamily=Poppins&priceTiersJson=%255B%2522986e64dd-3d84-4fd2-936c-607ddd2146f8%2522%255D",
-    "crop": {
-      "presale": {
-        "desktop": 408,
-        "mobile": 486
-      },
-      "onsale": {
-        "desktop": 408,
-        "mobile": 486
-      }
-    }
+    "embedSrc": "https://sweatpals.com/static/embed/event/checkout/script.js?enableAutoEmbed=true&priceMode=several&size=lg&showDescription=false&showMainInfo=false&showSponsors=false&fontFamily=Inter&backgroundHex=21483A&colorHex=FFFFFF&eventAlias=pilates-prosecco-san-francisco&buttonColorHex=61C5F4",
+    "waitlistTier": "986e64dd-3d84-4fd2-936c-607ddd2146f8"
   }
 }

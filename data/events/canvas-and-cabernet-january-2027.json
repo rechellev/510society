@@ -8,17 +8,8 @@
   },
   "checkout": {
     "embed": true,
-    "embedSrc": "https://sweatpals.com/static/embed/event/checkout/script.js?priceMode=several&enableAutoEmbed=true&eventAlias=canvas-cabernet-5612dc&size=lg&colorHex=000000&fontFamily=Poppins&priceTiersJson=%255B%2522d49d3c85-100f-4914-b510-ae09771b3ef6%2522%255D",
-    "crop": {
-      "presale": {
-        "desktop": 232,
-        "mobile": 276
-      },
-      "onsale": {
-        "desktop": 408,
-        "mobile": 486
-      }
-    }
+    "embedSrc": "https://sweatpals.com/static/embed/event/checkout/script.js?enableAutoEmbed=true&priceMode=several&size=lg&showDescription=false&showMainInfo=false&showSponsors=false&fontFamily=Inter&backgroundHex=21483A&colorHex=FFFFFF&eventAlias=canvas-cabernet-5612dc&buttonColorHex=CFF56B",
+    "waitlistTier": "b1635a25-c3bf-47ac-b102-f15f9f518c8d"
   },
   "campaign": {
     "image": "g-canvas.jpg",

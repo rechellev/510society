@@ -528,3 +528,13 @@ window.__510roll = () => {
   let busy = false;
   ds.forEach((d) => d.addEventListener('toggle', () => { if (busy) return; busy = true; ds.forEach((o) => { if (o !== d) o.open = d.open; }); busy = false; }));
 })();
+
+/* waitlist: SweatPals' own waitlist form in a site-styled dialog (works in Safari too) */
+(() => {
+  const dlg = document.getElementById('waitlist'); if (!dlg || typeof dlg.showModal !== 'function') return;
+  const frame = dlg.querySelector('iframe');
+  const open = (e) => { e.preventDefault(); if (!frame.src) frame.src = frame.dataset.src; dlg.showModal(); };
+  document.querySelectorAll('[data-waitlist]').forEach((a) => a.addEventListener('click', open));
+  dlg.querySelector('[data-wl-close]')?.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+})();
